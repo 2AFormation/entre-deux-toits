@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour les professionnels – Entre Deux Toits</title>
+<meta name="description" content="Travailleurs sociaux, médiateurs, CAF, associations : ce que l'appli gratuite Entre Deux Toits apporte aux parents séparés, ses limites, comment la présenter, et une fiche A4 à leur remettre.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFF6EC">
+<meta property="og:title" content="Entre Deux Toits – pour les professionnels">
+<meta property="og:description" content="Ce que l'appli fait, ce qu'elle ne fait pas, comment la présenter à un parent, et une fiche A4 à imprimer.">
+<meta property="og:image" content="https://entredeuxtoits.fr/icon-512.png">
+<meta property="og:url" content="https://entredeuxtoits.fr/pros.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://entredeuxtoits.fr/pros.html">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#FFF6EC;--card:#ffffff;--ink:#1d2433;--soft:#5d6779;--line:#eadfd2;--blue:#3B5BDB;--orange:#E8590C;--yellow:#F2B705;--blue-soft:#e8edff;--orange-soft:#ffe8dc;--no:#a61e4d;--no-soft:#fff0f6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1c2130;--ink:#eef0f5;--soft:#a7afbe;--line:#2c3344;--blue:#91a7ff;--blue-soft:#252e4d;--orange-soft:#3a2418;--no:#faa2c1;--no-soft:#3a1a28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+header.top{display:flex;align-items:center;gap:10px;padding:16px 0}
+header.top b{font-size:19px}
+header.top .sp{flex:1}
+header.top .home{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.ttl{line-height:1.2}
+.by{display:block;font-size:12.5px;color:var(--soft);font-weight:400}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 20px;font-size:16px;border:0;cursor:pointer;font-family:inherit;line-height:1.3}
+.btn.main{background:#3B5BDB;color:#fff}
+.btn.ghost{background:var(--card);color:var(--blue);border:2px solid var(--blue)}
+.btn.small{padding:9px 14px;font-size:14px}
+.hero{padding:20px 0 36px}
+.hero h1{font-size:clamp(32px,5.5vw,50px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 span{color:var(--orange)}
+.lead{font-size:clamp(18px,2.3vw,20px);color:var(--soft);margin:0 0 22px;max-width:40em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.jump a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;text-decoration:none;color:var(--ink)}
+section{padding:44px 0}
+section.alt{background:var(--card)}
+h2{font-size:clamp(25px,3.8vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+h3{margin:0 0 6px;font-size:18px}
+.sub{color:var(--soft);margin:0 0 26px;max-width:42em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{background:var(--bg);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.c .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:8px}
+.c p{margin:0;color:var(--soft);font-size:15.5px}
+.not{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.not li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.not li::before{content:"✕";flex:none;width:28px;height:28px;border-radius:50%;background:var(--no-soft);color:var(--no);display:grid;place-items:center;font-weight:800;font-size:14px}
+.not b{display:block}
+.not span{color:var(--soft);font-size:15.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.say{background:var(--blue-soft);border-radius:20px;padding:20px;font-size:18px;margin:0 0 18px}
+.say p{margin:0}
+.say .who{display:block;font-size:14px;color:var(--soft);margin-bottom:6px;font-weight:600}
+.ok{margin:0;padding:0;list-style:none}
+.ok li{padding:10px 0 10px 34px;position:relative;border-top:1px solid var(--line)}
+.ok li:first-child{border-top:0}
+.ok li::before{content:"✓";position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:13px}
+.when{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.when li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+.fear{background:#fff0f0;color:#5c1010;border-radius:20px;padding:20px;margin-top:22px}
+.fear h3{font-size:19px}
+.fear ul{margin:8px 0 0;padding-left:20px}
+.fear li{margin:6px 0}
+.fear a{color:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fear{background:#3a1717;color:#ffd6d6}}
+.ficheBox{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:32px;align-items:start}
+.preview{width:100%;aspect-ratio:210/297;overflow:hidden;border-radius:10px;box-shadow:0 18px 40px rgba(29,36,51,.22);background:#FFF6EC;position:relative}
+.preview .fiche{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.5))}
+.ficheBox .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:6px 0 18px}
+.texts{columns:2;column-gap:24px;padding-left:20px;margin:0}
+.texts li{break-inside:avoid;margin:4px 0}
+footer{padding:36px 0 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+footer p{margin:6px 0}
+.sig{display:flex;align-items:center;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+.sig img{background:#fff;border-radius:12px;padding:8px;width:76px;height:auto;flex:none}
+.sig p{margin:0}
+.sig b{color:var(--ink)}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.two,.ficheBox{grid-template-columns:1fr}.preview{max-width:420px}}
+@media (max-width:620px){.grid,.not{grid-template-columns:1fr}.texts{columns:1}.cta .btn{flex:1;text-align:center}}
+
+/* ===== Fiche A4 pour les parents (identique à l'écran, à l'impression et dans fiche-pros.pdf) ===== */
+.fiche{width:210mm;height:297mm;background:#FFF6EC;color:#1d2433;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;position:relative;overflow:hidden;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fiche .deco{position:absolute;right:-20mm;top:-18mm;width:90mm;opacity:.12}
+.fiche .f-top{padding:12mm 16mm 0;display:flex;align-items:center;gap:4mm;position:relative}
+.fiche .f-top>img{width:18mm;height:18mm}
+.fiche .f-top>b{font-size:10mm;letter-spacing:-.3mm;white-space:nowrap}
+.fiche .by2a{margin-left:auto;display:flex;align-items:center;gap:2.5mm;font-size:3.4mm;color:#5d6779;text-align:right;line-height:1.25}
+.fiche .by2a b{font-size:3.8mm;color:#1d2433}
+.fiche .by2a img{width:15mm;height:auto;background:#fff;border-radius:3mm;padding:2mm}
+.fiche h2{font-size:12.5mm;line-height:1.02;margin:5mm 16mm 3mm;letter-spacing:-.5mm;font-weight:800}
+.fiche h2 span{color:#E8590C}
+.fiche .f-lead{font-size:5mm;line-height:1.35;margin:0 16mm;color:#3d4558;max-width:125mm}
+.fiche .f-mid{display:flex;gap:8mm;margin:5mm 16mm 0;align-items:flex-start}
+.fiche ul{list-style:none;margin:0;padding:0;flex:1}
+.fiche li{display:flex;gap:4mm;align-items:flex-start;margin-bottom:3.2mm}
+.fiche li i{flex:none;width:12mm;height:12mm;border-radius:3.5mm;display:grid;place-items:center;font-style:normal;font-size:6.4mm}
+.fiche li b{display:block;font-size:5mm}
+.fiche li span{font-size:4.1mm;color:#5d6779}
+.fiche .f-phone{width:40mm;border-radius:8mm;padding:2.2mm;background:#1d2433;box-shadow:0 4mm 10mm rgba(29,36,51,.25);transform:rotate(3deg);margin-top:-2mm;flex:none}
+.fiche .f-phone img{width:100%;display:block;border-radius:6mm}
+.fiche .f-qr{margin:2mm 16mm 0;background:#fff;border-radius:6mm;padding:5mm;display:flex;gap:6mm;align-items:center;box-shadow:0 2mm 8mm rgba(0,0,0,.06)}
+.fiche .f-qr>img{width:36mm;height:36mm;flex:none}
+.fiche .f-qr .t{font-size:4.4mm;color:#5d6779}
+.fiche .f-qr .u{font-size:8.4mm;font-weight:800;color:#3B5BDB;margin:1.5mm 0;letter-spacing:-.2mm}
+.fiche .tags{display:flex;gap:1.8mm;flex-wrap:wrap;margin-top:2.5mm}
+.fiche .tags span{background:#FFF6EC;border-radius:99mm;padding:1mm 3mm;font-size:3.5mm;font-weight:600}
+.fiche .f-tips{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:4mm 16mm 0;font-size:3.7mm;color:#3d4558}
+.fiche .f-tips b{color:#1d2433}
+.fiche .f-tips p{margin:0 0 1mm}
+.fiche .f-by{margin:4mm 16mm 0;font-size:4.2mm;display:flex;gap:3mm;align-items:flex-end}
+.fiche .f-by .line{flex:1;border-bottom:.35mm dashed #8a93a3;height:6mm}
+.fiche .f-info{margin:3mm 16mm 0;font-size:3.2mm;color:#5d6779}
+.fiche .f-sos{position:absolute;left:0;right:0;bottom:0;height:17mm;background:#c92a2a;color:#fff;display:flex;align-items:center;justify-content:center;gap:4mm;font-size:4.2mm;padding:0 8mm;text-align:center;flex-wrap:wrap;line-height:1.35}
+.fiche .f-sos b{font-size:4.8mm}
+#fichePrint{display:none}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#FFF6EC!important;margin:0}
+  body>*:not(#fichePrint){display:none!important}
+  #fichePrint{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./"><img src="icone.svg" width="40" height="40" alt=""><span class="ttl"><b>Entre Deux Toits</b><span class="by">par 2A Formation</span></span></a><span class="sp"></span>
+    <a class="btn main small" href="app.html">Ouvrir l'appli</a>
+  </header>
+
+  <div class="hero">
+    <h1>Pour les <span>professionnels</span></h1>
+    <p class="lead">Vous accompagnez des parents séparés ? Travailleurs sociaux, médiateurs familiaux, CAF, associations, Points-justice : voici ce que l'appli apporte aux parents, ses limites, comment la leur présenter, et une fiche à leur remettre.</p>
+    <div class="cta">
+      <a class="btn main" href="#fiche">La fiche à remettre aux parents</a>
+      <a class="btn ghost" href="app.html">Découvrir l'appli</a>
+    </div>
+    <div class="jump"><a href="#fait">Ce qu'elle fait</a><a href="#limites">Ce qu'elle ne fait pas</a><a href="#presenter">Comment la présenter</a><a href="#fiche">La fiche A4</a></div>
+  </div>
+</div>
+
+<section id="fait" class="alt">
+  <div class="wrap">
+    <h2>Ce que l'appli fait</h2>
+    <p class="sub">Gratuite, sans compte, sans publicité. Elle fonctionne sans connexion et tout reste sur le téléphone du parent. Le contenu juridique est vérifié sur Légifrance : chaque règle cite son article.</p>
+    <div class="grid">
+      <div class="c"><div class="ic" style="background:var(--blue-soft)">💬</div><h3>Des messages qui apaisent</h3><p>Des modèles prêts à remplir et une relecture qui signale, avant l'envoi, les mots blessants ou menaçants. Un « Défouloir » pour écrire ce qu'on ne doit pas envoyer.</p></div>
+      <div class="c"><div class="ic" style="background:var(--orange-soft)">⚖️</div><h3>Les démarches pas à pas</h3><p>Médiation, convention parentale, juge aux affaires familiales, avocat et aide juridictionnelle, pension, ce que ça coûte, résidence alternée et prestations, avec les formulaires officiels.</p></div>
+      <div class="c"><div class="ic" style="background:var(--blue-soft)">🤝</div><h3>« Qui décide : un parent ou les deux ? »</h3><p>37 situations de la vie courante (école, santé, voyages, réseaux sociaux…), avec la règle et l'article du Code civil.</p></div>
+      <div class="c"><div class="ic" style="background:var(--orange-soft)">📅</div><h3>Le calendrier de garde</h3><p>Rythme, vacances scolaires de la zone, ajout à l'agenda du téléphone, et partage avec l'autre parent par lien ou QR code.</p></div>
+      <div class="c"><div class="ic" style="background:var(--blue-soft)">📍</div><h3>Les bons contacts</h3><p>Points-justice gratuits, tribunal, CAF, France services, aide aux victimes : les plus proches, partout en France, même sans connexion.</p></div>
+      <div class="c"><div class="ic" style="background:var(--orange-soft)">🧰</div><h3>Des outils pour s'organiser</h3><p>Frais partagés, fiche enfant, coffre-fort chiffré par un code, et « Mon dossier », un PDF que le parent prépare pour un juge, un médiateur ou un avocat.</p></div>
+    </div>
+    <p class="sub" style="margin:22px 0 0">Et un <b>parcours protégé</b> en cas de violences : numéros d'urgence (17, 112, SMS 114, 3919, 119), aucune médiation proposée, et un bouton de sortie rapide.</p>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="wrap">
+    <h2>Ce qu'elle ne fait pas</h2>
+    <p class="sub">Pour la présenter honnêtement, et éviter qu'un parent en attende trop.</p>
+    <ul class="not">
+      <li><div><b>Pas de conseil personnalisé</b><span>Elle donne une information générale. Elle ne remplace ni un avocat, ni un Point-justice, ni un médiateur familial.</span></div></li>
+      <li><div><b>Elle n'envoie rien à personne</b><span>Ni au juge, ni à la CAF, ni à vous. Le parent envoie lui-même ses messages, par SMS, WhatsApp ou mail.</span></div></li>
+      <li><div><b>Vous n'avez accès à rien</b><span>Pas de compte, pas d'espace professionnel, pas de serveur. Si le parent veut vous montrer quelque chose, c'est lui qui choisit quoi, par exemple avec le PDF « Mon dossier ».</span></div></li>
+      <li><div><b>Elle ne fait pas de médiation</b><span>Elle explique la médiation familiale et fait connaître les séances gratuites de la CAF « Parents après la séparation », sans les remplacer.</span></div></li>
+      <li><div><b>Elle ne repère pas tout</b><span>La relecture signale des mots. Elle ne juge pas un message et l'appli le rappelle au parent.</span></div></li>
+      <li><div><b>Elle ne remplace pas votre évaluation</b><span>Ni, pour les professionnels qui mettent en œuvre la protection de l'enfance ou y apportent leur concours, la transmission sans délai d'une information préoccupante (<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027572899" target="_blank" rel="noopener">art. L. 226-2-1 CASF</a>).</span></div></li>
+      <li><div><b>Pas pour trois collectivités d'outre-mer</b><span>Nouvelle-Calédonie, Polynésie française, Wallis-et-Futuna : les règles y sont différentes. L'appli l'affiche.</span></div></li>
+      <li><div><b>Pas de copie ailleurs</b><span>Les données sont sur le téléphone seulement. Si le téléphone est perdu sans sauvegarde, elles sont perdues.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="presenter" class="alt">
+  <div class="wrap">
+    <h2>Comment la présenter à un parent</h2>
+    <p class="sub">Quelques mots suffisent. Le parent la découvre ensuite seul, à son rythme.</p>
+    <div class="two">
+      <div>
+        <h3>À quel moment</h3>
+        <ul class="when"><li>Juste après une séparation</li><li>Quand les échanges sont tendus</li><li>Avant une médiation ou une audience</li><li>Quand un parent ne sait pas « qui décide »</li></ul>
+        <div class="say"><span class="who">En trois phrases, par exemple :</span><p>« C'est une appli gratuite, sans compte : ce que vous y écrivez reste sur votre téléphone, je n'y ai pas accès. Elle vous aide à écrire à l'autre parent sans que ça dégénère, à tenir le calendrier et à savoir quelles démarches faire. Regardez-la tranquillement, on en reparle la prochaine fois si vous voulez. »</p></div>
+      </div>
+      <div>
+        <h3>Les bons réflexes</h3>
+        <ul class="ok">
+          <li>La proposer, sans l'imposer. Remettre la fiche et laisser le parent scanner lui-même le QR code.</li>
+          <li>Ne jamais la remplir à sa place, ni sur un téléphone ou un ordinateur professionnel.</li>
+          <li>Conseiller de choisir un code (Outils › Coffre-fort) et de faire une sauvegarde de temps en temps.</li>
+          <li>Si le parent veut produire des éléments devant le juge : tout ce qui est remis au juge est communiqué à l'autre parent (<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410108" target="_blank" rel="noopener">art. 15</a> et <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021450408" target="_blank" rel="noopener">132 CPC</a>). « Mon dossier » le rappelle avant de créer le PDF.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fear">
+      <h3>Si le parent a peur, ou parle de violences</h3>
+      <ul>
+        <li>Montrez d'abord le parcours protégé (« Il y a des violences, ou j'ai peur ») et le bouton de sortie rapide.</li>
+        <li>Prévenez que le code verrouille l'appli, mais que son icône reste visible sur le téléphone.</li>
+        <li>La médiation n'est pas une piste : le juge ne peut ni la proposer ni l'imposer quand des violences sont alléguées ou en cas d'emprise manifeste (<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042193469" target="_blank" rel="noopener">art. 373-2-10 C. civ.</a>).</li>
+        <li>Numéros : 17 ou 112 en cas d'urgence, SMS 114, 3919 (violences, gratuit, 24 h/24), 119 (enfant en danger, gratuit, 24 h/24).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="fiche">
+  <div class="wrap">
+    <h2>La fiche à remettre aux parents</h2>
+    <p class="sub">Une page A4, pour votre bureau, votre salle d'attente ou à glisser dans un dossier. Le QR code ouvre entredeuxtoits.fr.</p>
+    <div class="ficheBox">
+      <div class="preview" id="preview" role="img" aria-label="Aperçu de la fiche A4 pour les parents"></div>
+      <div>
+        <div class="btns">
+          <a class="btn main" href="fiche-pros.pdf" download id="dlPdf">⬇ Télécharger la fiche (PDF, A4)</a>
+          <button class="btn ghost" type="button" id="printBtn">🖨 Imprimer depuis cette page</button>
+        </div>
+        <p style="margin:0 0 10px">Une ligne <b>« Remis par »</b> vous permet d'écrire votre nom ou celui de votre service, pour que le parent sache à qui en reparler.</p>
+        <p style="margin:0;color:var(--soft);font-size:15.5px">Impression conseillée en couleur ; en noir et blanc, le QR code reste lisible. Sur l'ordinateur, choisissez le format A4 et décochez « En-têtes et pieds de page » si votre navigateur les ajoute.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Une remarque de terrain ?</h2>
+    <p class="sub" style="margin-bottom:18px">Une erreur repérée, une situation fréquente qui manque, un besoin des parents que vous recevez : écrivez-nous à <a href="mailto:2aa.formation@gmail.com">2aa.formation@gmail.com</a>. L'appli est gratuite et le restera.</p>
+    <h3>Les textes cités sur cette page</h3>
+    <ul class="texts">
+      <li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042193469" target="_blank" rel="noopener">Art. 373-2-10 C. civ. – médiation, sauf violences ou emprise</a></li>
+      <li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027572899" target="_blank" rel="noopener">Art. L. 226-2-1 CASF – information préoccupante</a></li>
+      <li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410108" target="_blank" rel="noopener">Art. 15 CPC – contradiction</a></li>
+      <li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021450408" target="_blank" rel="noopener">Art. 132 CPC – communication des pièces à l'autre partie</a></li>
+    </ul>
+    <p style="color:var(--soft);font-size:14px;margin:12px 0 0">Textes vérifiés sur Légifrance le 01/12/2026.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sig"><a href="https://2aformation.com" aria-label="2A Formation"><img src="logo-2a-formation.png" alt="Logo 2A Formation" width="76" height="70"></a><p><b>Une initiative 2A Formation</b><br>Organisme de formation du travail social · <a href="https://2aformation.com">2aformation.com</a></p></div>
+    <p><b>Entre Deux Toits</b> · application gratuite d'information pour les parents séparés. Les informations sont générales : elles ne remplacent pas l'avis d'un professionnel du droit. <a href="./">Retour à l'accueil</a></p>
+    <p>Éditeur : 2A FORMATION, entreprise individuelle d'Alexandre BIGOT · 2885 route de Saint-Papoul, 11400 Castelnaudary · SIRET 897 695 235 00019 · Directeur de la publication : Alexandre BIGOT · Téléphone : 04 34 23 25 94 · Contact : <a href="mailto:2aa.formation@gmail.com">2aa.formation@gmail.com</a></p><p>Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis · téléphone : +1 877 448 4820.</p>
+    <p>Aucun cookie, aucun compte : nous ne collectons aucune donnée personnelle. Mesure d'audience anonyme avec GoatCounter (sans cookie, adresse IP non conservée, données effacées au bout de 25 mois), uniquement pour compter les visites, les installations et les téléchargements de la fiche. Comme pour tout site, l'hébergeur GitHub peut conserver l'adresse IP des visiteurs dans ses journaux, pour la sécurité du service. Questions sur vos données : 2aa.formation@gmail.com ; réclamation possible auprès de la CNIL.</p>
+  </div>
+</footer>
+
+<div id="fichePrint">
+<div class="fiche" id="fiche-a4">
+  <svg class="deco" viewBox="60 170 392 140" aria-hidden="true"><path d="M70 300 L190 180 L310 300" fill="none" stroke="#3B5BDB" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 300 L322 180 L442 300" fill="none" stroke="#E8590C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="f-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><div class="by2a"><span>Une initiative<br><b>2A Formation</b></span><img src="logo-2a-formation.png" alt="Logo 2A Formation"></div></div>
+  <h2>Séparés,<br><span>toujours parents.</span></h2>
+  <p class="f-lead">L'appli gratuite pour s'organiser, se parler sans conflit et faire ses démarches, pour que les enfants vivent bien entre deux maisons.</p>
+  <div class="f-mid">
+    <ul>
+      <li><i style="background:#e8edff" aria-hidden="true">💬</i><div><b>Écrire à l'autre parent sans conflit</b><span>Des modèles prêts à remplir et une relecture avant d'envoyer.</span></div></li>
+      <li><i style="background:#ffe8dc" aria-hidden="true">⚖️</i><div><b>Savoir quelles démarches faire</b><span>Médiation, convention, juge aux affaires familiales, aide juridictionnelle, et ce que ça coûte.</span></div></li>
+      <li><i style="background:#e8edff" aria-hidden="true">📅</i><div><b>Le calendrier de garde</b><span>Rythme, vacances scolaires, partage avec l'autre parent.</span></div></li>
+      <li><i style="background:#ffe8dc" aria-hidden="true">📍</i><div><b>Les bons contacts près de chez vous</b><span>Points-justice gratuits, tribunal, CAF, aide aux victimes.</span></div></li>
+    </ul>
+    <div class="f-phone"><img src="ecran-accueil.png" alt=""></div>
+  </div>
+  <div class="f-qr"><img src="qr-fiche-pros.svg" alt="QR code vers entredeuxtoits.fr">
+    <div><div class="t">Scannez avec l'appareil photo du téléphone, ou tapez :</div><div class="u">entredeuxtoits.fr</div>
+    <div class="tags"><span>Gratuite</span><span>Sans compte</span><span>Sans publicité</span><span>Vos données restent sur votre téléphone</span></div></div></div>
+  <div class="f-tips">
+    <div><p><b>L'installer sur l'écran d'accueil</b></p><p>iPhone : dans Safari, Partager › Sur l'écran d'accueil.</p><p>Android : dans Chrome, menu ⋮ › Installer l'application.</p></div>
+    <div><p><b>Protéger ce que vous écrivez</b></p><p>Choisissez un code dans Outils › Coffre-fort : vos messages, frais et documents sont chiffrés sur votre téléphone. Personne d'autre n'y a accès.</p></div>
+  </div>
+  <div class="f-by"><span>Remis par :</span><span class="line"></span></div>
+  <p class="f-info">Information générale : elle ne remplace pas l'avis d'un professionnel du droit.</p>
+  <div class="f-sos"><span><b>En danger ?</b> 17 · 112 · SMS 114</span><span>|</span><span>Violences : <b>3919</b></span><span>|</span><span>Enfant en danger : <b>119</b></span><span style="flex-basis:100%;font-size:3.4mm">Appels gratuits, 24 h/24</span></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var src=document.getElementById("fiche-a4"), box=document.getElementById("preview");
+  if(src&&box){
+    var c=src.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-hidden","true"); box.appendChild(c);
+    function fit(){ var w=c.offsetWidth; if(w) box.style.setProperty("--k", box.clientWidth / w); }
+    fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
+  }
+  function stat(path,title){ var n=0; (function go(){ if(window.goatcounter&&window.goatcounter.count){ try{ window.goatcounter.count({path:path,title:title,event:true}); }catch(e){} } else if(n++<20) setTimeout(go,500); })(); }
+  var p=document.getElementById("printBtn"); if(p) p.addEventListener("click",function(){ stat("fiche-pros-impression","Fiche pros imprimée depuis la page"); window.print(); });
+  var d=document.getElementById("dlPdf"); if(d) d.addEventListener("click",function(){ stat("fiche-pros-pdf","Fiche pros téléchargée en PDF"); });
+})();
+</script>
+<script data-goatcounter="https://entredeuxtoits.goatcounter.com/count" async src="count.js"></script>
+</body>
+</html>

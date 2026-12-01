@@ -1,14 +1,16 @@
-ENTRE DEUX TOITS – site (version du 26/11/2026)
+ENTRE DEUX TOITS – site (version du 01/12/2026)
 Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 - index.html : page de présentation (entredeuxtoits.fr)
 - app.html : l'appli (entredeuxtoits.fr/app.html)
+- pros.html : page « Pour les professionnels » (entredeuxtoits.fr/pros.html), avec la fiche A4 pour les parents ; fiche-pros.pdf : la même fiche en PDF ; qr-fiche-pros.svg : son QR code (https://entredeuxtoits.fr/?utm_campaign=fiche-pros)
 - manifest.webmanifest, sw.js : installation et fonctionnement hors connexion
 - count.js : compteur de visites GoatCounter (licence ISC), hébergé ici pour ne charger aucun code d'un autre site
 - qrcode.js : fabrication du QR code du calendrier partagé, sur le téléphone (qrcode-generator 1.4.4, Kazuhiko Arase, licence MIT)
 - annuaire.json, communes.json : annuaire Service Public (8 830 contacts) et 34 969 communes, extraits le 05/11/2026
 - icone.svg, icon-*.png, apple-touch-icon.png, favicon-32.png : icônes
-- ecran-*.png, qr-entredeuxtoits.* : images de la page de présentation
+- ecran-*.png, qr-entredeuxtoits.* : images de la page de présentation (ecran-accueil.png sert aussi à la fiche A4)
+- Si le texte de la fiche change dans pros.html, refaire fiche-pros.pdf (même fiche)
 
 METTRE À JOUR
 - « Add file » > « Upload files », déposer les fichiers modifiés (ils remplacent ceux du même nom), puis « Commit changes ».
