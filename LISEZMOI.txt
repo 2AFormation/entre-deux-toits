@@ -1,10 +1,10 @@
-ENTRE DEUX TOITS – site (version du 01/12/2026)
+ENTRE DEUX TOITS – site (version du 03/12/2026)
 Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 - index.html : page de présentation (entredeuxtoits.fr)
 - app.html : l'appli (entredeuxtoits.fr/app.html)
 - pros.html : page « Pour les professionnels » (entredeuxtoits.fr/pros.html), avec la fiche A4 pour les parents ; fiche-pros.pdf : la même fiche en PDF ; qr-fiche-pros.svg : son QR code (https://entredeuxtoits.fr/?utm_campaign=fiche-pros)
-- manifest.webmanifest, sw.js : installation et fonctionnement hors connexion
+- manifest.webmanifest, sw.js : installation et fonctionnement hors connexion (pros.html est aussi gardée hors connexion)
 - count.js : compteur de visites GoatCounter (licence ISC), hébergé ici pour ne charger aucun code d'un autre site
 - qrcode.js : fabrication du QR code du calendrier partagé, sur le téléphone (qrcode-generator 1.4.4, Kazuhiko Arase, licence MIT)
 - annuaire.json, communes.json : annuaire Service Public (8 830 contacts) et 34 969 communes, extraits le 05/11/2026
@@ -14,7 +14,7 @@ Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 METTRE À JOUR
 - « Add file » > « Upload files », déposer les fichiers modifiés (ils remplacent ceux du même nom), puis « Commit changes ».
-- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (en ligne : edt-v20 ; prochaine mise à jour : edt-v21, puis edt-v22…).
+- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (en ligne : edt-v21 ; prochaine mise à jour : edt-v22, puis edt-v23…).
 - Annuaire : chaque trimestre, ouvrir outil-extraction-annuaire.html, envoyer le fichier obtenu à Claude, qui prépare les nouveaux annuaire.json et communes.json.
 
 IMPORTANT
