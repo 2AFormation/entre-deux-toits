@@ -122,11 +122,42 @@ footer p{margin:6px 0}
 .fiche .f-sos b{font-size:4.8mm}
 #fichePrint{display:none}
 
+/* ===== Petit format A6, 4 par page A4 (mise à jour 23) ===== */
+.a6{width:105mm;height:148.5mm;background:#FFF6EC;color:#1d2433;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;position:relative;overflow:hidden;line-height:1.25;outline:.2mm dashed #b9b2a8;outline-offset:-.1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.a6 .a6-top{display:flex;align-items:center;gap:2mm;padding:6mm 7mm 0}
+.a6 .a6-top img{width:9mm;height:9mm}
+.a6 .a6-top b{font-size:5mm}
+.a6 .a6-top span{margin-left:auto;font-size:2.6mm;color:#5d6779}
+.a6 .a6-h{font-size:7.4mm;font-weight:800;line-height:1.05;margin:4mm 7mm 2mm;letter-spacing:-.2mm}
+.a6 .a6-h span{color:#E8590C;display:block}
+.a6 .a6-l{font-size:3.3mm;color:#3d4558;margin:0 7mm}
+.a6 .a6-qr{display:flex;gap:3.5mm;align-items:center;background:#fff;border-radius:4mm;padding:3mm;margin:4mm 7mm 0}
+.a6 .a6-qr img{width:27mm;height:27mm;flex:none}
+.a6 .a6-qr b{display:block;font-size:4.6mm;color:#3B5BDB}
+.a6 .a6-qr span{font-size:2.8mm;color:#5d6779}
+.a6 .a6-by{display:flex;gap:2mm;align-items:flex-end;margin:4mm 7mm 0;font-size:3.2mm}
+.a6 .a6-by i{flex:1;border-bottom:.3mm dashed #8a93a3;height:5mm}
+.a6 .a6-sos{position:absolute;left:0;right:0;bottom:0;background:#c92a2a;color:#fff;font-size:2.9mm;text-align:center;padding:2.4mm 4mm;line-height:1.35}
+#a6Print{display:none}
+.previewA6{width:100%;max-width:300px;aspect-ratio:105/148.5;overflow:hidden;border-radius:10px;box-shadow:0 14px 30px rgba(29,36,51,.2);position:relative}
+.previewA6 .a6{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.7));outline:0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+section.alt .faq details{background:var(--bg)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq details p{margin:10px 0 0;color:var(--soft);font-size:16px}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0}
+.news time{font-weight:700;color:var(--soft);font-size:15px}
+@media (max-width:620px){.news li{grid-template-columns:1fr;gap:2px}}
+
 @page{size:A4;margin:0}
 @media print{
   html,body{background:#FFF6EC!important;margin:0}
-  body>*:not(#fichePrint){display:none!important}
+  body>*:not(#fichePrint):not(#a6Print){display:none!important}
   #fichePrint{display:block}
+  body.print-a6 #fichePrint{display:none!important}
+  body.print-a6 #a6Print{display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;width:210mm;height:297mm}
 }
 </style>
 </head>
@@ -142,9 +173,9 @@ footer p{margin:6px 0}
     <p class="lead">Vous accompagnez des parents séparés ? Travailleurs sociaux, médiateurs familiaux, CAF, associations, Points-justice : voici ce que l'appli apporte aux parents, ses limites, comment la leur présenter, et une fiche à leur remettre.</p>
     <div class="cta">
       <a class="btn main" href="#fiche">La fiche à remettre aux parents</a>
-      <a class="btn ghost" href="app.html">Découvrir l'appli</a>
+      <a class="btn ghost" href="app.html#demo">Essayer avec un exemple</a>
     </div>
-    <div class="jump"><a href="#fait">Ce qu'elle fait</a><a href="#limites">Ce qu'elle ne fait pas</a><a href="#presenter">Comment la présenter</a><a href="#fiche">La fiche A4</a></div>
+    <div class="jump"><a href="#fait">Ce qu'elle fait</a><a href="#limites">Ce qu'elle ne fait pas</a><a href="#presenter">Comment la présenter</a><a href="#fiche">Les fiches</a><a href="#questions">Questions fréquentes</a><a href="#nouveautes">Ce qui a changé</a></div>
   </div>
 </div>
 
@@ -158,7 +189,7 @@ footer p{margin:6px 0}
       <div class="c"><div class="ic" style="background:var(--blue-soft)">🤝</div><h3>« Qui décide : un parent ou les deux ? »</h3><p>37 situations de la vie courante (école, santé, voyages, réseaux sociaux…), avec la règle et le texte qui la fonde.</p></div>
       <div class="c"><div class="ic" style="background:var(--orange-soft)">📅</div><h3>Le calendrier de garde</h3><p>Rythme, vacances scolaires de la zone, ajout à l'agenda du téléphone, et partage avec l'autre parent par lien ou QR code.</p></div>
       <div class="c"><div class="ic" style="background:var(--blue-soft)">📍</div><h3>Les bons contacts</h3><p>Points-justice gratuits, tribunal, CAF, France services, aide aux victimes : les plus proches, partout en France, même sans connexion.</p></div>
-      <div class="c"><div class="ic" style="background:var(--orange-soft)">🧰</div><h3>Des outils pour s'organiser</h3><p>Frais partagés, fiche enfant, coffre-fort chiffré par un code, et « Mon dossier », un PDF que le parent prépare pour un juge, un médiateur ou un avocat.</p></div>
+      <div class="c"><div class="ic" style="background:var(--orange-soft)">🧰</div><h3>Des outils pour s'organiser</h3><p>Frais partagés, suivi de la pension, fiche enfant, coffre-fort chiffré par un code, et « Mon dossier », un PDF que le parent prépare pour un juge, un médiateur ou un avocat.</p></div>
     </div>
     <p class="sub" style="margin:22px 0 0">Et un <b>parcours protégé</b> en cas de violences : numéros d'urgence (17, 112, SMS 114, 3919, 119), aucune médiation proposée, et un bouton de sortie rapide.</p>
   </div>
@@ -195,6 +226,7 @@ footer p{margin:6px 0}
         <h3>Les bons réflexes</h3>
         <ul class="ok">
           <li>La proposer, sans l'imposer. Remettre la fiche et laisser le parent scanner lui-même le QR code.</li>
+          <li>Pour la montrer sans rien saisir de réel, utilisez le <a href="app.html#demo">mode démonstration</a> : des données fictives, rien n'est enregistré, et les données déjà présentes sur le téléphone ne sont pas touchées.</li>
           <li>Ne jamais la remplir à sa place, ni sur un téléphone ou un ordinateur professionnel.</li>
           <li>Conseiller de choisir un code (Outils › Coffre-fort) et de faire une sauvegarde de temps en temps.</li>
           <li>Si le parent veut produire des éléments devant le juge : tout ce qui est remis au juge est communiqué à l'autre parent (<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410108" target="_blank" rel="noopener">art. 15</a> et <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021450408" target="_blank" rel="noopener">132 CPC</a>). « Mon dossier » le rappelle avant de créer le PDF.</li>
@@ -228,6 +260,48 @@ footer p{margin:6px 0}
         <p style="margin:0;color:var(--soft);font-size:15.5px">Impression conseillée en couleur ; en noir et blanc, le QR code reste lisible. Sur l'ordinateur, choisissez le format A4 et décochez « En-têtes et pieds de page » si votre navigateur les ajoute.</p>
       </div>
     </div>
+    <h3 style="margin-top:34px">En petit format, à glisser dans un dossier</h3>
+    <div class="ficheBox" style="grid-template-columns:minmax(0,300px) 1fr">
+      <div class="previewA6" id="previewA6" role="img" aria-label="Aperçu de la fiche en petit format"></div>
+      <div>
+        <p style="margin:0 0 12px">Le format A6 (un quart de page) : quatre fiches par feuille A4, à découper en suivant les pointillés. Même QR code, même ligne « Remis par ».</p>
+        <button class="btn ghost" type="button" id="printA6">🖨 Imprimer 4 fiches par page</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="alt">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <p class="sub">Celles que se posent souvent les professionnels avant de parler de l'appli.</p>
+    <div class="faq">
+      <details><summary>Est-ce que je peux la recommander dans le cadre de mon travail ?</summary><p>Oui : elle est gratuite, sans compte et sans publicité, et elle n'envoie aucune donnée. Présentez-la comme une information générale : elle ne remplace ni un conseil juridique, ni votre accompagnement. Si votre structure a des règles sur les outils numériques recommandés aux usagers, suivez-les.</p></details>
+      <details><summary>Est-ce que je peux voir ce que le parent écrit dans l'appli ?</summary><p>Non. Il n'y a ni compte, ni espace professionnel, ni serveur : tout reste sur le téléphone du parent. S'il veut vous montrer quelque chose, c'est lui qui choisit : son écran, ou le PDF « Mon dossier ».</p></details>
+      <details><summary>Le parent me remet son PDF « Mon dossier » : qu'est-ce que j'en fais ?</summary><p>C'est un document qu'il a rempli lui-même : il ne prouve rien à lui seul, et le PDF le dit en première page. Traitez-le comme tout document remis par une personne que vous accompagnez, selon les règles de votre structure sur les données personnelles et le secret professionnel.</p></details>
+      <details><summary>Et si un parent me montre un message inquiétant ou me parle de violences ?</summary><p>L'appli ne remplace pas votre évaluation. Les numéros d'urgence (17, 112, SMS 114, 3919, 119) et le parcours protégé y figurent. Pour les professionnels qui mettent en œuvre la protection de l'enfance ou y apportent leur concours, la transmission sans délai d'une information préoccupante reste la règle (art. L. 226-2-1 CASF).</p></details>
+      <details><summary>Convient-elle à tous les parents ?</summary><p>Elle demande de lire le français, mais chaque fiche peut être lue à voix haute. Elle ne convient pas en Nouvelle-Calédonie, en Polynésie française ni à Wallis-et-Futuna, où les règles sont différentes. Elle ne propose pas de médiation, et elle ne pousse jamais à la médiation en cas de violences.</p></details>
+      <details><summary>Les informations juridiques sont-elles à jour ?</summary><p>Chaque règle cite son texte, vérifié sur Légifrance ; la date de vérification est affichée sur les fiches. Les changements sont listés ci-dessous, dans « Ce qui a changé ».</p></details>
+      <details><summary>Comment la montrer pendant un entretien ou une réunion d'équipe ?</summary><p>Ouvrez le <a href="app.html#demo">mode démonstration</a> : l'appli se remplit de données fictives (calendrier, messages, frais, pension), rien n'est enregistré, et un bouton « Quitter » ramène à l'appli normale.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="nouveautes">
+  <div class="wrap">
+    <h2>Ce qui a changé</h2>
+    <p class="sub">Les principales nouveautés et vérifications, de la plus récente à la plus ancienne.</p>
+    <ul class="news">
+      <li><time datetime="2026-12-03">3 déc. 2026</time><span>Mode démonstration pour les professionnels ; fiche en petit format ; questions fréquentes.</span></li>
+      <li><time datetime="2026-12-03">3 déc. 2026</time><span>Nouvelle fiche « Quand ça ne se passe pas comme prévu » (enfant non remis, pension impayée, décision à revoir) ; suivi de la pension mois par mois ; rappel de la revalorisation annuelle.</span></li>
+      <li><time datetime="2026-12-03">3 déc. 2026</time><span>Rappel de sauvegarde ; alerte la veille de chaque changement de garde dans l'agenda ; modèles de messages pour le passage de relais ; nombre de jours chez chaque parent sur l'année.</span></li>
+      <li><time datetime="2026-12-03">3 déc. 2026</time><span>Contrôle complet : les 60 articles cités revérifiés sur Légifrance, montants et calendrier scolaire contrôlés.</span></li>
+      <li><time datetime="2026-12-01">1<sup>er</sup> déc. 2026</time><span>Cette page pour les professionnels et sa fiche A4 ; fiche « Résidence alternée et prestations » (allocations familiales, CMG, AJPP).</span></li>
+      <li><time datetime="2026-11-26">26 nov. 2026</time><span>Encadré « La CAF vous accompagne » : séances « Parents après la séparation », parcours séparation, 3238.</span></li>
+      <li><time datetime="2026-11-24">24 nov. 2026</time><span>Partage du calendrier avec l'autre parent par lien ou QR code ; « Mon dossier » en PDF ; fiche « Combien ça coûte ? » ; contribution de 50 € pour saisir le juge.</span></li>
+      <li><time datetime="2026-11-12">12 nov. 2026</time><span>Relecture juridique complète ; calendrier de garde sur mesure.</span></li>
+      <li><time datetime="2026-11-06">6 nov. 2026</time><span>« Qui décide : un parent ou les deux ? » : 37 situations de la vie courante.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -283,8 +357,41 @@ footer p{margin:6px 0}
 </div>
 </div>
 
+<div id="a6Print" aria-hidden="true"><div class="a6">
+  <div class="a6-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <p class="a6-h">Séparés, <span>toujours parents.</span></p>
+  <p class="a6-l">L'appli gratuite pour s'organiser, écrire à l'autre parent sans conflit et faire ses démarches.</p>
+  <div class="a6-qr"><img src="qr-fiche-pros.svg" alt="QR code vers entredeuxtoits.fr"><div><b>entredeuxtoits.fr</b><span>Gratuite · sans compte · vos données restent sur votre téléphone</span></div></div>
+  <div class="a6-by"><span>Remis par :</span><i></i></div>
+  <div class="a6-sos"><b>En danger ?</b> 17 · 112 · SMS 114 · Violences <b>3919</b> · Enfant en danger <b>119</b></div>
+</div><div class="a6">
+  <div class="a6-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <p class="a6-h">Séparés, <span>toujours parents.</span></p>
+  <p class="a6-l">L'appli gratuite pour s'organiser, écrire à l'autre parent sans conflit et faire ses démarches.</p>
+  <div class="a6-qr"><img src="qr-fiche-pros.svg" alt="QR code vers entredeuxtoits.fr"><div><b>entredeuxtoits.fr</b><span>Gratuite · sans compte · vos données restent sur votre téléphone</span></div></div>
+  <div class="a6-by"><span>Remis par :</span><i></i></div>
+  <div class="a6-sos"><b>En danger ?</b> 17 · 112 · SMS 114 · Violences <b>3919</b> · Enfant en danger <b>119</b></div>
+</div><div class="a6">
+  <div class="a6-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <p class="a6-h">Séparés, <span>toujours parents.</span></p>
+  <p class="a6-l">L'appli gratuite pour s'organiser, écrire à l'autre parent sans conflit et faire ses démarches.</p>
+  <div class="a6-qr"><img src="qr-fiche-pros.svg" alt="QR code vers entredeuxtoits.fr"><div><b>entredeuxtoits.fr</b><span>Gratuite · sans compte · vos données restent sur votre téléphone</span></div></div>
+  <div class="a6-by"><span>Remis par :</span><i></i></div>
+  <div class="a6-sos"><b>En danger ?</b> 17 · 112 · SMS 114 · Violences <b>3919</b> · Enfant en danger <b>119</b></div>
+</div><div class="a6">
+  <div class="a6-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <p class="a6-h">Séparés, <span>toujours parents.</span></p>
+  <p class="a6-l">L'appli gratuite pour s'organiser, écrire à l'autre parent sans conflit et faire ses démarches.</p>
+  <div class="a6-qr"><img src="qr-fiche-pros.svg" alt="QR code vers entredeuxtoits.fr"><div><b>entredeuxtoits.fr</b><span>Gratuite · sans compte · vos données restent sur votre téléphone</span></div></div>
+  <div class="a6-by"><span>Remis par :</span><i></i></div>
+  <div class="a6-sos"><b>En danger ?</b> 17 · 112 · SMS 114 · Violences <b>3919</b> · Enfant en danger <b>119</b></div>
+</div></div>
+
 <script>
 (function(){
+  var a6=document.querySelector("#a6Print .a6"), b6=document.getElementById("previewA6");
+  if(a6&&b6){ var c6=a6.cloneNode(true); c6.setAttribute("aria-hidden","true"); b6.appendChild(c6);
+    var fit6=function(){ var w=c6.offsetWidth; if(w) b6.style.setProperty("--k", b6.clientWidth / w); }; fit6(); window.addEventListener("resize",fit6); window.addEventListener("load",fit6); }
   var src=document.getElementById("fiche-a4"), box=document.getElementById("preview");
   if(src&&box){
     var c=src.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-hidden","true"); box.appendChild(c);
@@ -293,6 +400,8 @@ footer p{margin:6px 0}
   }
   function stat(path,title){ var n=0; (function go(){ if(window.goatcounter&&window.goatcounter.count){ try{ window.goatcounter.count({path:path,title:title,event:true}); }catch(e){} } else if(n++<20) setTimeout(go,500); })(); }
   var p=document.getElementById("printBtn"); if(p) p.addEventListener("click",function(){ stat("fiche-pros-impression","Fiche pros imprimée depuis la page"); window.print(); });
+  var p6=document.getElementById("printA6"); if(p6) p6.addEventListener("click",function(){ stat("fiche-pros-impression","Fiche pros imprimée depuis la page"); document.body.classList.add("print-a6"); window.print(); setTimeout(function(){ document.body.classList.remove("print-a6"); },500); });
+  window.addEventListener("afterprint",function(){ document.body.classList.remove("print-a6"); });
   var d=document.getElementById("dlPdf"); if(d) d.addEventListener("click",function(){ stat("fiche-pros-pdf","Fiche pros téléchargée en PDF"); });
 })();
 </script>

@@ -1,9 +1,9 @@
-ENTRE DEUX TOITS – site (version de la mise à jour 22, préparée le 03/12/2026)
+ENTRE DEUX TOITS – site (version de la mise à jour 23, préparée le 03/12/2026)
 Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 - index.html : page de présentation (entredeuxtoits.fr)
 - app.html : l'appli (entredeuxtoits.fr/app.html)
-- pros.html : page « Pour les professionnels » (entredeuxtoits.fr/pros.html), avec la fiche A4 pour les parents ; fiche-pros.pdf : la même fiche en PDF ; qr-fiche-pros.svg : son QR code (https://entredeuxtoits.fr/?utm_campaign=fiche-pros)
+- pros.html : page « Pour les professionnels » (entredeuxtoits.fr/pros.html), avec la fiche A4 et la fiche petit format A6 (4 par page, imprimée depuis la page), les questions fréquentes et « Ce qui a changé » ; mode démonstration de l'appli : entredeuxtoits.fr/app.html#demo ; fiche-pros.pdf : la même fiche en PDF ; qr-fiche-pros.svg : son QR code (https://entredeuxtoits.fr/?utm_campaign=fiche-pros)
 - manifest.webmanifest, sw.js : installation et fonctionnement hors connexion (pros.html est aussi gardée hors connexion)
 - count.js : compteur de visites GoatCounter (licence ISC), hébergé ici pour ne charger aucun code d'un autre site
 - qrcode.js : fabrication du QR code du calendrier partagé, sur le téléphone (qrcode-generator 1.4.4, Kazuhiko Arase, licence MIT)
@@ -14,7 +14,7 @@ Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 METTRE À JOUR
 - « Add file » > « Upload files », déposer les fichiers modifiés (ils remplacent ceux du même nom), puis « Commit changes ».
-- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (mise à jour 22 : edt-v23 ; prochaine mise à jour : edt-v24, puis edt-v25…).
+- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (mise à jour 23 : edt-v24 ; prochaine mise à jour : edt-v25, puis edt-v26…).
 - Annuaire : chaque trimestre, ouvrir outil-extraction-annuaire.html, envoyer le fichier obtenu à Claude, qui prépare les nouveaux annuaire.json et communes.json.
 
 IMPORTANT

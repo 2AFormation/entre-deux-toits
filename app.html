@@ -70,6 +70,9 @@ textarea{min-height:70px;resize:vertical}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .verdict{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0 6px}
 .verdict.ok{color:var(--ok)} .verdict.warn{color:var(--warn)}
+.demo{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff3bf;color:#4a3500;border-radius:12px;padding:8px 12px;margin:0 16px 8px;font-size:13.5px;line-height:1.35}
+.demo button{flex:none;border:0;border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;background:#4a3500;color:#fff;cursor:pointer}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .demo{background:#3d3216;color:#ffe8a3}:root:not([data-theme="light"]) .demo button{background:#ffe8a3;color:#2a1f00}}
 .tip{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .tip b{display:block}
 .tip .alt{margin-top:4px}
@@ -1448,7 +1451,8 @@ function aRender(){
     <select id="m_v" style="margin-top:6px;display:none"></select>
     <label>Prénom(s) de vos enfants <em>— facultatif</em></label><input id="m_e" placeholder="Léa et Tom" value="${esc(ME.enf||"")}">
     <label>Comment nommer l'autre parent dans l'appli ? <em>— facultatif</em></label><input id="m_o" placeholder="Papa, Maman, son prénom…">
-    <div class="actions"><button class="btn main" onclick="aSave()">C'est parti</button></div></div>`; return; }
+    <div class="actions"><button class="btn main" onclick="aSave()">C'est parti</button></div></div>
+    ${DEMO?"":`<p class="meta" style="text-align:center;margin:4px 0 12px">Vous voulez d'abord voir à quoi elle ressemble ?<br><button class="lnk" style="border:0;cursor:pointer" onclick="demoStart()">👀 Découvrir avec un exemple</button></p>`}`; return; }
   const t=new Date(), today=new Date(t.getFullYear(),t.getMonth(),t.getDate(),12);
   const nm=p=>p===1?"vous":(G.p2||"l'autre parent");
   const w0=who(today).p; let next=null;
@@ -1527,9 +1531,11 @@ const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let DB=null;
 function idb(){ if(DB) return Promise.resolve(DB); return new Promise((res,rej)=>{ const r=indexedDB.open("entre-deux-toits",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(DB=r.result); r.onerror=()=>rej(r.error); }); }
 async function kvGet(k){ try{ const db=await idb(); return await new Promise(r=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>r(q.result); q.onerror=()=>r(undefined); }); }catch(e){ return undefined; } }
-async function kvSet(k,v){ try{ const db=await idb(); await new Promise(r=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(v,k); t.oncomplete=r; t.onerror=r; }); }catch(e){} }
-async function kvDel(k){ try{ const db=await idb(); await new Promise(r=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").delete(k); t.oncomplete=r; t.onerror=r; }); }catch(e){} }
-async function kvClear(){ try{ const db=await idb(); await new Promise(r=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").clear(); t.oncomplete=r; t.onerror=r; }); }catch(e){} }
+let DEMO=false; /* mode démonstration (mise à jour 23) : données fictives, rien n'est écrit sur le téléphone */
+function demoNo(){ if(!DEMO) return false; toast("En démonstration, rien n'est enregistré : cette action est désactivée."); return true; }
+async function kvSet(k,v){ if(DEMO) return; try{ const db=await idb(); await new Promise(r=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(v,k); t.oncomplete=r; t.onerror=r; }); }catch(e){} }
+async function kvDel(k){ if(DEMO) return; try{ const db=await idb(); await new Promise(r=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").delete(k); t.oncomplete=r; t.onerror=r; }); }catch(e){} }
+async function kvClear(){ if(DEMO) return; try{ const db=await idb(); await new Promise(r=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").clear(); t.oncomplete=r; t.onerror=r; }); }catch(e){} }
 const IT_NEW=600000, IT_OLD=250000; /* données créées avant la mise à jour 11 : 250 000 itérations */
 async function deriveKey(code,salt,it){ const k=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveKey"]); return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:it||IT_OLD,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]); }
 async function seal(obj,key){ const iv=crypto.getRandomValues(new Uint8Array(12)); const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(obj))); return {iv:b64(iv),ct:b64(new Uint8Array(ct))}; }
@@ -1753,8 +1759,8 @@ function coffreHTML(){ return `
     <input type="file" id="sv_f" accept=".edt,application/json" style="display:none" onchange="restoreFile(this)">
     <div class="actions"><button class="btn ghost" onclick="if(!sv_c.value){toast('Indiquez d\\'abord le code de la sauvegarde.');return;} sv_f.click()">⬆️ Restaurer une sauvegarde</button></div></div>
   <div class="card"><h2>🧹 Tout effacer</h2><p>Supprime toutes les données de l'appli sur ce téléphone.</p>
-    <div class="actions"><button class="btn ghost danger" onclick="askBox('Toutes les données et tous les documents seront supprimés de ce téléphone. Continuer ?','Tout effacer',async()=>{await kvClear();location.reload();})">Effacer toutes mes données</button></div></div>`; }
-async function setCode(){ const a=cf_1.value, b=cf_2.value;
+    <div class="actions"><button class="btn ghost danger" onclick="if(!demoNo())askBox('Toutes les données et tous les documents seront supprimés de ce téléphone. Continuer ?','Tout effacer',async()=>{await kvClear();location.reload();})">Effacer toutes mes données</button></div></div>`; }
+async function setCode(){ if(demoNo()) return; const a=cf_1.value, b=cf_2.value;
   if(a.length<6){ toast("Le code doit contenir au moins 6 caractères."); return; }
   if(/^(\d)\1+$/.test(a)||/^(\d\d)\1+$/.test(a)||/^(\d\d\d)\1+$/.test(a)||"0123456789".includes(a)||"9876543210".includes(a)){ toast("Ce code est trop facile à deviner. Choisissez-en un autre."); return; }
   if(a!==b){ toast("Les deux codes ne sont pas identiques."); return; }
@@ -1762,24 +1768,24 @@ async function setCode(){ const a=cf_1.value, b=cf_2.value;
   const salt=crypto.getRandomValues(new Uint8Array(16)); KEY=await deriveKey(a,salt,IT_NEW); META={prot:true,salt:b64(salt),num:/^\d+$/.test(a),it:IT_NEW};
   await kvSet("meta",META); for(const [id,data] of docs) await kvSet("doc:"+id, await wrap(data)); await saveNow();
   toast("C'est fait : vos données sont chiffrées."); oOpen("coffre"); }
-async function removeCode(){ askBox("Sans code, vos données ne seront plus chiffrées. Continuer ?","Retirer le code",async()=>{
+async function removeCode(){ if(demoNo()) return; askBox("Sans code, vos données ne seront plus chiffrées. Continuer ?","Retirer le code",async()=>{
   const docs=[]; for(const d of DOCS) docs.push([d.id, await unwrap(await kvGet("doc:"+d.id))]);
   META={prot:false,salt:null}; KEY=null; await kvSet("meta",META); for(const [id,data] of docs) await kvSet("doc:"+id,data); await saveNow(); toast("Code retiré."); oOpen("coffre"); }); }
-function addDoc(inp){ const f=inp.files[0]; inp.value=""; if(!f) return; if(f.size>8e6){ toast("Fichier trop lourd (8 Mo au plus)."); return; }
+function addDoc(inp){ const f=inp.files[0]; inp.value=""; if(!f||demoNo()) return; if(f.size>8e6){ toast("Fichier trop lourd (8 Mo au plus)."); return; }
   const r=new FileReader(); r.onload=async()=>{ const id=Date.now().toString(36); DOCS.unshift({id,n:f.name,t:f.type,s:f.size,d:new Date().toLocaleDateString("fr-FR")});
     await kvSet("doc:"+id, await wrap({data:r.result})); await saveNow(); docList(); toast("Document ajouté au coffre-fort."); }; r.readAsDataURL(f); }
 function docList(){ const l=document.getElementById("cf_l"); if(!l) return;
   l.innerHTML = DOCS.length ? DOCS.map(d=>`<div class="exp"><span>${d.t.startsWith("image")?"🖼️":"📄"} ${esc(d.n)}<br><span class="meta">${d.d} · ${Math.round(d.s/1024)} Ko</span></span><span style="white-space:nowrap"><button class="chip" onclick="openDoc('${d.id}')">Voir</button> <button class="chip" onclick="delDoc('${d.id}')">✕</button></span></div>`).join("") : `<p class="meta">Aucun document.</p>`; }
 async function openDoc(id){ const o=await unwrap(await kvGet("doc:"+id)); if(!o) return; const b=await (await fetch(o.data)).blob(); window.open(URL.createObjectURL(b),"_blank"); }
 function delDoc(id){ askBox("Supprimer ce document du coffre-fort ?","Supprimer",async()=>{ DOCS=DOCS.filter(d=>d.id!==id); await kvDel("doc:"+id); await saveNow(); docList(); }); }
-async function backup(){ const code=sv_c.value; if(code.length<6){ toast("Choisissez un code d'au moins 6 caractères pour la sauvegarde."); return; }
+async function backup(){ if(demoNo()) return; const code=sv_c.value; if(code.length<6){ toast("Choisissez un code d'au moins 6 caractères pour la sauvegarde."); return; }
   const docs={}; for(const d of DOCS) docs[d.id]=await unwrap(await kvGet("doc:"+d.id));
   ME.bk=iso(new Date()); ME.bkLater=""; await saveNow(); const sl=document.getElementById("sv_last"); if(sl) sl.textContent="Dernière sauvegarde : le "+D(ME.bk).toLocaleDateString("fr-FR")+".";
   const salt=crypto.getRandomValues(new Uint8Array(16)), k=await deriveKey(code,salt,IT_NEW), box=await seal({state:snapshot(),docs},k);
   const file=JSON.stringify({app:"entre-deux-toits",v:2,it:IT_NEW,date:new Date().toISOString(),salt:b64(salt),...box});
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([file],{type:"application/json"})); a.download=`sauvegarde-entre-deux-toits-${iso(new Date())}.edt`; document.body.appendChild(a); a.click(); a.remove();
   toast("Sauvegarde créée. Gardez le fichier et son code."); }
-function restoreFile(inp){ const f=inp.files[0]; inp.value=""; if(!f) return; const r=new FileReader();
+function restoreFile(inp){ const f=inp.files[0]; inp.value=""; if(!f||demoNo()) return; const r=new FileReader();
   r.onload=async()=>{ try{ const j=JSON.parse(r.result); if(j.app!=="entre-deux-toits") throw 0;
       const o=await unseal(j, await deriveKey(sv_c.value, ub64(j.salt), j.it));
       askBox("Les données actuelles de ce téléphone seront remplacées par la sauvegarde. Continuer ?","Restaurer",async()=>{
@@ -1827,7 +1833,7 @@ const TTS=`<button class="tts" onclick="speak(this)">🔊 Écouter</button>`;
 /* ================= INSTALLATION ================= */
 let installEvt=null; window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; });
 /* Mesure d'audience anonyme (GoatCounter, sans cookie) : seulement des compteurs, jamais le contenu saisi */
-function stat(path,title,event){ let n=0; (function go(){ if(window.goatcounter && window.goatcounter.count){ try{ window.goatcounter.count({path,title,event:!!event}); }catch(e){} } else if(n++<20) setTimeout(go,500); })(); }
+function stat(path,title,event){ if(DEMO) return; let n=0; (function go(){ if(window.goatcounter && window.goatcounter.count){ try{ window.goatcounter.count({path,title,event:!!event}); }catch(e){} } else if(n++<20) setTimeout(go,500); })(); }
 window.addEventListener("load",()=>{ stat("app.html","Appli : ouverture"); if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) stat("ouverture-appli-installee","Ouverture depuis l'icône installée",true); });
 window.addEventListener("appinstalled",()=>stat("installation-android","Installation (Android / ordinateur)",true));
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;
@@ -1861,10 +1867,32 @@ function linkLabels(root){ (root||document).querySelectorAll("label:not([for])")
   if(!el) return; if(!el.id) el.id="champ-"+(++LBLN); l.htmlFor=el.id; }); }
 new MutationObserver(()=>linkLabels()).observe(document.body,{childList:true,subtree:true});
 
+/* ================= MODE DÉMONSTRATION (mise à jour 23) =================
+   Ouvert par entredeuxtoits.fr/app.html#demo ou depuis l'écran de bienvenue. Données fictives en mémoire :
+   rien n'est lu ni écrit sur le téléphone (kvSet, kvDel, kvClear bloqués), aucun compteur. « Quitter » recharge l'appli normale. */
+function demoLoad(){ const t=new Date(), j=n=>new Date(t.getFullYear(),t.getMonth(),t.getDate()-n,12), fdt=(n,h)=>{ const x=j(n); x.setHours(h,12); return x.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}); }, fdj=n=>j(n).toLocaleDateString("fr-FR"), ym=n=>{ const x=new Date(t.getFullYear(),t.getMonth()-n,1,12); return iso(x).slice(0,7); };
+  let ven=j(0); while(ven.getDay()!==5) ven=new Date(ven.getTime()-DAY); const r=new Date(t.getTime()+10*DAY);
+  Object.assign(ME,{prenom:"Camille",cp:"69003",ville:"Lyon",lat:45.7597,lon:4.8422,enf:"Léa et Tom",horsZone:false,bk:iso(t),bkRef:iso(t)});
+  Object.assign(G,{p1:"Moi",p2:"Sam",r:"alt",j:"5",z:"A",d:iso(ven),w:"1",v:"1",pv:"moitie",ev:"quinzaine",cl:"2",cy:"",ex:{[iso(new Date(t.getTime()+12*DAY))]:1}});
+  frais=[{l:"Cantine du mois",d:fdj(1),p:1,s:50,m:84.6},{l:"Licence de judo de Tom",d:fdj(15),p:2,s:50,m:120},{l:"Lunettes de Léa (reste à charge)",d:fdj(28),p:1,s:50,m:60}];
+  journal=[{d:fdt(2,18),th:"🎒 École",t:"Bonjour,\nLa réunion parents-professeurs de Léa a lieu jeudi à 18 h. Peux-tu me dire si tu viens ?\nMerci."},{d:fdt(9,20),th:"🔁 Passage",t:"Bonjour,\nJ'ai mis dans le sac de Tom : son kimono et ses chaussons. Peux-tu me rendre son manteau au prochain passage ?\nMerci."}];
+  brouillons=[{h:"",d:fdt(1,22),t:"Tu oublies TOUJOURS le carnet de liaison !!!"}];
+  dDone={desaccord:[0,1]};
+  FV=FICHE.map(()=>""); Object.assign(FV,{0:"Léa",1:"…… (fictif)",3:"Aucune connue",5:"CE2",7:"Danse, mercredi à 14 h",8:"Taille 134 · pointure 32",10:"Son lapin en tissu, une histoire le soir"});
+  PEN={r:"recois",m:"180",ifp:false,rv:String(r.getMonth()+1).padStart(2,"0")+"-"+String(r.getDate()).padStart(2,"0"),rvDone:"",l:[{mo:ym(1),v:180,e:"ok",n:""},{mo:ym(2),v:100,e:"part",n:"le reste promis le mois suivant"},{mo:ym(3),v:180,e:"ok",n:""}]};
+  CV={}; DOCS=[]; tv="tu"; }
+function demoBar(){ if(document.getElementById("demoBar")) return; const b=document.createElement("div"); b.id="demoBar"; b.className="demo"; b.setAttribute("role","status");
+  b.innerHTML=`<span><b>Démonstration</b> avec des données fictives : rien n'est enregistré.</span><button type="button" onclick="demoQuit()">Quitter</button>`;
+  document.querySelector("header").insertAdjacentElement("afterend",b); }
+function demoStart(){ DEMO=true; demoLoad(); demoBar(); startApp(); goTab("accueil"); toast("Démonstration : explorez librement, rien n'est enregistré."); }
+function demoQuit(){ location.replace(location.pathname); }
+window.addEventListener("hashchange",()=>{ if(location.hash==="#demo") location.reload(); });
+
 /* ================= DÉMARRAGE ================= */
 async function startApp(){ aRender(); oHome(); dHome(); renderThemes(); modele(0); linkLabels(); if(SH_IN){ const x=SH_IN; SH_IN=null; shOpen(x); } }
-(async()=>{ const m=await kvGet("meta"); if(m) META=m;
-  if(META.prot) lockScreen(); else { restore(await kvGet("state")); startApp(); }
+const DEMO_IN=(()=>{ try{ if(location.hash==="#demo"){ history.replaceState(null,"",location.pathname+location.search); return true; } }catch(e){} return false; })();
+(async()=>{ if(DEMO_IN) demoStart(); else { const m=await kvGet("meta"); if(m) META=m;
+  if(META.prot) lockScreen(); else { restore(await kvGet("state")); startApp(); } }
   if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 })();
