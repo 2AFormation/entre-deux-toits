@@ -16,7 +16,7 @@
   --bg:#eef1f5; --phone:#ffffff; --ink:#1d2433; --soft:#5d6779; --line:#e2e6ee;
   --brand:#3b5bdb; --brand-soft:#e8edff; --ok:#237032; --ok-soft:#e6f4ea;
   --warn:#9a4f00; --warn-soft:#fff3e0; --mark:#ffe08a;
-  --sante:#e03131; --ecole:#1971c2; --activ:#2f9e44; --vac:#f08c00; --plan:#7048e8; --frais:#0c8599; --autre:#868e96;
+  --sante:#e03131; --ecole:#1971c2; --activ:#2f9e44; --vac:#f08c00; --plan:#7048e8; --relais:#d6336c; --frais:#0c8599; --autre:#868e96;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -384,6 +384,12 @@ const THEMES = {
   plan:{n:"Planning",i:"📅",c:"var(--plan)",m:[
     ["Échanger un week-end","Je ne pourrai pas accueillir {E} le week-end du ………… (…………).","{Peux} t'en occuper ce week-end-là ?","Je te propose en échange le week-end du …………"],
     ["Retard / horaire","Je serai en retard le ………… : j'arriverai vers …………","Je voulais te prévenir.",""]
+  ]},
+  relais:{n:"Passage",i:"🔁",c:"var(--relais)",m:[
+    ["Nouvelles au passage","Quelques nouvelles de {E} pour le passage de ce ………… : nuits …………, repas …………, santé …………","Prévu dans les prochains jours : ………… (devoirs, papier à signer, rendez-vous).","Je reste joignable si besoin."],
+    ["Affaires dans le sac","J'ai mis dans le sac de {E} : …………","{Peux} me rendre ………… au prochain passage ?",""],
+    ["Heure du passage","Pour le passage de {E} du …………, je propose ………… à ………… (lieu).","{Es} d'accord ?","Si cela ne te convient pas, propose-moi une autre heure."],
+    ["Objet oublié","{E} a oublié ………… chez moi.","Je peux le déposer le ………… ou le mettre dans son sac au prochain passage.",""]
   ]},
   frais:{n:"Frais",i:"💶",c:"var(--frais)",m:[
     ["Dépense à partager","J'ai payé ………… pour {E} (………… €, facture jointe).","{Peux} me rembourser ta part, soit ………… € ?","Avant le ………… si possible."],
@@ -854,7 +860,12 @@ function gardeHTML(){ return `
     <div class="leg"><span><i style="background:#3b5bdb"></i><span id="l1"></span></span><span><i style="background:#c2410c"></i><span id="l2"></span></span><span>• vacances scolaires</span><span>◆ jour modifié</span></div>
     <p class="meta" style="margin:6px 0 0">Un échange ponctuel (fête, anniversaire, week-end déplacé) ? <b>Touchez le jour</b> pour le passer chez l'autre parent. Touchez-le encore pour revenir au rythme habituel.</p>
     <div id="g_info" class="meta" style="margin-top:8px"></div>
+    <div id="g_anb" style="margin-top:6px"><label for="g_an">Sur une année</label><select id="g_an" onchange="G_AN=this.value;gAnnee()"></select></div>
+    <p id="g_ans" style="margin:6px 0 0" aria-live="polite"></p>
+    <p class="meta" style="margin:2px 0 0">Un repère pour s'organiser, selon le calendrier ci-dessus et les jours modifiés : le jour d'un changement compte pour le parent chez qui l'enfant arrive. Ce n'est pas un calcul officiel (CAF, impôts…).</p>
+    <label class="ck" for="g_al" style="margin-top:10px"><input type="checkbox" id="g_al" ${G.al?"checked":""} onchange="G.al=this.checked?1:0;scheduleSave()"><span>Me prévenir la veille de chaque changement, à 18 h</span></label>
     <div class="actions"><button class="btn main" onclick="gIcs()">📲 Ajouter à mon agenda</button><button class="btn ghost" id="g_exb" onclick="gExClear()">Effacer les jours modifiés</button></div>
+    <p class="meta" style="margin-top:6px">L'alerte est enregistrée dans votre agenda : c'est lui qui vous prévient, même appli fermée. Certains agendas (Google Agenda notamment) ne gardent pas les alertes d'un fichier importé : réglez alors une notification pour les événements « toute la journée » dans votre agenda.</p>
     <p class="meta" style="margin-top:8px">Dates des vacances : arrêtés du 22 octobre 2025 et du 21 juillet 2026. La rentrée de septembre 2028 n'est pas encore publiée : l'appli la fixe provisoirement au 1er septembre 2028.</p>${ME.horsZone?`<p class="alert" style="margin-top:8px">Corse et outre-mer : votre académie a son propre calendrier. Les dates affichées sont celles de la zone ${G.z} ; vérifiez-les auprès de votre académie.</p>`:""}
     <p class="meta">Ce calendrier sert à s'organiser. S'il existe un jugement ou une convention homologuée, c'est ce document qui fait foi : seul le juge peut le modifier (art. 373-2-7 et 373-2-13 C. civ.).</p>
   </div>
@@ -940,20 +951,34 @@ function gRender(){
     .concat(PONTS.filter(([a,b])=>D(a)<=new Date(y,m+1,0,12)&&D(b)>new Date(y,m,1,12)).map(v=>v[2]));
   const finVac=D(VAC[G.z][VAC[G.z].length-1][1]), apres=new Date(y,m+1,0,12)>=finVac;
   shStatus();
+  gAnnee();
   g_info.innerHTML=`Ce mois-ci : ${c1} jours avec ${esc(p1)}, ${c2} avec ${esc(p2)}.`+(vs.length?"<br>"+vs.join("<br>"):"")+(apres?`<br><b>Les vacances scolaires après l'été 2028 ne sont pas encore publiées : elles ne sont pas affichées.</b>`:"");
 }
 
+/* --- Jours chez chaque parent sur une année scolaire (mise à jour 21) --- */
+let G_AN="";
+function gAnnees(){ const fin=D(VAC[G.z][VAC[G.z].length-1][1]), l=[]; const y0=new Date().getMonth()>=8?new Date().getFullYear():new Date().getFullYear()-1;
+  for(let y=y0;y<y0+3;y++){ if(new Date(y+1,7,31,12)<fin) l.push(String(y)); } return l; }
+function gAnnee(){ const sel=document.getElementById("g_an"), out=document.getElementById("g_ans"); if(!sel||!out) return;
+  const l=gAnnees(), cur=sel.value; if(cur && l.includes(cur)) G_AN=cur; if(!l.length){ sel.parentElement.style.display="none"; out.textContent=""; return; }
+  if(!l.includes(G_AN)) G_AN=l[0];
+  sel.innerHTML=l.map(y=>`<option value="${y}" ${y===G_AN?"selected":""}>Année scolaire ${y}-${+y+1}</option>`).join("");
+  const p1=G.p1||"Vous", p2=G.p2||"L'autre parent"; let c1=0,c2=0;
+  for(let d=new Date(+G_AN,8,1,12), e=new Date(+G_AN+1,7,31,12); d<=e; d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12)) who(d).p===1?c1++:c2++;
+  const t=c1+c2, pc=x=>Math.round(x/t*100);
+  out.innerHTML=`Du 1<sup>er</sup> septembre ${G_AN} au 31 août ${+G_AN+1} : <b>${c1} jours avec ${esc(p1)}</b> (${pc(c1)} %), <b>${c2} avec ${esc(p2)}</b> (${pc(c2)} %).`; }
+
 function gIcs(){
-  const p1=G.p1||"Vous", p2=G.p2||"L'autre parent";
+  const p1=G.p1||"Vous", p2=G.p2||"L'autre parent", alb=document.getElementById("g_al"), al=alb?alb.checked:!!G.al;
   let d=new Date(); d=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
   const end=new Date(d.getTime()+300*DAY), ev=[]; let cur=null;
   for(;d<=end;d=new Date(d.getTime()+DAY)){ const w=who(d).p;
     if(!cur||cur.p!==w){ if(cur) ev.push(cur); cur={p:w,s:new Date(d),e:new Date(d)}; } else cur.e=new Date(d); }
   ev.push(cur);
   const f=x=>iso(x).replace(/-/g,""), stamp=f(new Date())+"T000000Z", ic=t=>String(t).replace(/[\\;,]/g,c=>"\\"+c).replace(/\r?\n/g," ");
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Entre Deux Toits//FR"].concat(...ev.map((e,i)=>["BEGIN:VEVENT",`UID:dm-${i}-${f(e.s)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(e.s)}`,`DTEND;VALUE=DATE:${f(new Date(e.e.getTime()+DAY))}`,`SUMMARY:${ic("Enfants chez "+(e.p===1?p1:p2))}`,"END:VEVENT"]),["END:VCALENDAR"]).join("\r\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Entre Deux Toits//FR"].concat(...ev.map((e,i)=>["BEGIN:VEVENT",`UID:dm-${i}-${f(e.s)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(e.s)}`,`DTEND;VALUE=DATE:${f(new Date(e.e.getTime()+DAY))}`,`SUMMARY:${ic("Enfants chez "+(e.p===1?p1:p2))}`].concat(al&&i>0?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ic("Demain : enfants chez "+(e.p===1?p1:p2))}`,"TRIGGER:-PT6H","END:VALARM"]:[],["END:VEVENT"])),["END:VCALENDAR"]).join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="calendrier-garde.ics"; a.click();
-  toast(`${ev.length} périodes exportées. Ouvrez le fichier pour les ajouter à votre agenda.`);
+  toast(`${ev.length} périodes exportées${al?", avec une alerte la veille de chaque changement":""}. Ouvrez le fichier pour les ajouter à votre agenda.`);
 }
 
 /* --- Partager le calendrier (mise à jour 16) ---
@@ -1371,6 +1396,7 @@ function aRender(){
       <div class="actions"><button class="btn ghost" onclick="goTab('outils');oOpen('garde')">Voir le calendrier</button></div></div>
     ${comBox()}
     ${vtxt}
+    ${bkBox()}
     ${route}
     <div class="tiles">
       <button class="tile" onclick="goTab('messages');show('ecrire')"><span>✍️</span>Écrire un message<small>Modèles par thème</small></button>
@@ -1390,6 +1416,18 @@ let CPL=[];
 async function cpLook(v){ const sel=document.getElementById("m_v"); if(!/^\d{5}$/.test(v)){ sel.style.display="none"; CPL=[]; return; }
   try{ const C=await comData(); CPL=C.data.filter(c=>c[1].split(" ").includes(v)).sort((a,b)=>a[0].localeCompare(b[0],"fr")); }catch(e){ CPL=[]; }
   sel.innerHTML=CPL.map((c,i)=>`<option value="${i}" ${c[0]===ME.ville?"selected":""}>${esc(c[0])}</option>`).join(""); sel.style.display=CPL.length>1?"block":"none"; }
+/* --- Rappel de sauvegarde (mise à jour 21) : tout reste sur le téléphone, rien n'est envoyé --- */
+function hasData(){ return !!(frais.length||journal.length||brouillons.length||DOCS.length||FV.some(v=>String(v||"").trim())||Object.keys(CV||{}).length); }
+function bkDays(x){ return x?Math.floor((D(iso(new Date()))-D(x))/DAY):9999; }
+function bkBox(){ if(!hasData()) return "";
+  const t=iso(new Date()); if(!ME.bkRef){ ME.bkRef=t; scheduleSave(); }
+  const ref=[ME.bk||ME.bkRef, ME.bkLater||""].sort().pop();
+  if(bkDays(ref)<30) return "";
+  return `<div class="card" style="border-left:6px solid var(--vac)"><b>💾 Pensez à faire une sauvegarde</b><p style="margin:4px 0 0">Vos données ne sont que sur ce téléphone. S'il est perdu, cassé ou changé, une sauvegarde permet de tout retrouver. Elle est chiffrée par un code que vous choisissez.</p>
+    <p class="meta" style="margin:4px 0 0">${ME.bk?"Dernière sauvegarde : le "+D(ME.bk).toLocaleDateString("fr-FR")+".":"Aucune sauvegarde pour l'instant."}</p>
+    <div class="actions"><button class="btn ghost" onclick="bkGo()">Faire une sauvegarde</button><button class="btn ghost" onclick="ME.bkLater=iso(new Date());scheduleSave();aRender()">Plus tard</button></div></div>`; }
+function bkGo(){ goTab("outils"); oOpen("coffre"); setTimeout(()=>{ const c=document.getElementById("sv_c"); if(c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.focus({preventScroll:true}); } },60); }
+
 function aSave(){ ME.prenom=m_p.value.trim(); ME.cp=m_c.value.trim(); ME.enf=m_e.value.trim(); if(m_o.value.trim()) G.p2=m_o.value.trim();
   if(!ME.prenom){toast("Indiquez votre prénom.");return;}
   if(/^\d{5}$/.test(ME.cp)){ G.z=zoneOf(ME.cp); ME.horsZone=horsZone(ME.cp);
@@ -1627,6 +1665,7 @@ function coffreHTML(){ return `
     <div class="actions"><button class="btn ghost" onclick="cf_f.click()">＋ Ajouter une photo ou un PDF</button></div>
     <div id="cf_l" style="margin-top:8px"></div>${META.prot?"":`<p class="alert" style="margin-top:8px">Sans code, les documents sont enregistrés sur le téléphone mais pas chiffrés. Choisissez d'abord un code ci-dessus.</p>`}</div>
   <div class="card"><h2>💾 Ma sauvegarde</h2><p>Un fichier chiffré qui contient toutes vos données et vos documents. Gardez-le en lieu sûr (sur un autre appareil, ou envoyé à vous-même) pour changer de téléphone ou en cas de perte.</p>
+    <p class="meta" id="sv_last">${ME.bk?"Dernière sauvegarde : le "+D(ME.bk).toLocaleDateString("fr-FR")+".":"Aucune sauvegarde pour l'instant."}${hasData()?" L'appli vous le rappelle sur l'accueil tous les 30 jours.":""}</p>
     <label>Code de la sauvegarde</label><input id="sv_c" type="password" autocomplete="off" placeholder="Il vous sera demandé pour la restaurer">
     <div class="actions"><button class="btn main" onclick="backup()">⬇️ Créer la sauvegarde</button></div>
     <input type="file" id="sv_f" accept=".edt,application/json" style="display:none" onchange="restoreFile(this)">
@@ -1653,6 +1692,7 @@ async function openDoc(id){ const o=await unwrap(await kvGet("doc:"+id)); if(!o)
 function delDoc(id){ askBox("Supprimer ce document du coffre-fort ?","Supprimer",async()=>{ DOCS=DOCS.filter(d=>d.id!==id); await kvDel("doc:"+id); await saveNow(); docList(); }); }
 async function backup(){ const code=sv_c.value; if(code.length<6){ toast("Choisissez un code d'au moins 6 caractères pour la sauvegarde."); return; }
   const docs={}; for(const d of DOCS) docs[d.id]=await unwrap(await kvGet("doc:"+d.id));
+  ME.bk=iso(new Date()); ME.bkLater=""; await saveNow(); const sl=document.getElementById("sv_last"); if(sl) sl.textContent="Dernière sauvegarde : le "+D(ME.bk).toLocaleDateString("fr-FR")+".";
   const salt=crypto.getRandomValues(new Uint8Array(16)), k=await deriveKey(code,salt,IT_NEW), box=await seal({state:snapshot(),docs},k);
   const file=JSON.stringify({app:"entre-deux-toits",v:2,it:IT_NEW,date:new Date().toISOString(),salt:b64(salt),...box});
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([file],{type:"application/json"})); a.download=`sauvegarde-entre-deux-toits-${iso(new Date())}.edt`; document.body.appendChild(a); a.click(); a.remove();

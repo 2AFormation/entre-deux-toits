@@ -1,4 +1,4 @@
-ENTRE DEUX TOITS – site (version du 03/12/2026)
+ENTRE DEUX TOITS – site (version de la mise à jour 21, préparée le 03/12/2026)
 Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 - index.html : page de présentation (entredeuxtoits.fr)
@@ -14,7 +14,7 @@ Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 METTRE À JOUR
 - « Add file » > « Upload files », déposer les fichiers modifiés (ils remplacent ceux du même nom), puis « Commit changes ».
-- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (en ligne : edt-v21 ; prochaine mise à jour : edt-v22, puis edt-v23…).
+- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (mise à jour 21 : edt-v22 ; prochaine mise à jour : edt-v23, puis edt-v24…).
 - Annuaire : chaque trimestre, ouvrir outil-extraction-annuaire.html, envoyer le fichier obtenu à Claude, qui prépare les nouveaux annuaire.json et communes.json.
 
 IMPORTANT
