@@ -139,6 +139,53 @@ footer p{margin:6px 0}
 .a6 .a6-by i{flex:1;border-bottom:.3mm dashed #8a93a3;height:5mm}
 .a6 .a6-sos{position:absolute;left:0;right:0;bottom:0;background:#c92a2a;color:#fff;font-size:2.9mm;text-align:center;padding:2.4mm 4mm;line-height:1.35}
 #a6Print{display:none}
+/* ===== Fiches à imprimer (mise à jour 24) ===== */
+.sheet{width:210mm;height:297mm;background:#FFF6EC;color:#1d2433;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;position:relative;overflow:hidden;line-height:1.35;padding:13mm 16mm 0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .s-top{display:flex;align-items:center;gap:3mm;font-size:5mm}
+.sheet .s-top img{width:11mm;height:11mm}
+.sheet .s-top span{margin-left:auto;font-size:3.2mm;color:#5d6779}
+.sheet h2{font-size:10.5mm;line-height:1.05;margin:7mm 0 3mm;letter-spacing:-.4mm;font-weight:800}
+.sheet h2 span{color:#E8590C;display:block}
+.sheet .s-lead{font-size:4.4mm;color:#3d4558;margin:0 0 5mm}
+.sheet h3{font-size:5mm;margin:5.5mm 0 2.5mm}
+.sheet p,.sheet li,.sheet .s-card,.sheet .s-bad,.sheet .s-good,.sheet .s-step,.sheet .s-box{font-size:3.9mm}
+.sheet ul{margin:0;padding-left:6mm}
+.sheet li{margin:0 0 1.6mm}
+.sheet .s-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.sheet .s-card{background:#fff;border-radius:4mm;padding:3.5mm 4mm;min-height:17mm}
+.sheet .s-L{float:left;font-size:11mm;font-weight:800;color:#3B5BDB;line-height:.95;margin-right:3mm}
+.sheet .s-card b,.sheet .s-bad b,.sheet .s-good b,.sheet .s-box b{display:block;font-size:4.5mm;margin-bottom:.8mm}
+.sheet .s-bad{background:#ffe3e3;border-radius:4mm;padding:3.5mm 4mm}
+.sheet .s-good{background:#d3f9d8;border-radius:4mm;padding:3.5mm 4mm}
+.sheet .s-note{font-size:3.5mm;color:#5d6779;margin-top:4mm}
+.sheet .s-num{display:flex;gap:4mm;align-items:baseline;padding:1.7mm 0;border-bottom:.3mm solid #eadfd2;font-size:3.9mm}
+.sheet .s-num b{font-size:6.4mm;min-width:30mm;color:#c92a2a;flex:none}
+.sheet .s-num.s-blue b{color:#3B5BDB}
+.sheet .s-lines div{border-bottom:.3mm dashed #8a93a3;height:8.5mm;font-size:3.8mm;display:flex;align-items:flex-end;padding-bottom:1mm}
+.sheet table{width:100%;border-collapse:collapse;font-size:3.8mm}
+.sheet td{padding:2.4mm 2mm;border-bottom:.3mm solid #eadfd2;vertical-align:top}
+.sheet td:first-child{font-weight:800;width:34mm;color:#3B5BDB;font-size:4.4mm}
+.sheet .s-src{font-size:3.1mm;color:#5d6779;margin-top:3mm}
+.sheet .s-step{display:flex;gap:4mm;margin:0 0 4mm}
+.sheet .s-step>i{flex:none;width:9mm;height:9mm;border-radius:50%;background:#3B5BDB;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:4.4mm}
+.sheet .s-step b{font-size:4.5mm}
+.sheet .s-step em{font-style:normal;color:#5d6779;font-size:3.4mm}
+.sheet .s-box{background:#fff;border-radius:4mm;padding:4mm;margin-top:2mm}
+.sheet .s-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4mm;padding:4mm 16mm;background:#fff;font-size:3.1mm;color:#5d6779;line-height:1.3}
+.sheet .s-foot img{width:17mm;height:17mm;flex:none}
+.sheet .s-foot b{color:#3B5BDB;font-size:4.4mm;display:block}
+.sheet .s-foot .s-v{margin-left:auto;max-width:62mm;text-align:right;font-size:2.8mm}
+#sheetsPrint{display:none}
+.shGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.shCard{display:flex;flex-direction:column;gap:10px}
+.shPrev{width:100%;aspect-ratio:210/297;overflow:hidden;border-radius:8px;box-shadow:0 10px 24px rgba(29,36,51,.18);position:relative;background:#FFF6EC}
+.shPrev .sheet{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.3))}
+.shCard h3{margin:4px 0 0}
+.shCard>p{margin:0;color:var(--soft);font-size:15px}
+.shCard>.btn{margin-top:auto;align-self:flex-start}
+@media (max-width:900px){.shGrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.shGrid{grid-template-columns:1fr}.shPrev{max-width:320px}}
+
 .previewA6{width:100%;max-width:300px;aspect-ratio:105/148.5;overflow:hidden;border-radius:10px;box-shadow:0 14px 30px rgba(29,36,51,.2);position:relative}
 .previewA6 .a6{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.7));outline:0}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
@@ -154,9 +201,12 @@ section.alt .faq details{background:var(--bg)}
 @page{size:A4;margin:0}
 @media print{
   html,body{background:#FFF6EC!important;margin:0}
-  body>*:not(#fichePrint):not(#a6Print){display:none!important}
+  body>*:not(#fichePrint):not(#a6Print):not(#sheetsPrint){display:none!important}
   #fichePrint{display:block}
-  body.print-a6 #fichePrint{display:none!important}
+  body.print-a6 #fichePrint,body.print-sheet #fichePrint{display:none!important}
+  body.print-sheet #sheetsPrint{display:block}
+  body.print-sheet #sheetsPrint .sheet{display:none}
+  body.print-sheet[data-sheet="bref"] #sh-bref,body.print-sheet[data-sheet="num"] #sh-num,body.print-sheet[data-sheet="couts"] #sh-couts,body.print-sheet[data-sheet="kit"] #sh-kit{display:block}
   body.print-a6 #a6Print{display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;width:210mm;height:297mm}
 }
 </style>
@@ -175,7 +225,7 @@ section.alt .faq details{background:var(--bg)}
       <a class="btn main" href="#fiche">La fiche à remettre aux parents</a>
       <a class="btn ghost" href="app.html#demo">Essayer avec un exemple</a>
     </div>
-    <div class="jump"><a href="#fait">Ce qu'elle fait</a><a href="#limites">Ce qu'elle ne fait pas</a><a href="#presenter">Comment la présenter</a><a href="#fiche">Les fiches</a><a href="#questions">Questions fréquentes</a><a href="#nouveautes">Ce qui a changé</a></div>
+    <div class="jump"><a href="#fait">Ce qu'elle fait</a><a href="#limites">Ce qu'elle ne fait pas</a><a href="#presenter">Comment la présenter</a><a href="#fiche">La fiche pour les parents</a><a href="#imprimer">Fiches à imprimer</a><a href="#questions">Questions fréquentes</a><a href="#nouveautes">Ce qui a changé</a></div>
   </div>
 </div>
 
@@ -271,7 +321,20 @@ section.alt .faq details{background:var(--bg)}
   </div>
 </section>
 
-<section id="questions" class="alt">
+<section id="imprimer" class="alt">
+  <div class="wrap">
+    <h2>D'autres fiches à imprimer</h2>
+    <p class="sub">Pour un affichage, un atelier collectif ou une réunion d'équipe. Format A4, à imprimer depuis cette page.</p>
+    <div class="shGrid">
+      <div class="shCard"><div class="shPrev" data-sheet="bref" role="img" aria-label="Aperçu de la fiche « Écrire sans que ça dégénère »"></div><h3>Écrire sans que ça dégénère</h3><p>La méthode BREF, un exemple avant / après et les réflexes avant d'envoyer.</p><button class="btn ghost small" type="button" data-print="bref">🖨 Imprimer</button></div>
+      <div class="shCard"><div class="shPrev" data-sheet="num" role="img" aria-label="Aperçu de la fiche « Les numéros utiles »"></div><h3>Les numéros utiles</h3><p>Urgence, violences, enfant en danger, Point-justice, CAF, pension, et des lignes pour vos contacts locaux.</p><button class="btn ghost small" type="button" data-print="num">🖨 Imprimer</button></div>
+      <div class="shCard"><div class="shPrev" data-sheet="couts" role="img" aria-label="Aperçu de la fiche « Combien ça coûte ? »"></div><h3>Combien ça coûte ?</h3><p>Ce qui est gratuit, la contribution de 50 €, la médiation, l'avocat, l'aide juridictionnelle.</p><button class="btn ghost small" type="button" data-print="couts">🖨 Imprimer</button></div>
+      <div class="shCard"><div class="shPrev" data-sheet="kit" role="img" aria-label="Aperçu de la fiche « Présenter l'appli en équipe »"></div><h3>Présenter l'appli en équipe</h3><p>Un déroulé de dix minutes avec le mode démonstration, pour une réunion d'équipe ou un partenaire.</p><button class="btn ghost small" type="button" data-print="kit">🖨 Imprimer</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
   <div class="wrap">
     <h2>Questions fréquentes</h2>
     <p class="sub">Celles que se posent souvent les professionnels avant de parler de l'appli.</p>
@@ -287,11 +350,12 @@ section.alt .faq details{background:var(--bg)}
   </div>
 </section>
 
-<section id="nouveautes">
+<section id="nouveautes" class="alt">
   <div class="wrap">
     <h2>Ce qui a changé</h2>
     <p class="sub">Les principales nouveautés et vérifications, de la plus récente à la plus ancienne.</p>
     <ul class="news">
+      <li><time datetime="2026-12-04">4 déc. 2026</time><span>Fiches à imprimer : méthode BREF, numéros utiles, « Combien ça coûte ? », et un déroulé pour présenter l'appli en réunion d'équipe.</span></li>
       <li><time datetime="2026-12-03">3 déc. 2026</time><span>Mode démonstration pour les professionnels ; fiche en petit format ; questions fréquentes.</span></li>
       <li><time datetime="2026-12-03">3 déc. 2026</time><span>Nouvelle fiche « Quand ça ne se passe pas comme prévu » (enfant non remis, pension impayée, décision à revoir) ; suivi de la pension mois par mois ; rappel de la revalorisation annuelle.</span></li>
       <li><time datetime="2026-12-03">3 déc. 2026</time><span>Rappel de sauvegarde ; alerte la veille de chaque changement de garde dans l'agenda ; modèles de messages pour le passage de relais ; nombre de jours chez chaque parent sur l'année.</span></li>
@@ -305,7 +369,7 @@ section.alt .faq details{background:var(--bg)}
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Une remarque de terrain ?</h2>
     <p class="sub" style="margin-bottom:18px">Une erreur repérée, une situation fréquente qui manque, un besoin des parents que vous recevez : écrivez-nous à <a href="mailto:2aa.formation@gmail.com">2aa.formation@gmail.com</a>. L'appli est gratuite et le restera.</p>
@@ -357,6 +421,66 @@ section.alt .faq details{background:var(--bg)}
 </div>
 </div>
 
+<div id="sheetsPrint" aria-hidden="true"><div class="sheet" id="sh-bref"><div class="s-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <h2>Écrire à l'autre parent <span>sans que ça dégénère</span></h2>
+  <p class="s-lead">Quatre repères pour un message qui obtient une réponse, même quand c'est tendu.</p>
+  <div class="s-grid">
+    <div class="s-card"><span class="s-L">B</span><b>Bref</b>Un sujet, quelques lignes.</div>
+    <div class="s-card"><span class="s-L">R</span><b>Renseigné</b>Des faits, des dates, des heures.</div>
+    <div class="s-card"><span class="s-L">E</span><b>Engageant</b>Un ton correct, même si c'est difficile.</div>
+    <div class="s-card"><span class="s-L">F</span><b>Ferme</b>Une demande claire, et on s'arrête là.</div>
+  </div>
+  <h3>Avant, après</h3>
+  <div class="s-grid">
+    <div class="s-bad"><b>Avant</b>« Tu es vraiment irresponsable !!! Tu ne ramènes JAMAIS Léa à l'heure, comme d'habitude. Bravo. »</div>
+    <div class="s-good"><b>Après</b>« Bonjour, dimanche, Léa est arrivée à 19 h 30 au lieu de 18 h. Peux-tu me prévenir si tu as du retard ? Merci. »</div>
+  </div>
+  <h3>Avant d'envoyer</h3>
+  <ul>
+    <li>Un message, un sujet : c'est la façon la plus sûre d'obtenir une réponse.</li>
+    <li>Un message difficile ? Laissez-le reposer une heure.</li>
+    <li>Vous n'êtes pas obligé·e de répondre aux reproches : répondez à la question pratique.</li>
+    <li>L'enfant n'a pas à porter les messages entre ses parents.</li>
+    <li>Relisez-vous : ce message pourrait-il être lu par un juge sans vous gêner ?</li>
+  </ul>
+  <p class="s-note">Dans l'appli : des modèles prêts à remplir et une relecture qui signale les mots qui risquent de bloquer la réponse. Méthode BREF, d'après la méthode BIFF de Bill Eddy.</p>
+<div class="s-foot"><img src="qr-fiche-pros.svg" alt=""><div><b>entredeuxtoits.fr</b>L'appli gratuite pour les parents séparés : sans compte, sans publicité, les données restent sur le téléphone.</div><div class="s-v">Information générale, vérifiée le 03/12/2026. Elle ne remplace pas l'avis d'un professionnel du droit.</div></div></div><div class="sheet" id="sh-num"><div class="s-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <h2>Les numéros <span>utiles</span></h2>
+  <p class="s-lead">À garder à portée de main. Les appels d'urgence et d'écoute sont gratuits.</p>
+  <h3>En cas de danger</h3>
+  <div class="s-num"><b>17</b><span>Police ou gendarmerie</span></div>
+  <div class="s-num"><b>112</b><span>Numéro d'urgence européen</span></div>
+  <div class="s-num"><b>114</b><span>Par SMS, si vous ne pouvez pas parler à voix haute</span></div>
+  <div class="s-num"><b>3919</b><span>Violences : écoute et orientation, gratuit, 24 h/24</span></div>
+  <div class="s-num"><b>119</b><span>Enfant en danger : gratuit, 24 h/24</span></div>
+  <div class="s-num"><b>116 006</b><span>France Victimes : aide aux victimes, gratuit</span></div>
+  <h3>S'informer, se faire aider</h3>
+  <div class="s-num s-blue"><b>30 39</b><span>Point-justice : conseil juridique gratuit (09 70 82 31 90 depuis une collectivité d'outre-mer ou l'étranger)</span></div>
+  <div class="s-num s-blue"><b>3230</b><span>CAF : prestations, séances « Parents après la séparation »</span></div>
+  <div class="s-num s-blue"><b>3238</b><span>Pension alimentaire (CAF et MSA) : du lundi au vendredi, 9 h - 16 h 30, prix d'un appel local</span></div>
+  <h3>Près de chez vous</h3>
+  <div class="s-lines"><div>Point-justice :</div><div>Médiation familiale :</div><div>Service social :</div><div>Autre :</div></div>
+<div class="s-foot"><img src="qr-fiche-pros.svg" alt=""><div><b>entredeuxtoits.fr</b>L'appli gratuite pour les parents séparés : sans compte, sans publicité, les données restent sur le téléphone.</div><div class="s-v">Information générale, vérifiée le 03/12/2026. Elle ne remplace pas l'avis d'un professionnel du droit.</div></div></div><div class="sheet" id="sh-couts"><div class="s-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <h2>Séparation : <span>combien ça coûte ?</span></h2>
+  <p class="s-lead">Beaucoup de démarches sont gratuites. Voici l'essentiel, pour la France métropolitaine et les départements d'outre-mer.</p>
+  <table>
+    <tr><td>Gratuit</td><td>Faire homologuer une convention parentale par le juge ; demander à la CAF ou à la MSA un titre exécutoire pour la pension (parents non mariés) ; le versement de la pension par la CAF ou la MSA ; demander une ordonnance de protection ; le premier entretien d'information de médiation familiale ; un conseil au Point-justice.</td></tr>
+    <tr><td>50 €</td><td>Demander au juge aux affaires familiales de fixer ou de modifier la résidence des enfants, le droit de visite ou la pension. Payé une fois par procédure, par timbre fiscal électronique. Pas dû avec l'aide juridictionnelle, pour l'homologation d'une convention ni pour une ordonnance de protection.</td></tr>
+    <tr><td>Selon vos revenus</td><td>Les séances de médiation familiale dans un service conventionné par la CAF : de 2 € à 131 € par séance et par parent (barème national de la Cnaf). Chez un médiateur libéral, le prix est libre.</td></tr>
+    <tr><td>Prix libre</td><td>L'avocat. Il doit vous faire signer une convention d'honoraires. Il est obligatoire pour divorcer (un avocat par époux pour un divorce par consentement mutuel, plus 41,20 € hors taxes pour le dépôt chez le notaire), pas pour une demande au juge hors divorce.</td></tr>
+  </table>
+  <h3>Si vos revenus sont modestes</h3>
+  <p>L'aide juridictionnelle prend en charge tout ou partie des frais : avocat, contribution de 50 €, commissaire de justice. Plafonds 2026 pour une personne seule (revenu fiscal de référence) : 100 % jusqu'à 12 957 €, 55 % jusqu'à 15 316 €, 25 % jusqu'à 19 433 €. Ils augmentent avec le nombre de personnes du foyer.</p>
+  <p class="s-src">Art. 1635 bis Q CGI ; art. 373-2-2 C. civ. ; art. L. 582-2 CSS ; art. 10 loi n° 71-1130 ; art. A. 444-173-1 C. com. ; art. 10 loi n° 91-647. Le détail et les liens officiels sont dans l'appli, fiche « Combien ça coûte ? ».</p>
+<div class="s-foot"><img src="qr-fiche-pros.svg" alt=""><div><b>entredeuxtoits.fr</b>L'appli gratuite pour les parents séparés : sans compte, sans publicité, les données restent sur le téléphone.</div><div class="s-v">Information générale, vérifiée le 03/12/2026. Elle ne remplace pas l'avis d'un professionnel du droit.</div></div></div><div class="sheet" id="sh-kit"><div class="s-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
+  <h2>Présenter l'appli <span>en réunion d'équipe</span></h2>
+  <p class="s-lead">Dix minutes, avec un écran ou un téléphone. Rien à installer, rien à créer.</p>
+  <div class="s-step"><i>1</i><div><b>Ce que c'est</b> <em>2 min</em><br>Une appli gratuite pour les parents séparés, sans compte et sans publicité. Tout reste sur le téléphone du parent : le professionnel n'a accès à rien.</div></div>
+  <div class="s-step"><i>2</i><div><b>La montrer</b> <em>4 min</em><br>Ouvrez <b>entredeuxtoits.fr/app.html#demo</b> : l'appli se remplit de données fictives, rien n'est enregistré. Montrez l'accueil et le calendrier, un message et sa relecture, « Qui décide : un parent ou les deux ? », les démarches et « Mon dossier ».</div></div>
+  <div class="s-step"><i>3</i><div><b>Ce qu'elle ne fait pas</b> <em>2 min</em><br>Pas de conseil personnalisé, pas de médiation. Elle n'envoie rien à personne. Elle ne remplace pas l'évaluation du professionnel ni, quand elle est due, la transmission d'une information préoccupante.</div></div>
+  <div class="s-step"><i>4</i><div><b>Comment la proposer</b> <em>2 min</em><br>« C'est une appli gratuite, sans compte : ce que vous y écrivez reste sur votre téléphone, je n'y ai pas accès. Elle vous aide à écrire à l'autre parent sans que ça dégénère, à tenir le calendrier et à savoir quelles démarches faire. »<br>La proposer sans l'imposer, ne jamais la remplir à la place du parent, conseiller un code et une sauvegarde. Si le parent a peur : le parcours protégé et le bouton de sortie rapide.</div></div>
+  <div class="s-box"><b>À préparer</b>La fiche à remettre aux parents (A4 ou petit format) et, si besoin, les fiches « BREF », « Numéros utiles » et « Combien ça coûte ? » : entredeuxtoits.fr/pros.html. Les questions fréquentes des professionnels y sont aussi.</div>
+<div class="s-foot"><img src="qr-fiche-pros.svg" alt=""><div><b>entredeuxtoits.fr</b>L'appli gratuite pour les parents séparés : sans compte, sans publicité, les données restent sur le téléphone.</div><div class="s-v">Information générale, vérifiée le 03/12/2026. Elle ne remplace pas l'avis d'un professionnel du droit.</div></div></div></div>
 <div id="a6Print" aria-hidden="true"><div class="a6">
   <div class="a6-top"><img src="icone.svg" alt=""><b>Entre Deux Toits</b><span>par 2A Formation</span></div>
   <p class="a6-h">Séparés, <span>toujours parents.</span></p>
@@ -392,6 +516,10 @@ section.alt .faq details{background:var(--bg)}
   var a6=document.querySelector("#a6Print .a6"), b6=document.getElementById("previewA6");
   if(a6&&b6){ var c6=a6.cloneNode(true); c6.setAttribute("aria-hidden","true"); b6.appendChild(c6);
     var fit6=function(){ var w=c6.offsetWidth; if(w) b6.style.setProperty("--k", b6.clientWidth / w); }; fit6(); window.addEventListener("resize",fit6); window.addEventListener("load",fit6); }
+  document.querySelectorAll(".shPrev").forEach(function(bx){ var s=document.getElementById("sh-"+bx.getAttribute("data-sheet")); if(!s) return; var c=s.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-hidden","true"); bx.appendChild(c);
+    var f=function(){ var w=c.offsetWidth; if(w) bx.style.setProperty("--k", bx.clientWidth / w); }; f(); window.addEventListener("resize",f); window.addEventListener("load",f); });
+  document.querySelectorAll("[data-print]").forEach(function(b){ b.addEventListener("click",function(){ document.body.setAttribute("data-sheet",b.getAttribute("data-print")); document.body.classList.add("print-sheet"); window.print(); setTimeout(function(){ document.body.classList.remove("print-sheet"); document.body.removeAttribute("data-sheet"); },500); }); });
+  window.addEventListener("afterprint",function(){ document.body.classList.remove("print-sheet"); document.body.removeAttribute("data-sheet"); });
   var src=document.getElementById("fiche-a4"), box=document.getElementById("preview");
   if(src&&box){
     var c=src.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-hidden","true"); box.appendChild(c);
