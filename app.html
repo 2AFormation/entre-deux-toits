@@ -132,6 +132,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .qrbox{width:210px;max-width:70%;margin:6px auto 4px;background:#fff;border-radius:10px;padding:6px}
 .qrbox svg{display:block;width:100%;height:auto}
 .cal .d.ex::before{content:"◆";position:absolute;top:1px;right:4px;font-size:9px;line-height:1}
+.cal .d i.fe{position:absolute;top:1px;left:4px;font-size:9px;line-height:1;font-style:normal}
+.anrow{border-top:1px solid var(--line);padding-top:6px;margin-top:8px}
 .calnav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 .calnav button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:5px 12px;cursor:pointer}
 .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;margin-top:8px;color:var(--soft)}
@@ -839,9 +841,9 @@ const VAC = { /* arrêtés du 22/10/2025 (2026-2027) et du 21/07/2026 (2027-2028
 const PONTS = [["2027-05-07","2027-05-09","Pont de l'Ascension (pas de classe le vendredi 7 et le samedi 8 mai 2027)"],["2028-05-26","2028-05-28","Pont de l'Ascension (pas de classe le vendredi 26 et le samedi 27 mai 2028)"]];
 const D = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d,12); };
 const DAY = 864e5, iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const G={p1:"Moi",p2:"l'autre parent",r:"alt",j:"5",z:"C",d:"2026-11-06",w:"1",v:"1",mw:"3",wed:"2",pv:"moitie",ev:"moitie",cl:"2",cy:"",ex:{}};
+const G={p1:"Moi",p2:"l'autre parent",r:"alt",j:"5",z:"C",d:"2026-11-06",w:"1",v:"1",mw:"3",wed:"2",pv:"moitie",ev:"moitie",cl:"2",cy:"",ex:{},fm:"",fp:"",an:[]};
 let gMonth = new Date(); gMonth = new Date(gMonth.getFullYear(), gMonth.getMonth(), 1, 12);
-const G_KEYS=["p1","p2","r","j","z","d","w","v","mw","wed","pv","ev","cl"];
+const G_KEYS=["p1","p2","r","j","z","d","w","v","mw","wed","pv","ev","cl","fm","fp"];
 const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 function gOpt(id,opts,lab){ return `<select id="${id}" aria-label="${lab||""}">${opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select>`; }
 function gardeHTML(){ return `
@@ -871,10 +873,22 @@ function gardeHTML(){ return `
     <p class="meta" style="margin:6px 0 0">Les années impaires, c'est l'inverse. L'année retenue est celle du début des vacances (2026 pour Noël 2026).</p>
   </div>
   <div class="card">
+    <h2>🎂 Fêtes et anniversaires</h2>
+    <p class="meta" style="margin:4px 0 6px">Si votre jugement ou votre convention dit chez qui sont les enfants ces jours-là, réglez-le ici une fois pour toutes : le calendrier, l'agenda et le lien de partage en tiennent compte.</p>
+    <label for="g_fm">Fête des mères</label>${gOpt("g_fm",GF_OPT,"Fête des mères")}
+    <label for="g_fp">Fête des pères</label>${gOpt("g_fp",GF_OPT,"Fête des pères")}
+    <p class="meta" id="g_fdates" style="margin:6px 0 0"></p>
+    <label style="margin-top:12px">Anniversaires</label>
+    <div id="g_anl"></div>
+    <div class="actions" id="g_anadd"><button class="btn ghost" onclick="gAnAdd()">＋ Ajouter un anniversaire</button></div>
+    <p class="meta" style="margin:6px 0 0">« Les années paires » : les années impaires, c'est l'inverse. Le prénom reste sur votre téléphone : il n'est jamais mis dans le lien de partage. Un 29 février compte le 28 février les autres années.</p>
+    <p class="meta" style="margin:6px 0 0">Fête des mères : le dernier dimanche de mai, ou le premier dimanche de juin quand la Pentecôte tombe ce jour-là (art. D. 215-2 du Code de l'action sociale et des familles). Fête des pères : aucun texte ne la fixe ; par usage, le troisième dimanche de juin. Le calendrier compte la journée entière : si votre document prévoit seulement quelques heures, c'est lui qui fait foi.</p>
+  </div>
+  <div class="card">
     <div class="calnav"><button onclick="gMove(-1)" aria-label="Mois précédent">‹</button><b id="g_m" aria-live="polite"></b><button onclick="gMove(1)" aria-label="Mois suivant">›</button></div>
     <div class="cal" id="g_cal"></div>
-    <div class="leg"><span><i style="background:#3b5bdb"></i><span id="l1"></span></span><span><i style="background:#c2410c"></i><span id="l2"></span></span><span>• vacances scolaires</span><span>◆ jour modifié</span></div>
-    <p class="meta" style="margin:6px 0 0">Un échange ponctuel (fête, anniversaire, week-end déplacé) ? <b>Touchez le jour</b> pour le passer chez l'autre parent. Touchez-le encore pour revenir au rythme habituel.</p>
+    <div class="leg"><span><i style="background:#3b5bdb"></i><span id="l1"></span></span><span><i style="background:#c2410c"></i><span id="l2"></span></span><span>• vacances scolaires</span><span>◆ jour modifié</span><span>★ fête ou anniversaire</span></div>
+    <p class="meta" style="margin:6px 0 0">Un échange ponctuel (week-end déplacé, événement familial) ? <b>Touchez le jour</b> pour le passer chez l'autre parent. Touchez-le encore pour revenir au rythme habituel. Les fêtes et les anniversaires se règlent plus haut, une fois pour toutes.</p>
     <div id="g_info" class="meta" style="margin-top:8px"></div>
     <div id="g_anb" style="margin-top:6px"><label for="g_an">Sur une année</label><select id="g_an" onchange="G_AN=this.value;gAnnee()"></select></div>
     <p id="g_ans" style="margin:6px 0 0" aria-live="polite"></p>
@@ -888,7 +902,7 @@ function gardeHTML(){ return `
   <div class="card">
     <h2>🔗 Partager avec l'autre parent</h2>
     <p style="margin:4px 0 6px">Envoyez ce calendrier à l'autre parent par un lien ou un QR code. Il le voit sans créer de compte, et peut l'enregistrer dans son appli ou l'ajouter à son agenda.</p>
-    <p class="meta" style="margin:0">Le lien contient le rythme, les vacances et les jours modifiés à venir. Il est fabriqué sur votre téléphone : rien n'est envoyé sur un serveur. Aucun prénom, aucune adresse.</p>
+    <p class="meta" style="margin:0">Le lien contient le rythme, les vacances, les jours modifiés à venir, et les fêtes et anniversaires réglés (jour et mois seulement). Il est fabriqué sur votre téléphone : rien n'est envoyé sur un serveur. Aucun prénom, aucune adresse.</p>
     <div id="g_shout"></div>
     <div class="actions" id="g_shbt"><button class="btn main" onclick="shMake()">Créer le lien et le QR code</button></div>
     <p class="meta" id="g_shst" style="margin:8px 0 0"></p>
@@ -931,12 +945,13 @@ function who(d){
       else if(rule==="quinzaine") p = Math.floor(i/14)%2===0 ? first : 3-first;
       else if(rule==="normal") p = base(d);
       else p = i<Math.floor(n/2) ? first : 3-first;
+      const fj=gJour(d); if(fj&&fj.p) p=fj.p;
       if(G.ex && G.ex[k]) p=3-p;
-      return {p, vac:true, ex:!!(G.ex&&G.ex[k])};
+      return {p, vac:true, ex:!!(G.ex&&G.ex[k]), fe:fj?fj.nom:""};
     }
   }
-  let p=base(d); if(G.ex && G.ex[k]) p=3-p;
-  return {p, vac:false, ex:!!(G.ex&&G.ex[k])};
+  let p=base(d); const fj=gJour(d); if(fj&&fj.p) p=fj.p; if(G.ex && G.ex[k]) p=3-p;
+  return {p, vac:false, ex:!!(G.ex&&G.ex[k]), fe:fj?fj.nom:""};
 }
 function gShow(){ const r=G.r; const sh=(id,v)=>{const e=document.getElementById(id); if(e) e.style.display=v?"":"none";};
   const lab=document.getElementById("g_dlab"); if(lab) lab.innerHTML=(r==="we"||r==="wem")?"Point de départ <em>— un samedi ou un dimanche, et chez qui l'enfant passe ce week-end</em>":"Point de départ <em>— une date où vous savez qui a l'enfant</em>";
@@ -949,7 +964,7 @@ function gCyToggle(i){ const cy=gCy().split(""); cy[i]=cy[i]==="1"?"2":"1"; G.cy
 function gCyFrom(){ G.cy=""; gCy(); gCyRender(); gRender(); scheduleSave(); }
 function gExToggle(k){ G.ex=G.ex||{}; if(G.ex[k]) delete G.ex[k]; else G.ex[k]=1; gRender(); scheduleSave(); }
 function gExClear(){ askBox("Revenir au rythme habituel pour tous les jours modifiés ?","Effacer",()=>{ G.ex={}; oOpen("garde"); scheduleSave(); }); }
-function gInit(){ G_KEYS.forEach(k=>{ const el=document.getElementById("g_"+k); if(el) el.value=G[k]; }); document.querySelectorAll("#o-content input,#o-content select").forEach(el=>el.oninput=()=>{ if(el.id==="g_cl"||el.id==="g_d") G.cy=""; gRender(); }); gRender(); }
+function gInit(){ G_KEYS.forEach(k=>{ const el=document.getElementById("g_"+k); if(el) el.value=G[k]; }); document.querySelectorAll("#o-content input:not([data-an]),#o-content select:not([data-an])").forEach(el=>el.oninput=()=>{ if(el.id==="g_cl"||el.id==="g_d") G.cy=""; gRender(); }); gAnRender(); gRender(); }
 function gMove(n){ gMonth=new Date(gMonth.getFullYear(),gMonth.getMonth()+n,1,12); gRender(); }
 function gRender(){
   G_KEYS.forEach(k=>{ const el=document.getElementById("g_"+k); if(el) G[k]=el.value; });
@@ -959,16 +974,17 @@ function gRender(){
   g_m.textContent=gMonth.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
   const y=gMonth.getFullYear(), m=gMonth.getMonth(), first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate();
   let h=["L","M","M","J","V","S","D"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(first);
-  const t=iso(new Date()); let c1=0,c2=0;
+  const t=iso(new Date()); let c1=0,c2=0; const fl=[];
   for(let i=1;i<=n;i++){ const d=new Date(y,m,i,12), w=who(d), k=iso(d); w.p===1?c1++:c2++;
-    h+=`<button class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${k===t?"today":""}" style="border:0;cursor:pointer" onclick="gExToggle('${k}')" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : chez ${esc(w.p===1?p1:p2)}${w.ex?", jour modifié":""}">${i}</button>`; }
+    if(w.fe) fl.push(`★ ${esc(w.fe)} : ${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}, chez ${esc(w.p===1?p1:p2)}`);
+    h+=`<button class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${k===t?"today":""}" style="border:0;cursor:pointer" onclick="gExToggle('${k}')" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : chez ${esc(w.p===1?p1:p2)}${w.ex?", jour modifié":""}${w.fe?", "+esc(w.fe):""}">${i}${w.fe?'<i class="fe" aria-hidden="true">★</i>':""}</button>`; }
   g_cal.innerHTML=h; const exb=document.getElementById("g_exb"); if(exb) exb.style.display=Object.keys(G.ex||{}).length?"":"none";
   const vs=VAC[G.z].filter(([a,b])=>D(a)<=new Date(y,m+1,0,12)&&D(b)>new Date(y,m,1,12)).map(v=>`${v[2]} : du ${D(v[0]).toLocaleDateString("fr-FR")} au ${new Date(D(v[1])-DAY).toLocaleDateString("fr-FR")}`)
     .concat(PONTS.filter(([a,b])=>D(a)<=new Date(y,m+1,0,12)&&D(b)>new Date(y,m,1,12)).map(v=>v[2]));
   const finVac=D(VAC[G.z][VAC[G.z].length-1][1]), apres=new Date(y,m+1,0,12)>=finVac;
   shStatus();
-  gAnnee();
-  g_info.innerHTML=`Ce mois-ci : ${c1} jours avec ${esc(p1)}, ${c2} avec ${esc(p2)}.`+(vs.length?"<br>"+vs.join("<br>"):"")+(apres?`<br><b>Les vacances scolaires après l'été 2028 ne sont pas encore publiées : elles ne sont pas affichées.</b>`:"");
+  gAnnee(); gFDates();
+  g_info.innerHTML=`Ce mois-ci : ${c1} jours avec ${esc(p1)}, ${c2} avec ${esc(p2)}.`+(vs.length?"<br>"+vs.join("<br>"):"")+(fl.length?"<br>"+fl.join("<br>"):"")+(apres?`<br><b>Les vacances scolaires après l'été 2028 ne sont pas encore publiées : elles ne sont pas affichées.</b>`:"");
 }
 
 /* --- Jours chez chaque parent sur une année scolaire (mise à jour 21) --- */
@@ -984,49 +1000,93 @@ function gAnnee(){ const sel=document.getElementById("g_an"), out=document.getEl
   const t=c1+c2, pc=x=>Math.round(x/t*100);
   out.innerHTML=`Du 1<sup>er</sup> septembre ${G_AN} au 31 août ${+G_AN+1} : <b>${c1} jours avec ${esc(p1)}</b> (${pc(c1)} %), <b>${c2} avec ${esc(p2)}</b> (${pc(c2)} %).`; }
 
+/* --- Fêtes et anniversaires (mise à jour 25) ---
+   Fête des mères : art. D. 215-2 CASF. Fête des pères : aucun texte, usage du 3e dimanche de juin.
+   G.fm, G.fp : "" (rythme habituel), "1" (vous), "2" (l'autre parent).
+   G.an : jusqu'à 4 anniversaires {d:"MM-JJ", r, n} ; r : "" noté seulement, "p1" vous les années paires,
+   "p2" l'autre parent les années paires, "1" toujours vous, "2" toujours l'autre parent ; n : prénom, jamais partagé. */
+const GF_OPT=[["","Rien de prévu : rythme habituel"],["1","Chez vous"],["2","Chez l'autre parent"]];
+const AN_OPT=[["","Juste le noter dans l'agenda"],["p1","Chez vous les années paires"],["p2","Chez l'autre parent les années paires"],["1","Toujours chez vous"],["2","Toujours chez l'autre parent"]];
+function paques(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;
+  return new Date(y,Math.floor(x/31)-1,(x%31)+1,12); }
+function feteMeres(y){ const d=new Date(y,4,31,12); d.setDate(31-d.getDay()); const pent=new Date(paques(y).getTime()+49*DAY);
+  return iso(d)===iso(pent)?new Date(y,4,d.getDate()+7,12):d; }
+function fetePeres(y){ const d=new Date(y,5,1,12); d.setDate(1+(7-d.getDay())%7+14); return d; }
+function anIso(md,y){ const [m,j]=md.split("-").map(Number); return iso(new Date(y,m-1,Math.min(j,new Date(y,m,0).getDate()),12)); }
+function gJour(d){ const y=d.getFullYear(), k=iso(d), nom=[]; let p=0;
+  if(G.fm && d.getMonth()>=4 && d.getMonth()<=5 && iso(feteMeres(y))===k){ nom.push("Fête des mères"); p=+G.fm; }
+  if(G.fp && d.getMonth()===5 && iso(fetePeres(y))===k){ nom.push("Fête des pères"); p=+G.fp; }
+  (G.an||[]).forEach(a=>{ if(!a||!/^\d\d-\d\d$/.test(a.d)||anIso(a.d,y)!==k) return; nom.push("Anniversaire"+(a.n?" de "+a.n:""));
+    if(a.r==="1"||a.r==="2") p=+a.r; else if(a.r==="p1"||a.r==="p2") p=((y%2===0)===(a.r==="p1"))?1:2; });
+  return nom.length?{p,nom:nom.join(", ")}:null; }
+function gFDates(){ const el=document.getElementById("g_fdates"); if(!el) return; const t=new Date(); t.setHours(12,0,0,0);
+  const nx=f=>{ let x=f(t.getFullYear()); if(x<t) x=f(t.getFullYear()+1); return x.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}); };
+  el.textContent=`Prochaines dates : fête des mères le ${nx(feteMeres)}, fête des pères le ${nx(fetePeres)}.`; }
+function gAnRender(){ const box=document.getElementById("g_anl"); if(!box) return; const L=G.an||[];
+  const o=(l,v)=>l.map(([a,b])=>`<option value="${a}" ${String(a)===String(v)?"selected":""}>${b}</option>`).join("");
+  box.innerHTML=L.length?L.map((a,i)=>{ const [m,j]=(a.d||"01-01").split("-").map(Number); return `<div class="anrow">
+    <div class="two"><div><label for="g_ann${i}">Prénom <em>— facultatif</em></label><input id="g_ann${i}" data-an maxlength="30" autocomplete="off" value="${esc(a.n||"")}" onchange="gAnSet(${i},'n',this.value)"></div>
+    <div><label for="g_anj${i}">Date</label><div class="two" style="gap:4px"><select id="g_anj${i}" data-an aria-label="Jour" onchange="gAnDate(${i},'j',this.value)">${o(Array.from({length:31},(_,x)=>[x+1,x+1]),j)}</select><select data-an aria-label="Mois" onchange="gAnDate(${i},'m',this.value)">${o(MOIS.map((x,n)=>[n+1,x]),m)}</select></div></div></div>
+    <label for="g_anr${i}">Ce jour-là</label><select id="g_anr${i}" data-an onchange="gAnSet(${i},'r',this.value)">${o(AN_OPT,a.r||"")}</select>
+    <p style="margin:6px 0 0"><button class="back" onclick="gAnDel(${i})">Retirer cet anniversaire</button></p></div>`; }).join(""):`<p class="meta" style="margin:2px 0 0">Aucun anniversaire noté.</p>`;
+  const ad=document.getElementById("g_anadd"); if(ad) ad.style.display=L.length<4?"":"none"; }
+function gAnAdd(){ G.an=(G.an||[]).concat({d:"01-01",r:"",n:""}).slice(0,4); gAnRender(); gRender(); scheduleSave(); const i=G.an.length-1, el=document.getElementById("g_ann"+i); if(el) el.focus(); }
+function gAnSet(i,k,v){ if(!G.an||!G.an[i]) return; G.an[i][k]=k==="n"?String(v).trim().slice(0,30):v; gRender(); scheduleSave(); }
+function gAnDate(i,k,v){ if(!G.an||!G.an[i]) return; let [m,j]=(G.an[i].d||"01-01").split("-").map(Number); if(k==="m") m=+v; else j=+v;
+  const max=[31,29,31,30,31,30,31,31,30,31,30,31][m-1]; if(j>max){ j=max; toast(`Il n'y a que ${max} jours en ${MOIS[m-1]} : la date devient le ${max} ${MOIS[m-1]}.`); }
+  G.an[i].d=String(m).padStart(2,"0")+"-"+String(j).padStart(2,"0"); gAnRender(); gRender(); scheduleSave(); }
+function gAnDel(i){ if(!G.an) return; G.an.splice(i,1); gAnRender(); gRender(); scheduleSave(); }
+
 function gIcs(){
   const p1=G.p1||"Vous", p2=G.p2||"L'autre parent", alb=document.getElementById("g_al"), al=alb?alb.checked:!!G.al;
   let d=new Date(); d=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
-  const end=new Date(d.getTime()+300*DAY), ev=[]; let cur=null;
-  for(;d<=end;d=new Date(d.getTime()+DAY)){ const w=who(d).p;
+  const end=new Date(d.getTime()+300*DAY), ev=[], fe=[]; let cur=null;
+  for(;d<=end;d=new Date(d.getTime()+DAY)){ const wd=who(d), w=wd.p; if(wd.fe) fe.push([new Date(d),wd.fe]);
     if(!cur||cur.p!==w){ if(cur) ev.push(cur); cur={p:w,s:new Date(d),e:new Date(d)}; } else cur.e=new Date(d); }
   ev.push(cur);
   const f=x=>iso(x).replace(/-/g,""), stamp=f(new Date())+"T000000Z", ic=t=>String(t).replace(/[\\;,]/g,c=>"\\"+c).replace(/\r?\n/g," ");
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Entre Deux Toits//FR"].concat(...ev.map((e,i)=>["BEGIN:VEVENT",`UID:dm-${i}-${f(e.s)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(e.s)}`,`DTEND;VALUE=DATE:${f(new Date(e.e.getTime()+DAY))}`,`SUMMARY:${ic("Enfants chez "+(e.p===1?p1:p2))}`].concat(al&&i>0?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ic("Demain : enfants chez "+(e.p===1?p1:p2))}`,"TRIGGER:-PT6H","END:VALARM"]:[],["END:VEVENT"])),["END:VCALENDAR"]).join("\r\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Entre Deux Toits//FR"].concat(...ev.map((e,i)=>["BEGIN:VEVENT",`UID:dm-${i}-${f(e.s)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(e.s)}`,`DTEND;VALUE=DATE:${f(new Date(e.e.getTime()+DAY))}`,`SUMMARY:${ic("Enfants chez "+(e.p===1?p1:p2))}`].concat(al&&i>0?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ic("Demain : enfants chez "+(e.p===1?p1:p2))}`,"TRIGGER:-PT6H","END:VALARM"]:[],["END:VEVENT"])),...fe.map(([x,t],i)=>["BEGIN:VEVENT",`UID:fe-${i}-${f(x)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(x)}`,`DTEND;VALUE=DATE:${f(new Date(x.getTime()+DAY))}`,`SUMMARY:${ic("★ "+t)}`,"TRANSP:TRANSPARENT","END:VEVENT"]),["END:VCALENDAR"]).join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="calendrier-garde.ics"; a.click();
-  toast(`${ev.length} périodes exportées${al?", avec une alerte la veille de chaque changement":""}. Ouvrez le fichier pour les ajouter à votre agenda.`);
+  toast(`${ev.length} périodes${fe.length?` et ${fe.length} jour${fe.length>1?"s":""} de fête ou d'anniversaire exportés`:" exportées"}${al?", avec une alerte la veille de chaque changement":""}. Ouvrez le fichier pour les ajouter à votre agenda.`);
 }
 
 /* --- Partager le calendrier (mise à jour 16) ---
    Tout le calendrier est placé après le « # » du lien : un navigateur n'envoie jamais cette partie au serveur.
    Le lien ne contient ni prénom, ni adresse, ni code postal : seulement le rythme, la zone, les vacances,
    les jours modifiés à venir et la date du partage. Format 1, champs séparés par des points :
-   1.rythme.jour.zone.départ.qui.vacances.soir.weekend.petites.été.cycle.surmesure.joursmodifiés.date */
+   1.rythme.jour.zone.départ.qui.vacances.soir.weekend.petites.été.cycle.surmesure.joursmodifiés.date
+   Format 2 (mise à jour 25), seulement si des fêtes ou des anniversaires sont réglés : mêmes champs, puis
+   fêtedesmères.fêtedespères.anniversaires (MMJJ + règle n/a/b/1/2, séparés par des tirets ; jamais de prénom). */
 const SH_URL="https://entredeuxtoits.fr/app.html", SH_R=["alt","we","wem","223","sur"], SH_PV={moitie:"m",semaine:"s",normal:"n"}, SH_EV={moitie:"m",quinzaine:"q",semaine:"s",normal:"n"};
-const SH_KEYS=["r","j","z","d","w","v","mw","wed","pv","ev","cl","cy","ex"];
+const SH_KEYS=["r","j","z","d","w","v","mw","wed","pv","ev","cl","cy","ex","fm","fp","an"];
+const SH_AN={"":"n",p1:"a",p2:"b","1":"1","2":"2"};
+function shAn(){ return (G.an||[]).filter(a=>a&&/^\d\d-\d\d$/.test(a.d)).slice(0,4).map(a=>a.d.replace("-","")+(SH_AN[a.r||""]||"n")).join("-"); }
 const shInv=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[v,k])), shYmd=x=>x.replace(/-/g,""), shIso=x=>x.slice(0,4)+"-"+x.slice(4,6)+"-"+x.slice(6,8);
 const shFr=x=>D(x).toLocaleDateString("fr-FR");
 let SHR=null, shMonth=null, SH_IN=null;
 function withG(S,fn){ const old={}; SH_KEYS.concat(["p1","p2"]).forEach(k=>old[k]=G[k]); Object.assign(G,S); try{ return fn(); } finally{ Object.assign(G,old); } }
-function shSig(){ return [G.r,G.j,G.z,G.d,G.w,G.v,G.mw,G.wed,G.pv,G.ev,G.cl,G.r==="sur"?gCy():"",Object.keys(G.ex||{}).sort().join(",")].join("|"); }
+function shSig(){ const an=shAn(); return [G.r,G.j,G.z,G.d,G.w,G.v,G.mw,G.wed,G.pv,G.ev,G.cl,G.r==="sur"?gCy():"",Object.keys(G.ex||{}).sort().join(",")].join("|")+(G.fm||G.fp||an?"|"+[G.fm||"",G.fp||"",an].join("|"):""); }
 function shCode(){ /* point de vue de celui qui partage : 1 = lui, 2 = l'autre parent */
   const t=iso(new Date()), ex=Object.keys(G.ex||{}).filter(k=>k>=t).sort().map(k=>Math.round((D(k)-D(t))/DAY).toString(36));
-  return ["1",SH_R.indexOf(G.r),G.j,G.z,shYmd(G.d),G.w,G.v,G.mw,G.wed,SH_PV[G.pv],SH_EV[G.ev],G.cl,G.r==="sur"?gCy():"",ex.join("-"),shYmd(t)].join(".");
+  const an=shAn(), v2=!!(G.fm||G.fp||an);
+  return [v2?"2":"1",SH_R.indexOf(G.r),G.j,G.z,shYmd(G.d),G.w,G.v,G.mw,G.wed,SH_PV[G.pv],SH_EV[G.ev],G.cl,G.r==="sur"?gCy():"",ex.join("-"),shYmd(t)].concat(v2?[G.fm||"0",G.fp||"0",an]:[]).join(".");
 }
 function shParse(x){ /* lit un lien reçu ; tout ce qui n'est pas attendu est refusé */
   x=String(x||"").trim(); const m=x.match(/cal=([0-9A-Za-z.\-]+)/); if(!m) return null;
-  const f=m[1].split("."); if(f.length!==15||f[0]!=="1") return null;
-  const [,r,j,z,d,w,v,mw,wed,pv,ev,cl,cy,ex,t]=f, ok=(a,re)=>re.test(a), PV=shInv(SH_PV), EV=shInv(SH_EV);
+  const f=m[1].split("."); if(!((f.length===15&&f[0]==="1")||(f.length===18&&f[0]==="2"))) return null;
+  const [,r,j,z,d,w,v,mw,wed,pv,ev,cl,cy,ex,t,fm="0",fp="0",an=""]=f, ok=(a,re)=>re.test(a), PV=shInv(SH_PV), EV=shInv(SH_EV), AN=shInv(SH_AN);
+  if(!ok(fm,/^[012]$/)||!ok(fp,/^[012]$/)||(an && !/^(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[nab12](-(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[nab12]){0,3}$/.test(an))) return null;
   if(!ok(r,/^[0-4]$/)||!ok(j,/^[0-6]$/)||!ok(z,/^[ABC]$/)||!ok(d,/^20\d{6}$/)||!ok(w,/^[12]$/)||!ok(v,/^[12]$/)||!ok(mw,/^[0-6]$/)||!ok(wed,/^[23]$/)||!PV[pv]||!EV[ev]||!ok(cl,/^[1-4]$/)||!ok(t,/^20\d{6}$/)) return null;
   const R=SH_R[+r]; if(R==="sur" && !new RegExp("^[12]{"+(7*cl)+"}$").test(cy)) return null;
   if(ex && !/^[0-9a-z]{1,3}(-[0-9a-z]{1,3}){0,365}$/.test(ex)) return null;
   const t0=D(shIso(t)); if(isNaN(t0)||isNaN(D(shIso(d)))||iso(t0)!==shIso(t)||iso(D(shIso(d)))!==shIso(d)) return null;
-  const S={r:R,j,z,d:shIso(d),w,v,mw,wed,pv:PV[pv],ev:EV[ev],cl,cy:R==="sur"?cy:"",ex:{}};
+  const S={r:R,j,z,d:shIso(d),w,v,mw,wed,pv:PV[pv],ev:EV[ev],cl,cy:R==="sur"?cy:"",ex:{},fm:fm==="0"?"":fm,fp:fp==="0"?"":fp,an:an?an.split("-").map(x=>({d:x.slice(0,2)+"-"+x.slice(2,4),r:AN[x[4]],n:""})):[]};
   if(ex) ex.split("-").forEach(k=>{ S.ex[iso(new Date(t0.getTime()+parseInt(k,36)*DAY))]=1; });
   return {S,t:shIso(t),o:R};
 }
 function shFlip(S){ /* passe au point de vue de celui qui reçoit : ses jours = ceux de « l'autre parent » de l'envoyeur */
-  const F=Object.assign({},S,{w:String(3-S.w),v:String(3-S.v),ex:Object.assign({},S.ex)});
+  const sw={"1":"2","2":"1",p1:"p2",p2:"p1"};
+  const F=Object.assign({},S,{w:String(3-S.w),v:String(3-S.v),ex:Object.assign({},S.ex),fm:sw[S.fm]||"",fp:sw[S.fp]||"",an:(S.an||[]).map(a=>Object.assign({},a,{r:sw[a.r]||a.r}))});
   if(S.r==="sur") F.cy=S.cy.replace(/[12]/g,c=>c==="1"?"2":"1");
   if(S.r==="we"||S.r==="wem"){ const s0=mondayOf(D(S.d)); F.cy=withG(S,()=>{ let c=""; for(let i=0;i<14;i++) c+=3-base(new Date(s0.getTime()+i*DAY)); return c; }); F.r="sur"; F.cl="2"; }
   return F;
@@ -1044,7 +1104,7 @@ async function shMake(){
     <p class="meta" style="text-align:center;margin:0 0 8px">À scanner avec l'appareil photo de l'autre téléphone.</p>
     <label>Le lien</label><input id="g_shurl" readonly value="${esc(url)}" onclick="this.select()">
     <div class="actions"><button class="btn main" onclick="shSend()">📤 Envoyer le lien</button><button class="btn ghost" onclick="shCopy()">Copier</button></div>
-    <div class="tip">Toute personne qui reçoit ce lien voit quels jours l'enfant est chez chaque parent, et votre zone de vacances. Aucun prénom, aucune adresse n'y figure. Envoyez-le seulement à l'autre parent.</div>
+    <div class="tip">Toute personne qui reçoit ce lien voit quels jours l'enfant est chez chaque parent, et votre zone de vacances${(G.an||[]).length?", et le jour et le mois des anniversaires notés":""}. Aucun prénom, aucune adresse n'y figure. Envoyez-le seulement à l'autre parent.</div>
     <div class="tip">Vous subissez des violences, ou une ordonnance de protection vous concerne ? Avant de partager quoi que ce soit, parlez-en à votre avocat ou appelez le 3919 (gratuit, anonyme, 24 h/24).</div>`;
   document.getElementById("g_shbt").innerHTML=`<button class="btn ghost" onclick="shMake()">↺ Refaire le lien</button>`;
   G.shd=iso(new Date()); G.shs=shSig(); scheduleSave(); shStatus();
@@ -1070,15 +1130,18 @@ function shRender(){ const {S,t,o}=SHR, we=SHR.wed==="3"?"du vendredi au dimanch
   const y=shMonth.getFullYear(), m=shMonth.getMonth(), first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate(), td=iso(new Date());
   let h=["L","M","M","J","V","S","D"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(first), c1=0, c2=0;
   withG(S,()=>{ for(let i=1;i<=n;i++){ const d=new Date(y,m,i,12), w=who(d); w.p===1?c1++:c2++;
-    h+=`<div class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${iso(d)===td?"today":""}" role="img" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : ${w.p===1?"chez vous":"chez l'autre parent"}${w.ex?", jour modifié":""}">${i}</div>`; } });
+    h+=`<div class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${iso(d)===td?"today":""}" role="img" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : ${w.p===1?"chez vous":"chez l'autre parent"}${w.ex?", jour modifié":""}${w.fe?", "+esc(w.fe):""}">${i}${w.fe?'<i class="fe" aria-hidden="true">★</i>':""}</div>`; } });
+  const AT={"":"noté seulement",p1:"chez vous les années paires",p2:"chez l'autre parent les années paires","1":"toujours chez vous","2":"toujours chez l'autre parent"}, JP=[];
+  if(S.fm) JP.push("fête des mères "+(S.fm==="1"?"chez vous":"chez l'autre parent")); if(S.fp) JP.push("fête des pères "+(S.fp==="1"?"chez vous":"chez l'autre parent"));
+  (S.an||[]).forEach(a=>{ const [mm,jj]=a.d.split("-").map(Number); JP.push(`anniversaire le ${jj===1?"1er":jj} ${MOIS[mm-1]} : ${AT[a.r||""]}`); });
   const vieux=G.rcv && t<G.rcv;
   oRaw(`<div class="hero" style="border-left:6px solid var(--plan)"><h2>📅 Calendrier reçu</h2><p>Partagé le ${shFr(t)}. Rien n'est enregistré tant que vous ne le décidez pas.</p></div>
   ${vieux?`<div class="tip">Ce lien date du ${shFr(t)} : il est plus ancien que le calendrier reçu le ${shFr(G.rcv)}, déjà enregistré dans votre appli.</div>`:""}
   <div class="card">
-    <p style="margin:0 0 6px">Rythme habituel : ${R}. Petites vacances : ${PV[S.pv]} ; été : ${EV[S.ev]} ; ${S.v==="1"?"vous commencez":"l'autre parent commence"} les vacances les années paires. Zone ${S.z}.</p>
+    <p style="margin:0 0 6px">Rythme habituel : ${R}. Petites vacances : ${PV[S.pv]} ; été : ${EV[S.ev]} ; ${S.v==="1"?"vous commencez":"l'autre parent commence"} les vacances les années paires. Zone ${S.z}.</p>${JP.length?`<p style="margin:0 0 6px">Fêtes et anniversaires : ${JP.join(" ; ")}.</p>`:""}
     <div class="calnav"><button onclick="shMove(-1)" aria-label="Mois précédent">‹</button><b aria-live="polite">${shMonth.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</b><button onclick="shMove(1)" aria-label="Mois suivant">›</button></div>
     <div class="cal">${h}</div>
-    <div class="leg"><span><i style="background:#3b5bdb"></i>chez vous</span><span><i style="background:#c2410c"></i>chez l'autre parent</span><span>• vacances scolaires</span><span>◆ jour modifié</span></div>
+    <div class="leg"><span><i style="background:#3b5bdb"></i>chez vous</span><span><i style="background:#c2410c"></i>chez l'autre parent</span><span>• vacances scolaires</span><span>◆ jour modifié</span>${JP.length?"<span>★ fête ou anniversaire</span>":""}</div>
     <p class="meta" style="margin:8px 0 0">Ce mois-ci : ${c1} jours chez vous, ${c2} chez l'autre parent.</p>
     <div class="actions"><button class="btn main" onclick="shSave()">Enregistrer dans mon appli</button><button class="btn ghost" onclick="shIcs()">📲 Ajouter à mon agenda</button></div>
     <p style="text-align:center;margin:4px 0 0"><button class="back" onclick="SHR=null;oHome()">Fermer sans enregistrer</button></p>
@@ -1086,8 +1149,9 @@ function shRender(){ const {S,t,o}=SHR, we=SHR.wed==="3"?"du vendredi au dimanch
     <p class="meta">Ce calendrier sert à s'organiser. S'il existe un jugement ou une convention homologuée, c'est ce document qui fait foi : seul le juge peut le modifier (art. 373-2-7 et 373-2-13 C. civ.).</p>
   </div>`); }
 function shSave(){ const {S,t}=SHR;
-  askBox("Votre calendrier actuel (rythme, vacances et jours modifiés) sera remplacé par celui-ci. Les noms que vous avez choisis restent les mêmes.","Remplacer",()=>{
-    SH_KEYS.forEach(k=>G[k]=k==="ex"?Object.assign({},S.ex):S[k]); G.rcv=t; G.rcvd=iso(new Date());
+  askBox("Votre calendrier actuel (rythme, vacances, jours modifiés, fêtes et anniversaires) sera remplacé par celui-ci. Les noms que vous avez choisis restent les mêmes.","Remplacer",()=>{
+    const pn={}; (G.an||[]).forEach(a=>{ if(a&&a.n) pn[a.d]=a.n; });
+    SH_KEYS.forEach(k=>G[k]=k==="ex"?Object.assign({},S.ex):k==="an"?(S.an||[]).map(a=>Object.assign({},a,{n:pn[a.d]||""})):S[k]); G.rcv=t; G.rcvd=iso(new Date());
     SHR=null; gMonth=new Date(shMonth.getFullYear(),shMonth.getMonth(),1,12); oOpen("garde"); scheduleSave(); toast("Calendrier enregistré dans votre appli."); }); }
 function shIcs(){ withG(Object.assign({},SHR.S,{p1:"moi",p2:"l'autre parent"}),()=>gIcs()); }
 try{ if(/^#cal=/.test(location.hash)){ SH_IN=location.hash; history.replaceState(null,"",location.pathname+location.search); } }catch(e){}
@@ -1325,18 +1389,19 @@ function dzBuild(){
     const PV={moitie:"moitié / moitié",semaine:"semaine par semaine",normal:"rythme habituel"}, EV={moitie:"moitié / moitié",quinzaine:"par quinzaines",semaine:"semaine par semaine",normal:"rythme habituel"};
     P.para(`Rythme habituel : ${R}. Petites vacances : ${PV[G.pv]||""} ; été : ${EV[G.ev]||""} ; ${G.v==="1"?p1:p2} commence les vacances les années paires. Zone ${G.z}.`);
     P.box([["Calendrier prévu : ce n'est pas un relevé de ce qui s'est réellement passé.",true],["S'il existe un jugement ou une convention homologuée, c'est ce document qui fait foi. Dates des vacances : arrêtés du 22 octobre 2025 et du 21 juillet 2026.",false]]);
-    P.para(`Légende : case blanche = ${p1} ; case grise = ${p2} ; • = vacances scolaires ; * = jour modifié ponctuellement.`,{size:9,gray:0.25});
-    const [yy0,mm0]=(dzVal("dz_m0")||iso(new Date()).slice(0,7)).split("-").map(Number), nm=Math.min(12,Math.max(1,+dzVal("dz_mn")||3)), cw=P.CW/7, rh=25, exl=[];
+    P.para(`Légende : case blanche = ${p1} ; case grise = ${p2} ; • = vacances scolaires ; * = jour modifié ponctuellement ; + = fête ou anniversaire.`,{size:9,gray:0.25});
+    const [yy0,mm0]=(dzVal("dz_m0")||iso(new Date()).slice(0,7)).split("-").map(Number), nm=Math.min(12,Math.max(1,+dzVal("dz_mn")||3)), cw=P.CW/7, rh=25, exl=[], fel=[];
     const finVac=D(VAC[G.z][VAC[G.z].length-1][1]);
     for(let k=0;k<nm;k++){ const y=new Date(yy0,mm0-1+k,1,12).getFullYear(), m=new Date(yy0,mm0-1+k,1,12).getMonth(), first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate(), rows=Math.ceil((first+n)/7);
       P.need(36+rows*rh); P.y-=16; const mt=new Date(y,m,1,12).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}); P.text(P.M,P.y,pdfTxt(mt.charAt(0).toUpperCase()+mt.slice(1)),11.5,true); P.y-=6;
       ["lun.","mar.","mer.","jeu.","ven.","sam.","dim."].forEach((j,i)=>P.text(P.M+i*cw+4,P.y-9,j,8,false,0.35)); P.y-=13;
       for(let d=1;d<=n;d++){ const pos=first+d-1, r=Math.floor(pos/7), c=pos%7, x=P.M+c*cw, yb=P.y-(r+1)*rh, dt=new Date(y,m,d,12), w=who(dt);
-        if(w.ex) exl.push(fd(dt));
-        P.rect(x,yb,cw,rh,w.p===2?0.8:1,0.55); P.text(x+3,yb+rh-9,pdfTxt(String(d)+(dt>=finVac?"":w.vac?" •":"")+(w.ex?" *":"")),8,true);
+        if(w.ex) exl.push(fd(dt)); if(w.fe) fel.push(`${fd(dt)}, ${w.fe} (${w.p===1?p1:p2})`);
+        P.rect(x,yb,cw,rh,w.p===2?0.8:1,0.55); P.text(x+3,yb+rh-9,pdfTxt(String(d)+(dt>=finVac?"":w.vac?" •":"")+(w.ex?" *":"")+(w.fe?" +":"")),8,true);
         let nmz=pdfTxt(w.p===1?p1:p2); while(nmz.length>1&&pdfW(nmz,7.5)>cw-6) nmz=nmz.slice(0,-2)+"."; P.text(x+3,yb+5,nmz,7.5,false,0.15); }
       P.y-=rows*rh+4; }
     if(exl.length) P.para("Jours modifiés ponctuellement : "+exl.join(", ")+".",{size:9});
+    if(fel.length) P.para("Fêtes et anniversaires : "+fel.join(" ; ")+".",{size:9});
     const last=new Date(yy0,mm0-1+nm,0,12); if(last>=finVac) P.para("Les vacances scolaires après l'été 2028 ne sont pas encore publiées : elles ne sont pas marquées.",{size:9,gray:0.3});
   }
   /* Frais */
@@ -1873,7 +1938,7 @@ new MutationObserver(()=>linkLabels()).observe(document.body,{childList:true,sub
 function demoLoad(){ const t=new Date(), j=n=>new Date(t.getFullYear(),t.getMonth(),t.getDate()-n,12), fdt=(n,h)=>{ const x=j(n); x.setHours(h,12); return x.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}); }, fdj=n=>j(n).toLocaleDateString("fr-FR"), ym=n=>{ const x=new Date(t.getFullYear(),t.getMonth()-n,1,12); return iso(x).slice(0,7); };
   let ven=j(0); while(ven.getDay()!==5) ven=new Date(ven.getTime()-DAY); const r=new Date(t.getTime()+10*DAY);
   Object.assign(ME,{prenom:"Camille",cp:"69003",ville:"Lyon",lat:45.7597,lon:4.8422,enf:"Léa et Tom",horsZone:false,bk:iso(t),bkRef:iso(t)});
-  Object.assign(G,{p1:"Moi",p2:"Sam",r:"alt",j:"5",z:"A",d:iso(ven),w:"1",v:"1",pv:"moitie",ev:"quinzaine",cl:"2",cy:"",ex:{[iso(new Date(t.getTime()+12*DAY))]:1}});
+  Object.assign(G,{p1:"Moi",p2:"Sam",r:"alt",j:"5",z:"A",d:iso(ven),w:"1",v:"1",pv:"moitie",ev:"quinzaine",cl:"2",cy:"",ex:{[iso(new Date(t.getTime()+12*DAY))]:1},fm:"",fp:"",an:[{d:iso(new Date(t.getTime()+19*DAY)).slice(5),r:"p1",n:"Léa"}]});
   frais=[{l:"Cantine du mois",d:fdj(1),p:1,s:50,m:84.6},{l:"Licence de judo de Tom",d:fdj(15),p:2,s:50,m:120},{l:"Lunettes de Léa (reste à charge)",d:fdj(28),p:1,s:50,m:60}];
   journal=[{d:fdt(2,18),th:"🎒 École",t:"Bonjour,\nLa réunion parents-professeurs de Léa a lieu jeudi à 18 h. Peux-tu me dire si tu viens ?\nMerci."},{d:fdt(9,20),th:"🔁 Passage",t:"Bonjour,\nJ'ai mis dans le sac de Tom : son kimono et ses chaussons. Peux-tu me rendre son manteau au prochain passage ?\nMerci."}];
   brouillons=[{h:"",d:fdt(1,22),t:"Tu oublies TOUJOURS le carnet de liaison !!!"}];
