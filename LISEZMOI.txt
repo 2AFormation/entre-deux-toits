@@ -1,4 +1,4 @@
-ENTRE DEUX TOITS – site (version de la mise à jour 26, préparée le 04/12/2026)
+ENTRE DEUX TOITS – site (version de la mise à jour 27, préparée le 04/12/2026)
 Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 - index.html : page de présentation (entredeuxtoits.fr)
@@ -15,11 +15,13 @@ Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 METTRE À JOUR
 - « Add file » > « Upload files », déposer les fichiers modifiés (ils remplacent ceux du même nom), puis « Commit changes ».
-- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (mise à jour 26 : edt-v26 ; prochaine mise à jour de l'appli : edt-v27, puis edt-v28…).
+- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (mise à jour 27 : edt-v27 ; prochaine mise à jour de l'appli : edt-v28, puis edt-v29…).
+- Publication : depuis la mise à jour 26, par Git (push sur main) ; « Upload files » reste possible.
 - Annuaire : chaque trimestre, ouvrir outil-extraction-annuaire.html, envoyer le fichier obtenu à Claude, qui prépare les nouveaux annuaire.json et communes.json.
 
 IMPORTANT
 - Ne plus changer d'adresse une fois l'appli diffusée : les données des parents sont liées à l'adresse du site.
 - Accessibilité (mise à jour 26) : dans app.html, les tailles de texte sont écrites calc(Npx*var(--ts)) ; garder cette forme pour toute nouvelle taille. Les emojis sont masqués automatiquement aux lecteurs d'écran ; un bouton fait d'un seul symbole (✕…) doit avoir un aria-label.
+- Justificatifs (mise à jour 27) : la photo jointe à une dépense est gardée dans le coffre-fort (clé doc:…, chiffrée si un code est choisi) ; la dépense garde son numéro (champ j). Les photos sont réduites à 2 000 px et réenregistrées en JPEG à l'ajout, ce qui retire la localisation GPS ; « Mon dossier » les reprend une par page (JPEG intégré au PDF).
 - Les liens de calendrier partagés pointent vers https://entredeuxtoits.fr/app.html#cal=… : ne pas renommer app.html.
 - Éditeur : 2A FORMATION (EI d'Alexandre BIGOT), mentions complétées le 24/11/2026 (téléphone éditeur et hébergeur).
