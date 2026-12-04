@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)">
 <style>
 :root{
+  --ts:1;
   --bg:#eef1f5; --phone:#ffffff; --ink:#1d2433; --soft:#5d6779; --line:#e2e6ee;
   --brand:#3b5bdb; --brand-soft:#e8edff; --ok:#237032; --ok-soft:#e6f4ea;
   --warn:#9a4f00; --warn-soft:#fff3e0; --mark:#ffe08a;
@@ -26,40 +27,47 @@
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media print{:root{--ts:1!important}}
+.tsz{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.tsz button{border:1px solid var(--line);background:var(--phone);color:var(--ink);border-radius:12px;padding:10px 6px;cursor:pointer;font-weight:600;line-height:1.2}
+.tsz button.on{border:2px solid var(--brand);background:var(--brand-soft)}
+.tsz button small{display:block;font-weight:400;color:var(--soft);font-size:calc(12px*var(--ts))}
+.tsprev{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:4px 0 10px;color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--ts))/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .phone{max-width:420px;margin:16px auto;background:var(--phone);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.12);min-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
 @media (max-width:460px){.phone{margin:0;border-radius:0;min-height:100vh}}
-.proto{background:var(--warn-soft);color:var(--warn);font-size:12px;text-align:center;padding:6px 12px}
+.proto{background:var(--warn-soft);color:var(--warn);font-size:calc(12px*var(--ts));text-align:center;padding:6px 12px}
 header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
-header h1{font-size:19px;margin:0}
-header small{display:block;color:var(--soft);font-weight:400;font-size:12px}
-.exit{border:0;background:#c92a2a;color:#fff;border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer}
+header h1{font-size:calc(19px*var(--ts));margin:0}
+header small{display:block;color:var(--soft);font-weight:400;font-size:calc(12px*var(--ts))}
+.exit{border:0;background:#c92a2a;color:#fff;border-radius:999px;padding:7px 12px;font-weight:600;font-size:calc(13px*var(--ts));cursor:pointer}
 main{flex:1;padding:4px 16px 90px;overflow:auto}
 nav.bottom{position:sticky;bottom:0;display:flex;border-top:1px solid var(--line);background:var(--phone)}
-nav.bottom button{flex:1;border:0;background:none;padding:10px 0 12px;color:var(--soft);font-size:12.5px;cursor:pointer}
-nav.bottom button span{display:block;font-size:20px}
+nav.bottom button{flex:1;border:0;background:none;padding:10px 0 12px;color:var(--soft);font-size:calc(12.5px*var(--ts));cursor:pointer}
+nav.bottom button span{display:block;font-size:calc(20px*var(--ts))}
 nav.bottom button.on{color:var(--brand);font-weight:600}
 .seg{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:6px 0 12px}
-.seg button{white-space:nowrap;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.seg button{white-space:nowrap;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:calc(13px*var(--ts));cursor:pointer}
 .seg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.card h2{font-size:16px;margin:0 0 6px}
+.card h2{font-size:calc(16px*var(--ts));margin:0 0 6px}
 .card p{margin:0 0 8px;color:var(--soft)}
 .themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.th{font:inherit;font-size:12px;border:2px solid transparent;border-radius:14px;padding:8px 2px;text-align:center;font-size:12px;cursor:pointer;background:var(--brand-soft);color:var(--ink)}
-.th span{display:block;font-size:22px}
+.th{font:inherit;font-size:calc(12px*var(--ts));border:2px solid transparent;border-radius:14px;padding:8px 2px;text-align:center;font-size:calc(12px*var(--ts));cursor:pointer;background:var(--brand-soft);color:var(--ink)}
+.th span{display:block;font-size:calc(22px*var(--ts))}
 .th.on{border-color:var(--c)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chip{border:1px dashed var(--c,var(--brand));color:var(--ink);background:none;border-radius:999px;padding:5px 10px;font-size:12.5px;cursor:pointer}
-label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+.chip{border:1px dashed var(--c,var(--brand));color:var(--ink);background:none;border-radius:999px;padding:5px 10px;font-size:calc(12.5px*var(--ts));cursor:pointer}
+label{display:block;font-weight:600;font-size:calc(13px*var(--ts));margin:10px 0 4px}
 label em{font-weight:400;color:var(--soft);font-style:normal}
 input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--phone)}
 textarea{min-height:70px;resize:vertical}
 .row{display:flex;gap:8px;align-items:center}
 .tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.tog button{border:0;background:none;padding:5px 12px;color:var(--ink);cursor:pointer;font-size:13px}
+.tog button{border:0;background:none;padding:5px 12px;color:var(--ink);cursor:pointer;font-size:calc(13px*var(--ts))}
 .tog button.on{background:var(--brand);color:#fff}
-.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:600;cursor:pointer;font-size:14px}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:600;cursor:pointer;font-size:calc(14px*var(--ts))}
 .btn.main{background:var(--brand);color:#fff}
 .btn.ghost{background:var(--brand-soft);color:var(--brand)}
 .btn.ghost.danger{color:#c92a2a}
@@ -70,118 +78,120 @@ textarea{min-height:70px;resize:vertical}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .verdict{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0 6px}
 .verdict.ok{color:var(--ok)} .verdict.warn{color:var(--warn)}
-.demo{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff3bf;color:#4a3500;border-radius:12px;padding:8px 12px;margin:0 16px 8px;font-size:13.5px;line-height:1.35}
+.demo{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff3bf;color:#4a3500;border-radius:12px;padding:8px 12px;margin:0 16px 8px;font-size:calc(13.5px*var(--ts));line-height:1.35}
 .demo button{flex:none;border:0;border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;background:#4a3500;color:#fff;cursor:pointer}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .demo{background:#3d3216;color:#ffe8a3}:root:not([data-theme="light"]) .demo button{background:#ffe8a3;color:#2a1f00}}
-.tip{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:calc(13.5px*var(--ts))}
 .tip b{display:block}
 .tip .alt{margin-top:4px}
-.tip button{border:0;background:none;color:var(--soft);font-size:12px;cursor:pointer;padding:4px 0 0;text-decoration:underline}
-.okbox{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:8px;padding:8px 10px;font-size:13.5px}
+.tip button{border:0;background:none;color:var(--soft);font-size:calc(12px*var(--ts));cursor:pointer;padding:4px 0 0;text-decoration:underline}
+.okbox{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:8px;padding:8px 10px;font-size:calc(13.5px*var(--ts))}
 .list .it{border-bottom:1px solid var(--line);padding:10px 0}
 .list .it:last-child{border:0}
-.meta{font-size:13px;color:var(--soft)}
+.meta{font-size:calc(13px*var(--ts));color:var(--soft)}
 .bref{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.bref div{background:var(--brand-soft);border-radius:12px;padding:10px;font-size:13px}
-.bref b{font-size:20px;color:var(--brand);display:block}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--phone);padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+.bref div{background:var(--brand-soft);border-radius:12px;padding:10px;font-size:calc(13px*var(--ts))}
+.bref b{font-size:calc(20px*var(--ts));color:var(--brand);display:block}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:max-content;max-width:min(380px,calc(100vw - 32px));text-align:center;background:var(--ink);color:var(--phone);padding:9px 14px;border-radius:10px;font-size:calc(13px*var(--ts));opacity:0;transition:.25s;pointer-events:none}
 .toast.show{opacity:1}
 .hide{display:none}
 .soon li{margin:4px 0;color:var(--soft)}
 .paths{display:grid;gap:8px;margin-bottom:14px}
 .path{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px;cursor:pointer;background:var(--phone);text-align:left;color:var(--ink);font:inherit}
-.path span.i{font-size:26px}
+.path span.i{font-size:calc(26px*var(--ts))}
 .path b{display:block}
 .path small{color:var(--soft)}
-.sub{font-size:15px;margin:6px 0 8px}
-.back{border:0;background:none;color:var(--brand);font-weight:600;padding:4px 0 10px;cursor:pointer;font-size:14px}
+.sub{font-size:calc(15px*var(--ts));margin:6px 0 8px}
+.back{border:0;background:none;color:var(--brand);font-weight:600;padding:4px 0 10px;cursor:pointer;font-size:calc(14px*var(--ts))}
 .hero{border-radius:16px;padding:14px;margin-bottom:12px;background:var(--brand-soft)}
-.hero h2{margin:0 0 4px;font-size:18px}
+.hero h2{margin:0 0 4px;font-size:calc(18px*var(--ts))}
 .hero p{margin:0;color:var(--soft)}
 .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .prog i{display:block;height:100%;background:var(--ok);width:0;transition:.3s}
 .step{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
 .step summary{display:flex;gap:10px;align-items:center;padding:12px;cursor:pointer;list-style:none;font-weight:600}
 .step summary::-webkit-details-marker{display:none}
-.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:calc(13px*var(--ts))}
 .step.done .n{background:var(--ok);color:#fff}
 .step .body{padding:0 12px 12px 48px;color:var(--ink)}
 .step .body p{margin:0 0 8px}
 .step .body ul{margin:0 0 8px;padding-left:18px}
-.lnk{display:inline-block;margin:2px 6px 6px 0;padding:6px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);text-decoration:none;font-size:13px;font-weight:600}
-.donebtn{border:1px solid var(--ok);color:var(--ok);background:none;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.lnk{display:inline-block;margin:2px 6px 6px 0;padding:6px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);text-decoration:none;font-size:calc(13px*var(--ts));font-weight:600}
+.donebtn{border:1px solid var(--ok);color:var(--ok);background:none;border-radius:999px;padding:5px 12px;font-size:calc(13px*var(--ts));cursor:pointer}
 .step.done .donebtn{background:var(--ok);color:#fff}
-.alert{border-left:4px solid #c92a2a;background:#fff0f0;color:#5c1010;border-radius:8px;padding:10px;margin-bottom:12px;font-size:13.5px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .step.done .donebtn{color:#11141b}}
+.lockbox a:not(.btn){color:var(--brand)}
+.alert{border-left:4px solid #c92a2a;background:#fff0f0;color:#5c1010;border-radius:8px;padding:10px;margin-bottom:12px;font-size:calc(13.5px*var(--ts))}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert{background:#3a1717;color:#ffd6d6}}
-.verif{font-size:13px;color:var(--warn);margin-top:10px}
+.verif{font-size:calc(13px*var(--ts));color:var(--warn);margin-top:10px}
 .conv label{margin-top:12px}
 .lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
 .lockbox{background:var(--phone);border-radius:20px;padding:22px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.15)}
 .lockbox h2{margin:10px 0 4px}.lockbox p{color:var(--soft)}
-.tts{border:1px solid var(--line);background:none;color:var(--brand);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;margin:0 6px 8px 0}
+.tts{border:1px solid var(--line);background:none;color:var(--brand);border-radius:999px;padding:5px 12px;font-size:calc(13px*var(--ts));cursor:pointer;margin:0 6px 8px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:9px 0;cursor:pointer}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:calc(14px*var(--ts));margin:9px 0;cursor:pointer}
 .ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
-.cal .h{font-size:12.5px;color:var(--soft);text-align:center}
-.cal .d{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:13px;position:relative;color:#fff;font-weight:600}
+.cal .h{font-size:calc(12.5px*var(--ts));color:var(--soft);text-align:center}
+.cal .d{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:calc(13px*var(--ts));position:relative;color:#fff;font-weight:600}
 .cal .d.p1{background:#3b5bdb}.cal .d.p2{background:#c2410c}
 .cal .d.vac::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:#fff}
 .cal .d.today{outline:3px solid var(--ink);outline-offset:-1px}
-.cal button.d{font:inherit;font-size:13px;font-weight:600;padding:0}
+.cal button.d{font:inherit;font-size:calc(13px*var(--ts));font-weight:600;padding:0}
 .qrbox{width:210px;max-width:70%;margin:6px auto 4px;background:#fff;border-radius:10px;padding:6px}
 .qrbox svg{display:block;width:100%;height:auto}
-.cal .d.ex::before{content:"◆";position:absolute;top:1px;right:4px;font-size:9px;line-height:1}
-.cal .d i.fe{position:absolute;top:1px;left:4px;font-size:9px;line-height:1;font-style:normal}
+.cal .d.ex::before{content:"◆";position:absolute;top:1px;right:4px;font-size:calc(9px*var(--ts));line-height:1}
+.cal .d i.fe{position:absolute;top:1px;left:4px;font-size:calc(9px*var(--ts));line-height:1;font-style:normal}
 .anrow{border-top:1px solid var(--line);padding-top:6px;margin-top:8px}
 .calnav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 .calnav button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:5px 12px;cursor:pointer}
-.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;margin-top:8px;color:var(--soft)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:calc(12.5px*var(--ts));margin-top:8px;color:var(--soft)}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
-.bal{font-size:17px;font-weight:700;margin:6px 0}
-.exp{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.bal{font-size:calc(17px*var(--ts));font-weight:700;margin:6px 0}
+.exp{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:calc(14px*var(--ts))}
 .exp:last-child{border:0}
 .qz .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:10px;margin:6px 0;cursor:pointer;font:inherit}
 .qz .opt.good{border-color:var(--ok);background:var(--ok-soft)}
 .qz .opt.bad{border-color:var(--warn);background:var(--warn-soft)}
-.age h3{font-size:15px;margin:12px 0 4px}
+.age h3{font-size:calc(15px*var(--ts));margin:12px 0 4px}
 .age ul{margin:0;padding-left:18px}
 .big{display:flex;gap:12px;align-items:center}
-.big .i{font-size:34px}
-.big b{font-size:17px;display:block}
+.big .i{font-size:calc(34px*var(--ts))}
+.big b{font-size:calc(17px*var(--ts));display:block}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .tile{border:0;border-radius:14px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;background:var(--brand-soft)}
-.tile span{font-size:22px;display:block;margin-bottom:4px}
-.tile small{display:block;color:var(--soft);font-size:12.5px}
+.tile span{font-size:calc(22px*var(--ts));display:block;margin-bottom:4px}
+.tile small{display:block;color:var(--soft);font-size:calc(12.5px*var(--ts))}
 .sos{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
 .sos button{border:0;background:#c92a2a;color:#fff;border-radius:999px;padding:7px 12px;font-weight:600;cursor:pointer;white-space:nowrap}
 /* Qui décide : liste de situations */
 .qd-tools{position:sticky;top:0;z-index:2;background:var(--phone);padding:6px 0 8px;margin-bottom:6px}
-.qd-search{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;background:var(--phone);color:var(--ink)}
+.qd-search{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--ts));background:var(--phone);color:var(--ink)}
 .qd-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .qd-tabs::-webkit-scrollbar{display:none}
-.qd-tab{flex:none;border:1px solid var(--line);background:var(--phone);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.qd-tab{flex:none;border:1px solid var(--line);background:var(--phone);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:calc(13.5px*var(--ts));cursor:pointer;white-space:nowrap}
 .qd-tab{border-color:color-mix(in srgb,var(--gc,var(--ink)) 35%,var(--line))}
 .qd-tab.on{background:var(--gc,var(--ink));color:#fff;border-color:var(--gc,var(--ink))}
-.qd-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--soft);margin:2px 0 10px}
-.qd-prog{font-size:12.5px;color:var(--soft);margin:0 0 6px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:calc(12.5px*var(--ts));color:var(--soft);margin:2px 0 10px}
+.qd-prog{font-size:calc(12.5px*var(--ts));color:var(--soft);margin:0 0 6px}
 .qd-prog i{display:block;height:5px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}
 .qd-prog i b{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .3s}
 .qd-group{margin-bottom:14px}
-.qd-group h3{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 2px 8px;color:var(--gc);font-weight:800;text-transform:uppercase;letter-spacing:.03em}
-.qd-group h3 .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--gc) 16%,transparent);font-size:17px}
+.qd-group h3{display:flex;align-items:center;gap:8px;font-size:calc(14px*var(--ts));margin:4px 2px 8px;color:var(--gc);font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.qd-group h3 .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--gc) 16%,transparent);font-size:calc(17px*var(--ts))}
 .qd-list{border:1px solid color-mix(in srgb,var(--gc) 30%,var(--line));border-left:5px solid var(--gc);border-radius:14px;overflow:hidden}
-.qd-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--phone);color:var(--ink);border:0;border-top:1px solid var(--line);padding:13px 12px;font-size:15px;cursor:pointer;min-height:50px}
+.qd-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--phone);color:var(--ink);border:0;border-top:1px solid var(--line);padding:13px 12px;font-size:calc(15px*var(--ts));cursor:pointer;min-height:50px}
 .qd-list>div:first-child .qd-row{border-top:0}
 .qd-row .t{flex:1}
-.qd-row .b{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:color-mix(in srgb,var(--gc) 14%,transparent);color:var(--gc);white-space:nowrap}
+.qd-row .b{flex:none;font-size:calc(12px*var(--ts));font-weight:700;border-radius:999px;padding:4px 9px;background:color-mix(in srgb,var(--gc) 14%,transparent);color:var(--gc);white-space:nowrap}
 .qd-row[aria-expanded="true"]{background:color-mix(in srgb,var(--gc) 8%,var(--phone))}
 .qd-row .ch{flex:none;color:var(--soft);transition:transform .2s}
 .qd-row[aria-expanded="true"] .ch{transform:rotate(90deg)}
 .qd-ans{padding:0 12px 12px;background:var(--phone)}
 .qd-ans:empty{display:none}
 .qd-ans .card{margin:0}
-.qd-empty{color:var(--soft);font-size:14px;padding:10px 2px}
+.qd-empty{color:var(--soft);font-size:calc(14px*var(--ts));padding:10px 2px}
 .qd-tab.on:not([style]){color:var(--phone)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .qd-group h3,:root:not([data-theme="light"]) .qd-row .b:not([style]){color:color-mix(in srgb,var(--gc) 45%,#fff)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.main,:root:not([data-theme="light"]) .seg button.on,:root:not([data-theme="light"]) .tog button.on{color:#11141b}}
@@ -330,7 +340,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
     <section id="v-demarches" class="hide">
       <div id="d-home">
         <div id="d-com"></div>
-        <h2 style="font-size:18px;margin:6px 0 4px">Où en êtes-vous ?</h2>
+        <h2 style="font-size:calc(18px*var(--ts));margin:6px 0 4px">Où en êtes-vous ?</h2>
         <p class="meta" style="margin:0 0 12px">Choisissez la situation la plus proche. Vous pourrez changer à tout moment.</p>
         <div class="paths" id="paths"></div>
         <div id="d-caf"></div>
@@ -344,7 +354,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
     </section>
     <section id="v-outils" class="hide">
       <div id="o-home">
-        <h2 style="font-size:18px;margin:6px 0 12px">Vos outils</h2>
+        <h2 style="font-size:calc(18px*var(--ts));margin:6px 0 12px">Vos outils</h2>
         <div class="paths" id="otools"></div>
       </div>
       <div id="o-tool" class="hide">
@@ -742,7 +752,7 @@ function dOpen(k){
     ${PATHS[k]?`<div class="prog"><i style="width:${Math.round(d/n*100)}%"></i></div><span class="meta">${d} étape${d>1?"s":""} sur ${n}</span>`:""}</div>
     ${p.alert||""}
     ${p.steps.map((s,i)=>`<details class="step ${dDone[k].includes(i)?"done":""}" ${i===firstTodo(k,n)?"open":""}>
-      <summary><span class="n">${dDone[k].includes(i)?"✓":i+1}</span>${s[0]}</summary>
+      <summary><span class="n">${dDone[k].includes(i)?'✓<span class="vh"> fait</span>':i+1}</span>${s[0]}</summary>
       <div class="body" data-tts>${TTS}${s[1]}${PATHS[k]?`<button class="donebtn" onclick="dToggle('${k}',${i})">${dDone[k].includes(i)?"✓ Fait":"C'est fait"}</button>`:""}</div></details>`).join("")}
     <p class="verif">${p.verif||"Informations vérifiées le 03/12/2026 sur Légifrance et les sites officiels. Elles ne remplacent pas l'avis d'un professionnel du droit."}</p>`;
 }
@@ -1338,7 +1348,7 @@ function dossierHTML(){ setTimeout(dzInit,0);
     <p class="meta" id="dz_inmed" style="margin:4px 0 0"></p><div id="dz_rel"></div>
     <label>Pièces que je joins <em>— une par ligne ; pré-remplie avec les documents du coffre-fort</em></label><textarea id="dz_pj" placeholder="Facture de l'orthodontiste du 12/10/2026">${esc(DZ.pieces!=null?DZ.pieces:DOCS.map(d=>d.n).join("\n"))}</textarea>
   </div>
-  <div class="card" style="border-left:6px solid var(--warn)"><h2>4. Avant de créer</h2><ol id="dz_rap" style="margin:0;padding-left:20px;font-size:14px"></ol></div>
+  <div class="card" style="border-left:6px solid var(--warn)"><h2>4. Avant de créer</h2><ol id="dz_rap" style="margin:0;padding-left:20px;font-size:calc(14px*var(--ts))"></ol></div>
   <div class="actions"><button class="btn main" onclick="dzMake()">📄 Créer le PDF</button></div>
   <div id="dz_res"></div>${noCode("Ce dossier rassemble des informations personnelles.")}`; }
 function dzDest(k){ DZ.dest=k; document.querySelectorAll("#dz_dest button").forEach(b=>{ const on=b.dataset.k===k; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
@@ -1351,7 +1361,7 @@ function dzSync(){
   dz_fran.textContent=`— ${fl.filter(x=>!DZX.f.has(x.i)).length} sur ${fl.length} dans la période`;
   dz_joun.textContent=`— ${jl.filter(x=>!DZX.j.has(x.i)).length} sur ${jl.length} dans la période`;
   if(PEN.l.length){ const n=dzPen().length; dz_penn.textContent=`— ${n} mois dans la période`; }
-  const box=(arr,set,lab)=>arr.length?`<details><summary style="cursor:pointer;font-size:13.5px;color:var(--brand)">Choisir un par un</summary>${arr.map(lab).join("")}</details>`:"";
+  const box=(arr,set,lab)=>arr.length?`<details><summary style="cursor:pointer;font-size:calc(13.5px*var(--ts));color:var(--brand)">Choisir un par un</summary>${arr.map(lab).join("")}</details>`:"";
   dz_fral.innerHTML=box(fl,DZX.f,x=>`<label class="ck" for="dzf${x.i}"><input type="checkbox" id="dzf${x.i}" ${DZX.f.has(x.i)?"":"checked"} onchange="dzPick('f',${x.i},this.checked)"><span>${esc(x.f.d)} · ${esc(x.f.l)} · ${e(x.f.m)}</span></label>`);
   dz_joul.innerHTML=box(jl,DZX.j,x=>`<label class="ck" for="dzj${x.i}"><input type="checkbox" id="dzj${x.i}" ${DZX.j.has(x.i)?"":"checked"} onchange="dzPick('j',${x.i},this.checked)"><span><span class="meta">${esc(x.j.d)}</span><br>${esc(x.j.t.length>140?x.j.t.slice(0,140)+"…":x.j.t)}</span></label>`);
   dz_inmed.innerHTML = DZ.dest==="juge" ? "N'y mettez pas ce qui s'est dit en médiation : c'est confidentiel, sauf accord des deux parents (art. 21-3 de la loi du 8 février 1995)." : "";
@@ -1517,6 +1527,7 @@ function aRender(){
     <label>Prénom(s) de vos enfants <em>— facultatif</em></label><input id="m_e" placeholder="Léa et Tom" value="${esc(ME.enf||"")}">
     <label>Comment nommer l'autre parent dans l'appli ? <em>— facultatif</em></label><input id="m_o" placeholder="Papa, Maman, son prénom…">
     <div class="actions"><button class="btn main" onclick="aSave()">C'est parti</button></div></div>
+    <p class="meta" style="text-align:center;margin:0 0 10px">Texte trop petit ? <button class="back" style="padding:0" onclick="a11yBox()">Agrandir le texte</button></p>
     ${DEMO?"":`<p class="meta" style="text-align:center;margin:4px 0 12px">Vous voulez d'abord voir à quoi elle ressemble ?<br><button class="lnk" style="border:0;cursor:pointer" onclick="demoStart()">👀 Découvrir avec un exemple</button></p>`}`; return; }
   const t=new Date(), today=new Date(t.getFullYear(),t.getMonth(),t.getDate(),12);
   const nm=p=>p===1?"vous":(G.p2||"l'autre parent");
@@ -1560,8 +1571,8 @@ function aRender(){
     <button class="path" style="--c:var(--brand);width:100%;margin-bottom:12px" onclick="goTab('outils');oOpen('contacts')"><span class="i">📍</span><span><b>Contacts près de chez vous</b><small>${ME.ville?esc(ME.ville)+" · ":""}Points-justice, tribunal, CAF, aide aux victimes</small></span></button>
     <div class="sos"><span><b>Vous avez peur ?</b><br><span class="meta">3919 · gratuit, 24 h/24</span></span><button onclick="goTab('demarches');dOpen('violences')">Parcours protégé</button></div>
     ${installHTML()}
-    <p style="text-align:center"><button class="back" onclick="ME.prenomOld=ME.prenom;ME.prenom='';aRender();if(ME.cp)cpLook(ME.cp)">Modifier mes informations</button> · <button class="back" onclick="legal()">Mentions légales et confidentialité</button></p>
-    <p style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;font-size:13px;color:var(--soft)"><img src="logo-2a-formation.png" alt="" width="40" height="37" style="background:#fff;border-radius:8px;padding:4px"><span>Une initiative <b style="color:var(--ink)">2A Formation</b></span></p>`;
+    <p style="text-align:center"><button class="back" onclick="ME.prenomOld=ME.prenom;ME.prenom='';aRender();if(ME.cp)cpLook(ME.cp)">Modifier mes informations</button> · <button class="back" onclick="a11yBox()">Accessibilité et taille du texte</button> · <button class="back" onclick="legal()">Mentions légales et confidentialité</button></p>
+    <p style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;font-size:calc(13px*var(--ts));color:var(--soft)"><img src="logo-2a-formation.png" alt="" width="40" height="37" style="background:#fff;border-radius:8px;padding:4px"><span>Une initiative <b style="color:var(--ink)">2A Formation</b></span></p>`;
 }
 let CPL=[];
 async function cpLook(v){ const sel=document.getElementById("m_v"); if(!/^\d{5}$/.test(v)){ sel.style.display="none"; CPL=[]; return; }
@@ -1621,7 +1632,7 @@ function lockScreen(){
   const d=document.createElement("div"); d.id="lock"; d.className="lock";
   d.innerHTML=`<div class="lockbox">${document.querySelector("header svg").outerHTML.replace('width="34" height="34"','width="72" height="72"')}
     <h2>Entre Deux Toits</h2><p>Entrez votre code pour ouvrir l'appli.</p>
-    <input id="lk_c" type="password" ${META.num===false?"":'inputmode="numeric"'} autocomplete="off" placeholder="Code" aria-label="Code" style="text-align:center;font-size:22px;letter-spacing:6px">
+    <input id="lk_c" type="password" ${META.num===false?"":'inputmode="numeric"'} autocomplete="off" placeholder="Code" aria-label="Code" style="text-align:center;font-size:calc(22px*var(--ts));letter-spacing:6px">
     <div class="actions"><button class="btn main" onclick="unlock()">Ouvrir</button></div>
     <p id="lk_m" class="meta"></p>
     <button class="back" onclick="forgot()">Code oublié ?</button></div>`;
@@ -1755,7 +1766,7 @@ function quiHTML(){ if(!ME.quiOk){ setTimeout(()=>quiTree((ME.quiSit==="non"||ME
   <div id="qd-list"></div>
   <div class="card" style="margin-top:12px"><h2>Vous n'êtes pas d'accord ?</h2><p>Proposez d'en parler, par écrit et calmement. La médiation familiale peut vous aider. En dernier recours, le juge aux affaires familiales peut autoriser un parent à décider seul.</p>
     <div class="actions"><button class="btn ghost" onclick="goTab('demarches');dOpen('desaccord')">Voir les démarches</button></div></div>
-  <details class="card"><summary style="cursor:pointer;font-weight:700">📚 Tous les textes cités</summary><p class="meta">Vérifiés sur Légifrance le 03/12/2026, dans leur version en vigueur.</p><ul style="padding-left:18px;font-size:13.5px"><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527338" target="_blank" rel="noopener">Art. 60 C. civ. – changement de prénom</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006421039" target="_blank" rel="noopener">Art. 61-3 C. civ. – nom, accord de l'enfant de plus de 13 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045289223" target="_blank" rel="noopener">Art. 311-24-2 C. civ. – nom d'usage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164413" target="_blank" rel="noopener">Art. 371-1 C. civ. – définition de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778192" target="_blank" rel="noopener">Art. 371-2 C. civ. – contribution à l'entretien</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027432028" target="_blank" rel="noopener">Art. 371-4 C. civ. – liens avec les grands-parents</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032634037" target="_blank" rel="noopener">Art. 371-6 C. civ. – autorisation de sortie du territoire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043895534" target="_blank" rel="noopener">Art. 372 C. civ. – exercice en commun</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164419" target="_blank" rel="noopener">Art. 372-1 C. civ. – droit à l'image</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426536" target="_blank" rel="noopener">Art. 372-2 C. civ. – accord présumé pour les actes usuels</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136678" target="_blank" rel="noopener">Art. 373-1 C. civ. – décès d'un parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294125" target="_blank" rel="noopener">Art. 373-2 C. civ. – séparation, déménagement, force publique</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000022469781" target="_blank" rel="noopener">Art. 373-2-1 C. civ. – exercice par un seul parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164431" target="_blank" rel="noopener">Art. 373-2-6 C. civ. – sortie du territoire, publications, astreinte, amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136610" target="_blank" rel="noopener">Art. 375-7 C. civ. – enfant confié par le juge des enfants</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294106" target="_blank" rel="noopener">Art. 378 C. civ. – retrait de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032206532" target="_blank" rel="noopener">Art. 381-1 C. civ. – délaissement</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031322882" target="_blank" rel="noopener">Art. 382-1 C. civ. – biens de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031345293" target="_blank" rel="noopener">Art. 387 C. civ. – désaccord sur les biens de l'enfant : le juge des tutelles</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460871" target="_blank" rel="noopener">Art. 229-1 C. civ. – divorce par consentement mutuel</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460869" target="_blank" rel="noopener">Art. 229-2 C. civ. – cas où le juge reste nécessaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373093" target="_blank" rel="noopener">Art. 1635 bis Q CGI – contribution de 50 € pour saisir le juge</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054616333" target="_blank" rel="noopener">Art. 10 loi n° 71-1130 – honoraires et convention d'honoraires de l'avocat</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033460749" target="_blank" rel="noopener">Art. 10 loi n° 91-647 – champ de l'aide juridictionnelle</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041684669" target="_blank" rel="noopener">Art. A. 444-173-1 C. com. – dépôt de la convention de divorce chez le notaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426549" target="_blank" rel="noopener">Art. 373 C. civ. – parent hors d'état de manifester sa volonté</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629469" target="_blank" rel="noopener">Art. 373-2-2 C. civ. – pension, intermédiation financière</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426763" target="_blank" rel="noopener">Art. 373-2-7 C. civ. – homologation de la convention</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460816" target="_blank" rel="noopener">Art. 373-2-13 C. civ. – seul le juge modifie une décision ou une convention homologuée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042193469" target="_blank" rel="noopener">Art. 373-2-10 C. civ. – médiation, sauf violences ou emprise</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006427150" target="_blank" rel="noopener">Art. 388-1 C. civ. – audition de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715075" target="_blank" rel="noopener">Art. 515-9 C. civ. – ordonnance de protection</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778131" target="_blank" rel="noopener">Art. 515-10 C. civ. – demande, même sans plainte</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715065" target="_blank" rel="noopener">Art. 515-11 C. civ. – mesures et délai</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049708580" target="_blank" rel="noopener">Art. 515-13-1 C. civ. – ordonnance provisoire de protection immédiate</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019017112" target="_blank" rel="noopener">Art. 2224 C. civ. – réclamer les sommes dues : 5 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629406" target="_blank" rel="noopener">Art. 227-3 C. pén. – abandon de famille (pension impayée)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418025" target="_blank" rel="noopener">Art. 227-5 C. pén. – non-représentation d'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053281694" target="_blank" rel="noopener">Art. L. 213-4 C. proc. civ. exéc. – paiement direct de la pension</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054137430" target="_blank" rel="noopener">Art. L. 1111-4 CSP – consentement, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629425" target="_blank" rel="noopener">Art. L. 582-2 CSS – force exécutoire donnée par la CAF</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051720804" target="_blank" rel="noopener">Art. R. 513-1 CSS – un seul allocataire par enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029963006" target="_blank" rel="noopener">Art. L. 521-1 CSS – allocations familiales dès le 2<sup>e</sup> enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039099826" target="_blank" rel="noopener">Art. L. 521-2 CSS – résidence alternée, partage des allocations familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750608" target="_blank" rel="noopener">Art. R. 521-2 CSS – allocataire unique ou partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750610" target="_blank" rel="noopener">Art. R. 521-3 CSS – calcul du partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053284067" target="_blank" rel="noopener">Art. L. 531-5 CSS – complément de libre choix du mode de garde</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051716737" target="_blank" rel="noopener">Art. D. 531-18-2 CSS – CMG pour chaque parent en résidence alternée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029962999" target="_blank" rel="noopener">Art. L. 755-12 CSS – allocations familiales outre-mer</a></li><li><a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054245283" target="_blank" rel="noopener">Art. 11 loi n° 2026-492 – AJPP pour les deux parents (12/12/2027)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039644533" target="_blank" rel="noopener">Art. 1070 CPC – tribunal compétent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051928863" target="_blank" rel="noopener">Art. 1071 CPC – mission du juge aux affaires familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051930567" target="_blank" rel="noopener">Art. 1533-3 CPC – amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031927576" target="_blank" rel="noopener">Art. L. 1111-5 CSP – secret médical du mineur</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006908207" target="_blank" rel="noopener">Art. R. 1112-35 CSP – opération, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018150775" target="_blank" rel="noopener">Art. R. 1311-11 CSP – tatouage et perçage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701919" target="_blank" rel="noopener">Art. L. 3111-2 CSP – vaccins obligatoires</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701924" target="_blank" rel="noopener">Art. L. 5134-1 CSP – contraception</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288" target="_blank" rel="noopener">Art. 9 C. civ. – respect de la vie privée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410102" target="_blank" rel="noopener">Art. 9 CPC – chacun prouve ce qu'il avance</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410108" target="_blank" rel="noopener">Art. 15 CPC – contradiction</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021450408" target="_blank" rel="noopener">Art. 132 CPC – communication des pièces à l'autre partie</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000024806405" target="_blank" rel="noopener">Art. 21-3 loi n° 95-125 – confidentialité de la médiation</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000023780802" target="_blank" rel="noopener">Art. 66-5 loi n° 71-1130 – secret professionnel de l'avocat</a></li></ul><p class="meta">Autres sources : cours « La personne vulnérable » (DU droit de l'enfant et de la famille, Université Toulouse Capitole) ; guide DGCS (ministère des Solidarités) sur l'exercice de l'autorité parentale des enfants placés, mars 2026, indicatif ; service-public.gouv.fr (cartes d'identité et passeports des mineurs) ; justice.fr (plafonds 2026 de l'aide juridictionnelle, simulateur de pension) ; caf.fr (barème national de la médiation familiale, titre exécutoire de la CAF, revalorisation par la CAF) ; service-public.gouv.fr (non-représentation d'enfant, pension impayée, revalorisation) ; Insee (calcul de la revalorisation).</p></details>
+  <details class="card"><summary style="cursor:pointer;font-weight:700">📚 Tous les textes cités</summary><p class="meta">Vérifiés sur Légifrance le 03/12/2026, dans leur version en vigueur.</p><ul style="padding-left:18px;font-size:calc(13.5px*var(--ts))"><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527338" target="_blank" rel="noopener">Art. 60 C. civ. – changement de prénom</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006421039" target="_blank" rel="noopener">Art. 61-3 C. civ. – nom, accord de l'enfant de plus de 13 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045289223" target="_blank" rel="noopener">Art. 311-24-2 C. civ. – nom d'usage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164413" target="_blank" rel="noopener">Art. 371-1 C. civ. – définition de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778192" target="_blank" rel="noopener">Art. 371-2 C. civ. – contribution à l'entretien</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027432028" target="_blank" rel="noopener">Art. 371-4 C. civ. – liens avec les grands-parents</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032634037" target="_blank" rel="noopener">Art. 371-6 C. civ. – autorisation de sortie du territoire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043895534" target="_blank" rel="noopener">Art. 372 C. civ. – exercice en commun</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164419" target="_blank" rel="noopener">Art. 372-1 C. civ. – droit à l'image</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426536" target="_blank" rel="noopener">Art. 372-2 C. civ. – accord présumé pour les actes usuels</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136678" target="_blank" rel="noopener">Art. 373-1 C. civ. – décès d'un parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294125" target="_blank" rel="noopener">Art. 373-2 C. civ. – séparation, déménagement, force publique</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000022469781" target="_blank" rel="noopener">Art. 373-2-1 C. civ. – exercice par un seul parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164431" target="_blank" rel="noopener">Art. 373-2-6 C. civ. – sortie du territoire, publications, astreinte, amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136610" target="_blank" rel="noopener">Art. 375-7 C. civ. – enfant confié par le juge des enfants</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294106" target="_blank" rel="noopener">Art. 378 C. civ. – retrait de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032206532" target="_blank" rel="noopener">Art. 381-1 C. civ. – délaissement</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031322882" target="_blank" rel="noopener">Art. 382-1 C. civ. – biens de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031345293" target="_blank" rel="noopener">Art. 387 C. civ. – désaccord sur les biens de l'enfant : le juge des tutelles</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460871" target="_blank" rel="noopener">Art. 229-1 C. civ. – divorce par consentement mutuel</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460869" target="_blank" rel="noopener">Art. 229-2 C. civ. – cas où le juge reste nécessaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373093" target="_blank" rel="noopener">Art. 1635 bis Q CGI – contribution de 50 € pour saisir le juge</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054616333" target="_blank" rel="noopener">Art. 10 loi n° 71-1130 – honoraires et convention d'honoraires de l'avocat</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033460749" target="_blank" rel="noopener">Art. 10 loi n° 91-647 – champ de l'aide juridictionnelle</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041684669" target="_blank" rel="noopener">Art. A. 444-173-1 C. com. – dépôt de la convention de divorce chez le notaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426549" target="_blank" rel="noopener">Art. 373 C. civ. – parent hors d'état de manifester sa volonté</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629469" target="_blank" rel="noopener">Art. 373-2-2 C. civ. – pension, intermédiation financière</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426763" target="_blank" rel="noopener">Art. 373-2-7 C. civ. – homologation de la convention</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460816" target="_blank" rel="noopener">Art. 373-2-13 C. civ. – seul le juge modifie une décision ou une convention homologuée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042193469" target="_blank" rel="noopener">Art. 373-2-10 C. civ. – médiation, sauf violences ou emprise</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006427150" target="_blank" rel="noopener">Art. 388-1 C. civ. – audition de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715075" target="_blank" rel="noopener">Art. 515-9 C. civ. – ordonnance de protection</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778131" target="_blank" rel="noopener">Art. 515-10 C. civ. – demande, même sans plainte</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715065" target="_blank" rel="noopener">Art. 515-11 C. civ. – mesures et délai</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049708580" target="_blank" rel="noopener">Art. 515-13-1 C. civ. – ordonnance provisoire de protection immédiate</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019017112" target="_blank" rel="noopener">Art. 2224 C. civ. – réclamer les sommes dues : 5 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629406" target="_blank" rel="noopener">Art. 227-3 C. pén. – abandon de famille (pension impayée)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418025" target="_blank" rel="noopener">Art. 227-5 C. pén. – non-représentation d'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053281694" target="_blank" rel="noopener">Art. L. 213-4 C. proc. civ. exéc. – paiement direct de la pension</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054137430" target="_blank" rel="noopener">Art. L. 1111-4 CSP – consentement, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629425" target="_blank" rel="noopener">Art. L. 582-2 CSS – force exécutoire donnée par la CAF</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051720804" target="_blank" rel="noopener">Art. R. 513-1 CSS – un seul allocataire par enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029963006" target="_blank" rel="noopener">Art. L. 521-1 CSS – allocations familiales dès le 2<sup>e</sup> enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039099826" target="_blank" rel="noopener">Art. L. 521-2 CSS – résidence alternée, partage des allocations familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750608" target="_blank" rel="noopener">Art. R. 521-2 CSS – allocataire unique ou partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750610" target="_blank" rel="noopener">Art. R. 521-3 CSS – calcul du partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053284067" target="_blank" rel="noopener">Art. L. 531-5 CSS – complément de libre choix du mode de garde</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051716737" target="_blank" rel="noopener">Art. D. 531-18-2 CSS – CMG pour chaque parent en résidence alternée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029962999" target="_blank" rel="noopener">Art. L. 755-12 CSS – allocations familiales outre-mer</a></li><li><a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054245283" target="_blank" rel="noopener">Art. 11 loi n° 2026-492 – AJPP pour les deux parents (12/12/2027)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039644533" target="_blank" rel="noopener">Art. 1070 CPC – tribunal compétent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051928863" target="_blank" rel="noopener">Art. 1071 CPC – mission du juge aux affaires familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051930567" target="_blank" rel="noopener">Art. 1533-3 CPC – amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031927576" target="_blank" rel="noopener">Art. L. 1111-5 CSP – secret médical du mineur</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006908207" target="_blank" rel="noopener">Art. R. 1112-35 CSP – opération, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018150775" target="_blank" rel="noopener">Art. R. 1311-11 CSP – tatouage et perçage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701919" target="_blank" rel="noopener">Art. L. 3111-2 CSP – vaccins obligatoires</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701924" target="_blank" rel="noopener">Art. L. 5134-1 CSP – contraception</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288" target="_blank" rel="noopener">Art. 9 C. civ. – respect de la vie privée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410102" target="_blank" rel="noopener">Art. 9 CPC – chacun prouve ce qu'il avance</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410108" target="_blank" rel="noopener">Art. 15 CPC – contradiction</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021450408" target="_blank" rel="noopener">Art. 132 CPC – communication des pièces à l'autre partie</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000024806405" target="_blank" rel="noopener">Art. 21-3 loi n° 95-125 – confidentialité de la médiation</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000023780802" target="_blank" rel="noopener">Art. 66-5 loi n° 71-1130 – secret professionnel de l'avocat</a></li></ul><p class="meta">Autres sources : cours « La personne vulnérable » (DU droit de l'enfant et de la famille, Université Toulouse Capitole) ; guide DGCS (ministère des Solidarités) sur l'exercice de l'autorité parentale des enfants placés, mars 2026, indicatif ; service-public.gouv.fr (cartes d'identité et passeports des mineurs) ; justice.fr (plafonds 2026 de l'aide juridictionnelle, simulateur de pension) ; caf.fr (barème national de la médiation familiale, titre exécutoire de la CAF, revalorisation par la CAF) ; service-public.gouv.fr (non-représentation d'enfant, pension impayée, revalorisation) ; Insee (calcul de la revalorisation).</p></details>
   <p class="verif">Il n'existe pas de liste officielle des actes « usuels » : tout dépend de la situation et de l'âge de l'enfant. Ces repères viennent du Code civil (vérifié sur Légifrance), d'un cours universitaire de droit de la famille et du guide du ministère sur l'autorité parentale (DGCS, mars 2026), écrit pour les enfants placés et indicatif. Ils ne remplacent pas l'avis d'un professionnel du droit. Si un juge a confié l'autorité parentale à un seul parent, ces règles ne s'appliquent pas de la même façon.</p>`; }
 const QD_COL=["#c92a2a","#c2410c","#1971c2","#237032","#c2255c","#7048e8","#0b7285","#4263eb","#8a6500"];
 const QV_SHORT={"✅":"Un parent seul","🤝":"Les deux parents","🧑":"L'enfant","⚠️":"Règle particulière"};
@@ -1840,7 +1851,7 @@ function addDoc(inp){ const f=inp.files[0]; inp.value=""; if(!f||demoNo()) retur
   const r=new FileReader(); r.onload=async()=>{ const id=Date.now().toString(36); DOCS.unshift({id,n:f.name,t:f.type,s:f.size,d:new Date().toLocaleDateString("fr-FR")});
     await kvSet("doc:"+id, await wrap({data:r.result})); await saveNow(); docList(); toast("Document ajouté au coffre-fort."); }; r.readAsDataURL(f); }
 function docList(){ const l=document.getElementById("cf_l"); if(!l) return;
-  l.innerHTML = DOCS.length ? DOCS.map(d=>`<div class="exp"><span>${d.t.startsWith("image")?"🖼️":"📄"} ${esc(d.n)}<br><span class="meta">${d.d} · ${Math.round(d.s/1024)} Ko</span></span><span style="white-space:nowrap"><button class="chip" onclick="openDoc('${d.id}')">Voir</button> <button class="chip" onclick="delDoc('${d.id}')">✕</button></span></div>`).join("") : `<p class="meta">Aucun document.</p>`; }
+  l.innerHTML = DOCS.length ? DOCS.map(d=>`<div class="exp"><span>${d.t.startsWith("image")?"🖼️":"📄"} ${esc(d.n)}<br><span class="meta">${d.d} · ${Math.round(d.s/1024)} Ko</span></span><span style="white-space:nowrap"><button class="chip" aria-label="Voir le document ${esc(d.n)}" onclick="openDoc('${d.id}')">Voir</button> <button class="chip" aria-label="Supprimer le document ${esc(d.n)}" onclick="delDoc('${d.id}')">✕</button></span></div>`).join("") : `<p class="meta">Aucun document.</p>`; }
 async function openDoc(id){ const o=await unwrap(await kvGet("doc:"+id)); if(!o) return; const b=await (await fetch(o.data)).blob(); window.open(URL.createObjectURL(b),"_blank"); }
 function delDoc(id){ askBox("Supprimer ce document du coffre-fort ?","Supprimer",async()=>{ DOCS=DOCS.filter(d=>d.id!==id); await kvDel("doc:"+id); await saveNow(); docList(); }); }
 async function backup(){ if(demoNo()) return; const code=sv_c.value; if(code.length<6){ toast("Choisissez un code d'au moins 6 caractères pour la sauvegarde."); return; }
@@ -1890,7 +1901,7 @@ async function contactsFill(){
 function speak(btn){ const s=window.speechSynthesis; if(!s){ toast("La lecture à voix haute n'est pas disponible sur ce téléphone."); return; }
   if(s.speaking){ s.cancel(); document.querySelectorAll(".tts").forEach(b=>b.textContent="🔊 Écouter"); return; }
   const box=btn.closest("[data-tts]")||btn.parentElement; const c=box.cloneNode(true); c.querySelectorAll("button,.verif").forEach(x=>x.remove());
-  const u=new SpeechSynthesisUtterance(c.innerText.replace(/↗/g,"").replace(/…+/g," ")); u.lang="fr-FR"; u.rate=.95;
+  const u=new SpeechSynthesisUtterance(noEmo(c.innerText).replace(/…+/g," ")); u.lang="fr-FR"; u.rate=.95;
   const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith("fr")); if(v) u.voice=v;
   u.onend=()=>btn.textContent="🔊 Écouter"; btn.textContent="⏹ Arrêter"; s.speak(u); }
 const TTS=`<button class="tts" onclick="speak(this)">🔊 Écouter</button>`;
@@ -1919,6 +1930,7 @@ function legal(){ const d=document.createElement("div"); d.className="lock"; d.s
   <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de deux outils (création du PDF « Mon dossier », création d'un lien de calendrier), sans jamais leur contenu, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
   <h3 class="sub">Ce que voient l'hébergeur et l'outil de mesure</h3><p>Comme pour tout site, votre navigateur transmet votre adresse IP quand il charge l'appli. L'hébergeur GitHub peut la conserver dans ses journaux pour la sécurité du service. GoatCounter ne l'utilise que quelques heures, en mémoire, pour ne pas compter deux fois la même visite, puis l'oublie. Une fois l'appli installée, elle fonctionne sans connexion.</p>
   <h3 class="sub">Vos droits</h3><p>Pour toute question sur vos données : 2aa.formation@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+  <h3 class="sub">Accessibilité</h3><p>La taille du texte se règle dans Accueil › Accessibilité et taille du texte. Notre démarche, ce qui est en place et ce qui ne l'est pas encore : <a href="accessibilite.html" target="_blank" rel="noopener">déclaration d'accessibilité</a>.</p>
   <h3 class="sub">Durée et suppression</h3><p>Vos données sont conservées sur votre téléphone tant que vous ne les effacez pas (Outils › Coffre-fort › Tout effacer), ou que vous ne désinstallez pas l'appli.</p>
   <h3 class="sub">Information, pas conseil</h3><p>Les informations sont générales et vérifiées à la date indiquée. Elles ne remplacent pas l'avis d'un professionnel du droit. ${COM_TXT} En cas de danger : 17, 112, SMS 114, et 3919.</p>
   <h3 class="sub">Données publiques</h3><p>Annuaire de l'administration (Service Public, DILA) et découpage administratif (geo.api.gouv.fr), réutilisés sous Licence Ouverte / Open Licence (Etalab).</p>
@@ -1931,6 +1943,47 @@ function linkLabels(root){ (root||document).querySelectorAll("label:not([for])")
   let el=l.nextElementSibling; while(el && !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)){ const inner=el.querySelector&&el.querySelector("input,select,textarea"); if(inner){ el=inner; break; } if(el.tagName==="LABEL") { el=null; break; } el=el.nextElementSibling; }
   if(!el) return; if(!el.id) el.id="champ-"+(++LBLN); l.htmlFor=el.id; }); }
 new MutationObserver(()=>linkLabels()).observe(document.body,{childList:true,subtree:true});
+
+
+/* ================= ACCESSIBILITÉ (mise à jour 26) =================
+   1. Emojis masqués aux lecteurs d'écran : chaque emoji affiché est placé dans <span aria-hidden="true">,
+      automatiquement, sans toucher aux champs de saisie ni au texte copié.
+   2. Taille du texte : 4 niveaux (variable --ts), enregistrée sur le téléphone (clé « ts »), effacée par « Tout effacer ». */
+const EMO_RE=/(?:\p{Extended_Pictographic}|[←-⇿✓✕★])(?:️|‍\p{Extended_Pictographic})*/gu;
+const noEmo=t=>String(t).replace(EMO_RE,"").replace(/[ \t]{2,}/g," ");
+const EMO_SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|NOSCRIPT)$/;
+function hideEmo(root){ if(!root) return;
+  if(root.nodeType===3){ emoText(root); return; } if(root.nodeType!==1 || EMO_SKIP.test(root.tagName)) return;
+  if(root.closest && root.closest('[aria-hidden="true"],[contenteditable="true"]')) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), L=[]; let t; while((t=w.nextNode())) L.push(t); L.forEach(emoText); }
+function emoText(t){ const v=t.nodeValue; if(!v || !/[←-⇿☀-➿\uD83C-\uD83E⬀-⯿⌀-⏿]/.test(v)) return;
+  const p=t.parentElement; if(!p || EMO_SKIP.test(p.tagName) || p.closest('[aria-hidden="true"],[contenteditable="true"],svg')) return;
+  EMO_RE.lastIndex=0; if(!EMO_RE.test(v)) return; EMO_RE.lastIndex=0;
+  const f=document.createDocumentFragment(); let last=0, m;
+  while((m=EMO_RE.exec(v))){ if(m.index>last) f.appendChild(document.createTextNode(v.slice(last,m.index)));
+    const sp=document.createElement("span"); sp.setAttribute("aria-hidden","true"); sp.className="emo"; sp.textContent=m[0]; f.appendChild(sp); last=m.index+m[0].length; }
+  if(last<v.length) f.appendChild(document.createTextNode(v.slice(last)));
+  t.parentNode.replaceChild(f,t); }
+new MutationObserver(ms=>{ ms.forEach(m=>{ if(m.type==="characterData") hideEmo(m.target); else m.addedNodes.forEach(hideEmo); }); }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+hideEmo(document.body);
+
+const TS_LV=[[1,"Normale","100 %"],[1.15,"Grande","115 %"],[1.3,"Très grande","130 %"],[1.5,"Maximale","150 %"]];
+let TS=1;
+function applyTS(v){ v=Number(v); if(!TS_LV.some(x=>x[0]===v)) v=1; TS=v; document.documentElement.style.setProperty("--ts",String(v)); }
+function setTS(v){ applyTS(v); if(TS===1) kvDel("ts"); else kvSet("ts",TS);
+  document.querySelectorAll(".tsz button").forEach(b=>{ const on=Number(b.dataset.v)===TS; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  toast("Taille du texte : "+TS_LV.find(x=>x[0]===TS)[1].toLowerCase()); }
+function a11yBox(){ const d=document.createElement("div"); d.className="lock"; d.style.alignItems="stretch";
+  d.innerHTML=`<div class="lockbox" style="max-width:420px;text-align:left;overflow:auto;max-height:100%">
+  <h2>Accessibilité</h2>
+  <h3 class="sub" id="tsz_t">Taille du texte</h3>
+  <div class="tsz" role="group" aria-labelledby="tsz_t">${TS_LV.map(x=>`<button type="button" data-v="${x[0]}" class="${x[0]===TS?"on":""}" aria-pressed="${x[0]===TS}" onclick="setTS(${x[0]})">${x[1]}<small>${x[2]}</small></button>`).join("")}</div>
+  <p class="tsprev"><span class="meta">Exemple :</span><br>Bonjour, voici le calendrier de la semaine.</p>
+  <p>Ce réglage reste sur ce téléphone. Vous pouvez aussi zoomer avec deux doigts.</p>
+  <h3 class="sub">Lecteur d'écran et lecture à voix haute</h3>
+  <p>Les boutons et les champs ont un nom, les emojis décoratifs sont masqués. Le bouton « 🔊 Écouter » lit les fiches à voix haute.</p>
+  <div class="actions"><a class="btn ghost" href="accessibilite.html" target="_blank" rel="noopener" style="text-decoration:none">Lire la déclaration d'accessibilité</a><button class="btn main">Fermer</button></div></div>`;
+  let done=()=>{}; const close=()=>{ d.remove(); done(); }; d.querySelector(".btn.main").onclick=close; document.body.appendChild(d); done=dlg(d,close); }
 
 /* ================= MODE DÉMONSTRATION (mise à jour 23) =================
    Ouvert par entredeuxtoits.fr/app.html#demo ou depuis l'écran de bienvenue. Données fictives en mémoire :
@@ -1956,7 +2009,8 @@ window.addEventListener("hashchange",()=>{ if(location.hash==="#demo") location.
 /* ================= DÉMARRAGE ================= */
 async function startApp(){ aRender(); oHome(); dHome(); renderThemes(); modele(0); linkLabels(); if(SH_IN){ const x=SH_IN; SH_IN=null; shOpen(x); } }
 const DEMO_IN=(()=>{ try{ if(location.hash==="#demo"){ history.replaceState(null,"",location.pathname+location.search); return true; } }catch(e){} return false; })();
-(async()=>{ if(DEMO_IN) demoStart(); else { const m=await kvGet("meta"); if(m) META=m;
+(async()=>{ try{ const ts=await kvGet("ts"); if(ts) applyTS(ts); }catch(e){}
+  if(DEMO_IN) demoStart(); else { const m=await kvGet("meta"); if(m) META=m;
   if(META.prot) lockScreen(); else { restore(await kvGet("state")); startApp(); } }
   if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
