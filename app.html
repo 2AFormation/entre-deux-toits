@@ -1281,7 +1281,7 @@ function oOpen(k){
   document.getElementById("main").scrollTop=0;
   const p=TOOLS[k];
   document.getElementById("o-content").innerHTML = `<div class="hero" style="border-left:6px solid ${p.c}"><h2>${p.i} ${p.t}</h2><p>${p.s}</p></div>` + ({garde:gardeHTML,frais:fraisHTML,pension:penHTML,fiche:ficheHTML,parler:parlerHTML,quiz:quizHTML,coffre:coffreHTML,contacts:contactsHTML,qui:quiHTML,dossier:dossierHTML}[k])();
-  if(k==="garde") gInit(); if(k==="frais") fRender(); if(k==="pension") penRender(); if(k==="quiz") qRender(); if(k==="coffre") docList();
+  if(k==="garde") gInit(); if(k==="frais") fRender(); if(k==="fiche") fePick(); if(k==="pension") penRender(); if(k==="quiz") qRender(); if(k==="coffre") docList();
 }
 
 /* --- Calendrier de garde --- */
@@ -1606,8 +1606,8 @@ function shSave(){ const {S,t}=SHR;
     SH_KEYS.forEach(k=>G[k]=k==="ex"?Object.assign({},S.ex):k==="an"?(S.an||[]).map(a=>Object.assign({},a,{n:pn[a.d]||""})):S[k]); G.rcv=t; G.rcvd=iso(new Date());
     SHR=null; gMonth=new Date(shMonth.getFullYear(),shMonth.getMonth(),1,12); oOpen("garde"); scheduleSave(); toast("Calendrier enregistré dans votre appli."); }); }
 function shIcs(){ withG(Object.assign({},SHR.S,{p1:"moi",p2:"l'autre parent"}),()=>gIcs()); }
-try{ if(/^#(cal|frais)=/.test(location.hash)){ SH_IN=location.hash; history.replaceState(null,"",location.pathname+location.search); } }catch(e){}
-window.addEventListener("hashchange",()=>{ if(!/^#(cal|frais)=/.test(location.hash)) return; const x=location.hash; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+try{ if(/^#(cal|frais|fiche)=/.test(location.hash)){ SH_IN=location.hash; history.replaceState(null,"",location.pathname+location.search); } }catch(e){}
+window.addEventListener("hashchange",()=>{ if(!/^#(cal|frais|fiche)=/.test(location.hash)) return; const x=location.hash; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
   if(document.getElementById("lock")) SH_IN=x; else lnOpen(x); });
 
 /* --- Frais partagés --- */
@@ -1794,12 +1794,8 @@ async function fxMake(){ const L=fxList().filter(f=>FXS.on[f.k]);
   stat("partage-frais","Lien de frais créé",true);
   if(qr){ try{ await loadQR(); const q=qrcode(0,"M"); q.addData(url); q.make(); document.getElementById("fx_qr").innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true}); }
     catch(e){ const b=document.getElementById("fx_qr"); if(b){ b.style.display="none"; b.insertAdjacentHTML("afterend",`<p class="meta" style="text-align:center">Le QR code n'a pas pu être fabriqué hors connexion. Le lien fonctionne : envoyez-le.</p>`); } } } }
-async function fxSend(){ const url=document.getElementById("fx_url").value;
-  if(navigator.share){ try{ await navigator.share({title:"Frais partagés",text:"Voici nos dépenses pour les enfants (appli gratuite Entre Deux Toits, sans compte) :",url}); toast("Lien partagé."); return; }catch(e){ if(e&&e.name==="AbortError"){ toast("Partage annulé : rien n'a été envoyé."); return; } } }
-  fxCopy(); }
-async function fxCopy(){ const el=document.getElementById("fx_url");
-  try{ await navigator.clipboard.writeText(el.value); toast("Lien copié. Collez-le dans un SMS, WhatsApp ou un mail."); }
-  catch(e){ el.select(); try{ document.execCommand("copy"); toast("Lien copié."); }catch(e2){ toast("Sélectionnez le lien et copiez-le."); } } }
+function fxSend(){ lnSend("fx_url","Frais partagés","Voici nos dépenses pour les enfants (appli gratuite Entre Deux Toits, sans compte) :"); }
+function fxCopy(){ lnCopy("fx_url"); }
 function fxStatus(){ const el=document.getElementById("fx_st"); if(!el) return; const l=[], sh=new Set(FSH.ks||[]);
   if(FSH.d){ const nw=frais.filter(f=>!f.o&&!sh.has(f.k)).length;
     l.push(`Dernier lien partagé le ${shFr(FSH.d)} (${FSH.n} ${fxPl(FSH.n,"dépense","dépenses")}).`+(nw?` <b>${nw} ${fxPl(nw,"dépense ajoutée","dépenses ajoutées")} depuis : pensez à renvoyer un lien.</b>`:"")); }
@@ -1839,18 +1835,107 @@ function fxMerge(){ if(!FXR||demoNo()) return; const add=FXR.l.filter(r=>r.on&&r
   fSort(); FSH.rcv=FXR.t; FSH.rcvd=iso(new Date()); FXR=null; FXS=null; saveNow(); oOpen("frais");
   toast([n?`${n} ${fxPl(n,"dépense ajoutée","dépenses ajoutées")}`:"",u?`${u} ${fxPl(u,"dépense mise à jour","dépenses mises à jour")}`:""].filter(Boolean).join(", ")+" dans vos frais."); }
 /* --- Liens reçus (calendrier ou frais) --- */
-const LN_RE=/^#(cal|frais)=/;
-function lnOpen(x){ if(/frais=/.test(x)) fxOpen(x); else shOpen(x); }
-function lnPaste(id){ const v=(document.getElementById(id).value||"").trim(); if(!/(cal|frais)=/.test(v)){ toast("Collez le lien complet : il contient « #cal= » ou « #frais= »."); return; } lnOpen(v); }
+const LN_RE=/^#(cal|frais|fiche)=/;
+function lnOpen(x){ if(/frais=/.test(x)) fxOpen(x); else if(/fiche=/.test(x)) feOpen(x); else shOpen(x); }
+function lnPaste(id){ const v=(document.getElementById(id).value||"").trim(); if(!/(cal|frais|fiche)=/.test(v)){ toast("Collez le lien complet : il contient « #cal= », « #frais= » ou « #fiche= »."); return; } lnOpen(v); }
 
 /* --- Fiche enfant --- */
 const FICHE=[["Prénom et NOM",""],["Date de naissance",""],["Médecin traitant",""],["Allergies",""],["Traitement en cours",""],["École et classe",""],["Enseignant·e",""],["Activités (jour, heure, lieu)",""],["Taille vêtements / pointure",""],["Personnes à contacter",""],["Ce qui le ou la rassure (doudou, rituels…)",""]];
-function ficheHTML(){ return `<div class="card">${FICHE.map((f,i)=>`<label>${f[0]}</label><input id="fe${i}" value="${esc(FV[i]||"").replace(/"/g,"&quot;")}" oninput="FV[${i}]=this.value">`).join("")}
+function ficheHTML(){ return `<div class="card">${FICHE.map((f,i)=>`<label for="fe${i}">${f[0]}</label><input id="fe${i}" value="${esc(FV[i]||"").replace(/"/g,"&quot;")}" oninput="FV[${i}]=this.value;feLater()">`).join("")}
   <div class="actions"><button class="btn main" onclick="feShare()">📤 Partager la fiche à jour</button></div>
-  <p class="meta" style="margin-top:8px">La fiche reste sur votre téléphone. Vous choisissez quand l'envoyer à l'autre parent.</p></div>${noCode("Cette fiche contient des informations de santé.")}`; }
+  <p class="meta" style="margin-top:8px">La fiche reste sur votre téléphone. Vous choisissez quand l'envoyer à l'autre parent.</p></div>${feShareHTML()}${noCode("Cette fiche contient des informations de santé.")}`; }
 function noCode(why){ return META.prot?"":`<div class="card" style="border-left:6px solid var(--warn)"><b>🔓 Ces informations ne sont pas encore protégées</b><p style="margin:4px 0 0">${why} Choisissez un code : elles seront chiffrées sur votre téléphone.</p><div class="actions"><button class="btn ghost" onclick="oOpen('coffre')">Choisir un code</button></div></div>`; }
 async function feShare(){ const t="Fiche de l'enfant – mise à jour du "+new Date().toLocaleDateString("fr-FR")+"\n"+FICHE.map((f,i)=>`${f[0]} : ${document.getElementById("fe"+i).value.trim()||"…"}`).join("\n");
   try{ navigator.share?await navigator.share({text:t}):await navigator.clipboard.writeText(t);}catch(err){} toast("Fiche copiée."); }
+/* --- Partager la fiche enfant avec l'autre parent (mise à jour 30) ---
+   Même principe que les frais : les lignes choisies sont placées après le « # » du lien (app.html#fiche=…), jamais envoyées au serveur.
+   Cochées par défaut : école, enseignant·e, activités, tailles, ce qui rassure. Décochées : identité (0, 1), santé (2, 3, 4), personnes à contacter (9).
+   Contenu : ligne 1 = date du partage (jours depuis le 01/01/2020, base 36) ; puis « numéro de la ligne \t texte » (300 caractères au plus),
+   compressé « deflate-raw » si possible, en base64url ; préfixe « 1 » compressé, « 0 » non compressé.
+   Chez celui qui reçoit : ligne vide chez lui = cochée ; ligne différente = décochée (les deux versions affichées) ; identique = sans case.
+   Rien n'est jamais effacé ni remplacé sans case cochée. */
+const FE_DEF=[5,6,7,8,10], FE_TAG={0:"identité",1:"identité",2:"santé",3:"santé",4:"santé",9:"personnes à contacter"};
+let FER=null, FEON=null, FET=null;
+const feClean=s=>String(s||"").replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g," ").replace(/\s+/g," ").trim().slice(0,300);
+const feSig=()=>FICHE.map((f,i)=>feClean(FV[i])).join("|");
+function feLater(){ clearTimeout(FET); FET=setTimeout(fePick,500); }
+function feShareHTML(){ return `<div class="card">
+    <h2>🔗 Partager avec l'autre parent</h2>
+    <p style="margin:4px 0 6px">Envoyez les lignes utiles de cette fiche à l'autre parent par un lien ou un QR code. Il les voit sans créer de compte et peut les ajouter à sa propre fiche.</p>
+    <p class="meta" style="margin:0">Le lien est fabriqué sur votre téléphone : rien n'est envoyé sur un serveur. Les lignes de santé, d'identité et les personnes à contacter sont décochées : cochez-les seulement si l'autre parent en a besoin.</p>
+    <div id="fe_pick"></div>
+    <div id="fe_out"></div>
+    <p class="meta" id="fe_st" style="margin:8px 0 0"></p>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Vous avez reçu un lien de l'autre parent ?</summary>
+      <label for="fe_in">Collez le lien ici</label><input id="fe_in" autocomplete="off" placeholder="https://entredeuxtoits.fr/app.html#fiche=…">
+      <div class="actions"><button class="btn ghost" onclick="lnPaste('fe_in')">Ouvrir le lien reçu</button></div>
+      <p class="meta" style="margin:6px 0 0">Sur iPhone, un lien touché dans un SMS s'ouvre dans Safari, et non dans l'appli installée sur l'écran d'accueil. Copiez-le, ouvrez l'appli et collez-le ici pour l'enregistrer.</p>
+    </details>
+  </div>`; }
+function feList(){ return FICHE.map((f,i)=>i).filter(i=>feClean(FV[i])); }
+function fePick(){ const el=document.getElementById("fe_pick"); if(!el) return;
+  if(!FEON){ FEON={}; FE_DEF.forEach(i=>FEON[i]=true); } const L=feList();
+  el.innerHTML=L.length?`<p style="margin:10px 0 0"><b id="fe_n" aria-live="polite"></b></p>
+    ${L.map(i=>`<label class="ck" for="fes${i}"><input type="checkbox" id="fes${i}" ${FEON[i]?"checked":""} onchange="FEON[${i}]=this.checked;feCount()"><span>${esc(FICHE[i][0])}${FE_TAG[i]?` <span class="meta">(${FE_TAG[i]})</span>`:""}<br><span class="meta">${esc(feClean(FV[i]))}</span></span></label>`).join("")}
+    <div class="actions"><button class="btn main" onclick="feMake()">${document.getElementById("fe_url")?"↺ Refaire le lien":"Créer le lien et le QR code"}</button></div>`
+    :`<p class="meta" style="margin:8px 0 0">Remplissez d'abord au moins une ligne de la fiche.</p>`;
+  feCount(); feStatus(); }
+function feCount(){ const el=document.getElementById("fe_n"); if(!el) return; const n=feList().filter(i=>FEON[i]).length;
+  el.textContent=n?`${n} ${fxPl(n,"ligne choisie","lignes choisies")}`:"Aucune ligne choisie"; }
+async function feMake(){ const S=feList().filter(i=>FEON[i]); if(!S.length){ toast("Cochez au moins une ligne."); return; }
+  const u=enc.encode([fxDay(new Date()).toString(36)].concat(S.map(i=>i+"\t"+feClean(FV[i]))).join("\n"));
+  let code="0"+b64u(u); if(window.CompressionStream){ try{ code="1"+b64u(await fxZip(u)); }catch(e){} }
+  const url=SH_URL+"#fiche="+code, qr=url.length<=FX_QR, sante=S.some(i=>[2,3,4].includes(i));
+  document.getElementById("fe_out").innerHTML=`${qr?`<div class="qrbox" id="fe_qr" role="img" aria-label="QR code du lien vers la fiche de l'enfant"></div><p class="meta" style="text-align:center;margin:0 0 8px">À scanner avec l'appareil photo de l'autre téléphone.</p>`:`<div class="tip">Fiche trop longue pour un QR code lisible : envoyez le lien, il fonctionne.</div>`}
+    <label for="fe_url">Le lien <em>— ${S.length} ${fxPl(S.length,"ligne","lignes")}${sante?", dont des informations de santé":""}</em></label><input id="fe_url" readonly value="${esc(url)}" onclick="this.select()">
+    <div class="actions"><button class="btn main" onclick="lnSend('fe_url','Fiche de l\\'enfant','Voici la fiche de l\\'enfant à jour (appli gratuite Entre Deux Toits, sans compte) :')">📤 Envoyer le lien</button><button class="btn ghost" onclick="lnCopy('fe_url')">Copier</button></div>
+    <div class="tip">Toute personne qui reçoit ce lien lit les lignes cochées : envoyez-le seulement à l'autre parent.</div>
+    <div class="tip">Vous subissez des violences, ou une ordonnance de protection vous concerne ? Avant de partager quoi que ce soit, parlez-en à votre avocat ou appelez le 3919 (gratuit, anonyme, 24 h/24).</div>`;
+  FSH.fd=iso(new Date()); FSH.fs=feSig(); scheduleSave(); fePick();
+  stat("partage-fiche","Lien de fiche enfant créé",true);
+  if(qr){ try{ await loadQR(); const q=qrcode(0,"M"); q.addData(url); q.make(); document.getElementById("fe_qr").innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true}); }
+    catch(e){ const b=document.getElementById("fe_qr"); if(b){ b.style.display="none"; b.insertAdjacentHTML("afterend",`<p class="meta" style="text-align:center">Le QR code n'a pas pu être fabriqué hors connexion. Le lien fonctionne : envoyez-le.</p>`); } } } }
+function feStatus(){ const el=document.getElementById("fe_st"); if(!el) return; const l=[];
+  if(FSH.fd) l.push(`Dernière fiche partagée le ${shFr(FSH.fd)}.`+(feSig()!==FSH.fs?" <b>La fiche a changé depuis : pensez à renvoyer un lien.</b>":""));
+  if(FSH.frcv) l.push(`Dernière fiche reçue de l'autre parent : partagée le ${shFr(FSH.frcv)}, enregistrée le ${shFr(FSH.frcvd||FSH.frcv)}.`);
+  el.innerHTML=l.join("<br>"); }
+async function lnText(code,cap){ /* décode la partie après « #xxx= » : préfixe 1 compressé, 0 non compressé */
+  let u; try{ u=ub64u(code.slice(1)); if(code[0]==="1"){ if(!window.DecompressionStream) return {err:"old"}; u=await fxUnzip(u,cap); } }catch(e){ return {err:"bad"}; }
+  if(!u||u.length>cap) return {err:"bad"};
+  try{ return {txt:new TextDecoder("utf-8",{fatal:true}).decode(u)}; }catch(e){ return {err:"bad"}; } }
+async function feDecode(x){ const m=String(x||"").trim().match(/fiche=([01][0-9A-Za-z_\-]{4,30000})(?![0-9A-Za-z_\-])/); if(!m) return {err:"bad"};
+  const r=await lnText(m[1],20000); if(r.err) return r;
+  const L=r.txt.split("\n"); if(!/^[0-9a-z]{1,4}$/.test(L[0])) return {err:"bad"}; const t=parseInt(L[0],36); if(t>40000) return {err:"bad"};
+  const rows=L.slice(1); if(!rows.length||rows.length>FICHE.length) return {err:"bad"};
+  const out=[], seen=new Set();
+  for(const row of rows){ const k=row.indexOf("\t"); if(k<1) return {err:"bad"}; const i=row.slice(0,k), v=feClean(row.slice(k+1));
+    if(!/^(10|[0-9])$/.test(i)||seen.has(+i)||!v) return {err:"bad"}; seen.add(+i); out.push({i:+i,v}); }
+  return {t:iso(fxDate(t)),l:out.sort((a,b)=>a.i-b.i)}; }
+async function feOpen(x){ goTab("outils"); const p=await feDecode(x);
+  if(p.err){ oRaw(`<div class="hero" style="border-left:6px solid var(--sante)"><h2>🧒 Fiche enfant reçue</h2><p>${p.err==="old"?"Votre navigateur est trop ancien pour lire ce lien.":"Ce lien est incomplet ou abîmé."}</p></div><div class="card"><p>${p.err==="old"?"Mettez à jour votre téléphone ou votre navigateur, puis rouvrez le lien.":"Demandez à l'autre parent de vous le renvoyer, ou copiez-le en entier (il est long : c'est normal)."}</p><p style="text-align:center;margin:4px 0 0"><button class="back" onclick="oHome()">Fermer</button></p></div>`); return; }
+  p.l.forEach(r=>{ const mine=feClean(FV[r.i]); r.mine=mine; r.st=!mine?"new":mine===r.v?"same":"diff"; r.on=r.st==="new"; });
+  FER=p; feRecv(); }
+function feRecv(){ const {t,l}=FER, vieux=FSH.frcv&&t<FSH.frcv, ST={new:"Nouvelle : cette ligne est vide dans votre fiche",same:"Identique à votre fiche",diff:"Différente de votre fiche"};
+  const row=(r,k)=>{ const info=`<b>${esc(FICHE[r.i][0])}</b>${FE_TAG[r.i]?` <span class="meta">(${FE_TAG[r.i]})</span>`:""}<br>${r.st==="diff"?"Reçue : ":""}${esc(r.v)}${r.st==="diff"?`<br><span class="meta">Votre fiche : ${esc(r.mine)}</span>`:""}<br><span class="meta"><b>${ST[r.st]}</b></span>`;
+    return r.st==="same"?`<div class="exp" style="display:block">${info}</div>`:`<label class="ck" for="fr_e${k}"><input type="checkbox" id="fr_e${k}" ${r.on?"checked":""} onchange="FER.l[${k}].on=this.checked"><span>${info}</span></label>`; };
+  oRaw(`<div class="hero" style="border-left:6px solid var(--sante)"><h2>🧒 Fiche enfant reçue</h2><p>Partagée le ${shFr(t)}. Rien n'est enregistré tant que vous ne le décidez pas.</p></div>
+  ${vieux?`<div class="tip">Ce lien date du ${shFr(t)} : il est plus ancien que la fiche reçue le ${shFr(FSH.frcv)}, déjà enregistrée dans votre appli.</div>`:""}
+  <div class="card">
+    <p style="margin:0 0 6px">${l.length} ${fxPl(l.length,"ligne reçue","lignes reçues")}. Cochez celles à enregistrer dans votre fiche.</p>
+    ${l.map(row).join("")}
+    <div class="actions"><button class="btn main" onclick="feMerge()">Enregistrer les lignes cochées dans ma fiche</button></div>
+    <p style="text-align:center;margin:4px 0 0"><button class="back" onclick="FER=null;oHome()">Fermer sans rien enregistrer</button></p>
+    <p class="meta">Les lignes non cochées, et celles qui ne sont pas dans le lien, ne changent pas dans votre fiche.</p>
+  </div>`); }
+function feMerge(){ if(!FER||demoNo()) return; const S=FER.l.filter(r=>r.on&&r.st!=="same"); if(!S.length){ toast("Cochez au moins une ligne."); return; }
+  S.forEach(r=>{ FV[r.i]=r.v; }); FSH.frcv=FER.t; FSH.frcvd=iso(new Date()); FER=null; saveNow(); oOpen("fiche");
+  toast(`${S.length} ${fxPl(S.length,"ligne enregistrée","lignes enregistrées")} dans votre fiche.`); }
+async function lnSend(id,title,text){ const url=document.getElementById(id).value;
+  if(navigator.share){ try{ await navigator.share({title,text,url}); toast("Lien partagé."); return; }catch(e){ if(e&&e.name==="AbortError"){ toast("Partage annulé : rien n'a été envoyé."); return; } } }
+  lnCopy(id); }
+async function lnCopy(id){ const el=document.getElementById(id);
+  try{ await navigator.clipboard.writeText(el.value); toast("Lien copié. Collez-le dans un SMS, WhatsApp ou un mail."); }
+  catch(e){ el.select(); try{ document.execCommand("copy"); toast("Lien copié."); }catch(e2){ toast("Sélectionnez le lien et copiez-le."); } } }
 
 
 /* ================= MON DOSSIER EN PDF (mise à jour 15) =================
@@ -2568,8 +2653,9 @@ function legal(){ const d=document.createElement("div"); d.className="lock"; d.s
   <h3 class="sub">Vos données restent sur votre téléphone</h3><p>Pas de compte, pas de cookie, pas de publicité : aucune de vos données n'est envoyée à un serveur. Ce que vous saisissez (messages, calendrier, frais, fiche enfant, documents) est enregistré uniquement sur votre téléphone. Avec un code, ces données sont chiffrées. L'éditeur n'y a jamais accès.</p>
   <h3 class="sub">Partage du calendrier</h3><p>Si vous partagez votre calendrier de garde, le lien et le QR code sont fabriqués sur votre téléphone. Ils contiennent le rythme, la zone de vacances et les jours modifiés à venir, sans prénom ni adresse. Cette partie du lien (après le signe #) n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent. Le QR code est fabriqué par la bibliothèque libre qrcode-generator (Kazuhiko Arase, licence MIT), hébergée avec l'appli.</p>
   <h3 class="sub">Partage des frais</h3><p>Si vous partagez vos frais, le lien et le QR code sont aussi fabriqués sur votre téléphone. Ils contiennent, pour chaque dépense choisie, l'intitulé tel que vous l'avez écrit, le montant, la date, qui a payé et le partage, avec un numéro qui évite de la compter deux fois. Jamais les justificatifs (photos, PDF). Comme pour le calendrier, cette partie du lien n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent.</p>
+  <h3 class="sub">Partage de la fiche enfant</h3><p>Si vous partagez la fiche enfant, le lien et le QR code sont fabriqués de la même façon, sur votre téléphone. Ils contiennent seulement les lignes que vous cochez. Les lignes de santé (médecin, allergies, traitement), d'identité (prénom et nom, date de naissance) et les personnes à contacter sont décochées au départ. Cette partie du lien n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent.</p>
   <h3 class="sub">Vos recherches restent sur votre téléphone</h3><p>L\'annuaire des contacts et la liste des communes sont intégrés à l\'appli : la recherche des contacts proches se fait sur votre téléphone, sans connexion. Les messages que vous envoyez passent par l\'application de votre choix (SMS, WhatsApp, mail), qui a ses propres règles.</p>
-  <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de trois outils (création du PDF « Mon dossier », création d'un lien de calendrier, création d'un lien de frais), sans jamais leur contenu, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
+  <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de quatre outils (création du PDF « Mon dossier », création d'un lien de calendrier, de frais ou de fiche enfant), sans jamais leur contenu, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
   <h3 class="sub">Ce que voient l'hébergeur et l'outil de mesure</h3><p>Comme pour tout site, votre navigateur transmet votre adresse IP quand il charge l'appli. L'hébergeur GitHub peut la conserver dans ses journaux pour la sécurité du service. GoatCounter ne l'utilise que quelques heures, en mémoire, pour ne pas compter deux fois la même visite, puis l'oublie. Une fois l'appli installée, elle fonctionne sans connexion.</p>
   <h3 class="sub">Vos droits</h3><p>Pour toute question sur vos données : 2aa.formation@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
   <h3 class="sub">Accessibilité</h3><p>La taille du texte et la version facile à lire des fiches se règlent dans Accueil › Accessibilité et taille du texte. Notre démarche, ce qui est en place et ce qui ne l'est pas encore : <a href="accessibilite.html" target="_blank" rel="noopener">déclaration d'accessibilité</a>.</p>

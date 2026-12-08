@@ -1,4 +1,4 @@
-ENTRE DEUX TOITS – site (version de la mise à jour 29, préparée le 08/12/2026)
+ENTRE DEUX TOITS – site (version de la mise à jour 30, préparée le 08/12/2026)
 Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 - index.html : page de présentation (entredeuxtoits.fr)
@@ -7,7 +7,7 @@ Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 - accessibilite.html : déclaration d'accessibilité volontaire (entredeuxtoits.fr/accessibilite.html), reliée depuis le pied de page du site et de la page pros, et depuis l'appli (Accueil › Accessibilité et taille du texte, mentions légales) ; à mettre à jour si un audit RGAA est fait ou si un contenu cité change (PDF, vidéo, QR codes)
 - manifest.webmanifest, sw.js : installation et fonctionnement hors connexion (pros.html et accessibilite.html sont aussi gardées hors connexion)
 - count.js : compteur de visites GoatCounter (licence ISC), hébergé ici pour ne charger aucun code d'un autre site
-- qrcode.js : fabrication du QR code du calendrier et des frais partagés, sur le téléphone (qrcode-generator 1.4.4, Kazuhiko Arase, licence MIT)
+- qrcode.js : fabrication du QR code du calendrier, des frais et de la fiche enfant partagés, sur le téléphone (qrcode-generator 1.4.4, Kazuhiko Arase, licence MIT)
 - annuaire.json, communes.json : annuaire Service Public (8 830 contacts) et 34 969 communes, extraits le 05/11/2026
 - icone.svg, icon-*.png, apple-touch-icon.png, favicon-32.png : icônes
 - ecran-*.png, qr-entredeuxtoits.* : images de la page de présentation (ecran-accueil.png sert aussi à la fiche A4)
@@ -15,7 +15,7 @@ Tous les fichiers sont à la racine du dépôt GitHub (pas de sous-dossier).
 
 METTRE À JOUR
 - « Add file » > « Upload files », déposer les fichiers modifiés (ils remplacent ceux du même nom), puis « Commit changes ».
-- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (mise à jour 29 : edt-v29 ; prochaine mise à jour de l'appli : edt-v30, puis edt-v31…).
+- À chaque mise à jour de l'appli, augmenter le numéro du cache dans sw.js (mise à jour 30 : edt-v30 ; prochaine mise à jour de l'appli : edt-v31, puis edt-v32…).
 - Publication : depuis la mise à jour 26, par Git (push sur main) ; « Upload files » reste possible.
 - Annuaire : chaque trimestre, ouvrir outil-extraction-annuaire.html, envoyer le fichier obtenu à Claude, qui prépare les nouveaux annuaire.json et communes.json.
 
@@ -25,6 +25,7 @@ IMPORTANT
 - Justificatifs (mise à jour 27) : la photo jointe à une dépense est gardée dans le coffre-fort (clé doc:…, chiffrée si un code est choisi) ; la dépense garde son numéro (champ j). Les photos sont réduites à 2 000 px et réenregistrées en JPEG à l'ajout, ce qui retire la localisation GPS ; « Mon dossier » les reprend une par page (JPEG intégré au PDF).
 - Facile à lire (mise à jour 28) : six fiches de Démarches ont une version facile à lire (objet FALC dans app.html : violences, accord, desaccord, pension, probleme, couts), écrite selon « L'information pour tous » (Inclusion Europe), pas encore relue par des personnes concernées (pas de logo). Les parcours gardent le même nombre d'étapes dans les deux versions. Choix par défaut : clé « falc » (Accueil › Accessibilité). Quand une règle change dans une fiche, mettre à jour aussi sa version facile à lire.
 - Taille du texte à 130 % et 150 % : la classe posée sur <html> s'appelle « bigtxt » depuis la mise à jour 28 (avant : « big », qui est aussi le nom des cartes de l'accueil : tout le texte en gras passait à la ligne et la page entière prenait la mise en page de ces cartes).
-- Les liens partagés pointent vers https://entredeuxtoits.fr/app.html#cal=… (calendrier) et #frais=… (frais) : ne pas renommer app.html.
+- Les liens partagés pointent vers https://entredeuxtoits.fr/app.html#cal=… (calendrier), #frais=… (frais) et #fiche=… (fiche enfant) : ne pas renommer app.html.
 - Partage des frais (mise à jour 29) : chaque dépense a une date (champ d, date de la dépense) et un numéro caché (champ k, 6 caractères) qui évite de la compter deux fois ; une dépense reçue porte o:1. Le lien #frais= contient les dépenses choisies (intitulé, montant, date, qui a payé, partage), compressées sur le téléphone, jamais les justificatifs ; 150 dépenses au plus par lien, QR code jusqu'à 900 caractères. Chez celui qui reçoit : ajout des dépenses cochées, jamais de remplacement. Compteur anonyme « partage-frais ».
+- Partage de la fiche enfant (mise à jour 30) : lien #fiche= avec les lignes cochées seulement (numéro de ligne + texte, 300 caractères au plus), compressé sur le téléphone. Décochées au départ : identité (lignes 0 et 1), santé (2, 3, 4), personnes à contacter (9). Chez celui qui reçoit : ligne vide = cochée, différente = décochée avec les deux versions, identique = sans case ; rien n'est remplacé sans case cochée. Compteur anonyme « partage-fiche ». Tests : 5_Outils/tests-controle/t13_fiche_partage.py.
 - Éditeur : 2A FORMATION (EI d'Alexandre BIGOT), mentions complétées le 24/11/2026 (téléphone éditeur et hébergeur).
