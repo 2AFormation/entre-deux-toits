@@ -187,6 +187,36 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .sos button{border:0;background:#c92a2a;color:#fff;border-radius:999px;padding:7px 12px;font-weight:600;cursor:pointer;white-space:nowrap}
 /* Qui décide : liste de situations */
 .qd-tools{position:sticky;top:0;z-index:2;background:var(--phone);padding:6px 0 8px;margin-bottom:6px}
+/* Recherche (mise à jour 34) */
+.hact{display:flex;gap:6px;align-items:center;flex:none}
+@media (max-width:389px){header h1{font-size:calc(16.5px*var(--ts))}header .exit{padding:7px 9px}}
+.srbtn{border:1px solid var(--line);background:var(--phone);color:var(--ink);border-radius:999px;min-width:34px;min-height:34px;padding:3px 6px;font-size:calc(14px*var(--ts));cursor:pointer;line-height:1}
+.srfake{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--phone);color:var(--soft);border-radius:12px;padding:11px 12px;margin:0 0 12px;font:inherit;cursor:pointer}
+.srtop{display:flex;justify-content:space-between;align-items:center}
+.srbox{position:relative;margin:0 0 10px}
+.srbox input{font-size:calc(16px*var(--ts));padding:11px 44px 11px 12px;border-radius:12px;border-color:var(--brand)}
+.srbox input::-webkit-search-cancel-button{display:none}
+.srclr{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--soft);font-size:calc(16px*var(--ts));min-width:40px;min-height:40px;cursor:pointer}
+.srg{margin-bottom:6px}
+.srg h3.sub{margin:12px 0 8px}
+.srr{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--phone);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;font:inherit;cursor:pointer}
+.srr>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.srr .sri{flex:none;font-size:calc(20px*var(--ts));line-height:1.2}
+.srr b{font-weight:700}
+.srr>span>b:first-child{display:inline}
+.srr small{display:block;color:var(--soft);font-size:calc(12.5px*var(--ts))}
+.srr .srx{display:block;color:var(--ink);font-size:calc(13.5px*var(--ts));margin-top:4px}
+.srr .srx b{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 1px}
+.srr .ch{flex:none;color:var(--soft);align-self:center}
+.srr .srb{display:inline-block;margin-left:6px;font-size:calc(11.5px*var(--ts));font-weight:700;border-radius:999px;padding:2px 8px;background:var(--brand-soft);color:var(--ink);white-space:nowrap}
+.srn{cursor:default}
+.srn .lnk{margin-top:6px}
+.srmore{width:100%;margin:0 0 8px}
+.srbar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--brand-soft);border-radius:12px;padding:4px 6px 4px 10px;margin:0 16px 8px}
+.srbar button{border:0;background:none;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;padding:6px 4px;font-size:calc(14px*var(--ts))}
+.srbar .srbx{color:var(--soft);min-width:36px}
+.alert a{color:inherit;font-weight:700;text-decoration:underline}
+.srhl{outline:3px solid var(--vac);outline-offset:3px;border-radius:12px;transition:outline-color .6s}
 .qd-search{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--ts));background:var(--phone);color:var(--ink)}
 .qd-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .qd-tabs::-webkit-scrollbar{display:none}
@@ -226,7 +256,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
   <path d="M202 300 L322 180 L442 300" fill="none" stroke="#E8590C" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
   <circle cx="256" cy="360" r="34" fill="#F2B705"/>
 </svg><h1>Entre Deux Toits<small id="hello">Bonjour 👋</small></h1></div>
-    <button class="exit" onclick="sortie()" title="Quitte l'appli immédiatement">✕ Sortie rapide</button>
+    <div class="hact"><button class="srbtn" type="button" onclick="srOpen()" aria-label="Rechercher dans l'appli" title="Rechercher dans l'appli"><span aria-hidden="true">🔍</span></button><button class="exit" onclick="sortie()" title="Quitte l'appli immédiatement">✕ Sortie rapide</button></div>
   </header>
 
   <main id="main">
@@ -357,6 +387,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 
     <!-- ===== AUTRES ONGLETS (à venir) ===== -->
     <section id="v-accueil"><div id="a-content"></div></section>
+    <section id="v-recherche" class="hide" aria-label="Recherche"></section>
     <section id="v-demarches" class="hide">
       <div id="d-home">
         <div id="d-com"></div>
@@ -2574,6 +2605,7 @@ function aRender(){
   const b=fBal(), eur=x=>x.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
   box.innerHTML=`
     <p class="meta" style="margin:0 0 10px">${fd(today).replace(/^./,c=>c.toUpperCase())}</p>
+    <button type="button" class="srfake" onclick="srOpen()"><span aria-hidden="true">🔍</span> Rechercher : vacances, école, pension…</button>
     <div class="card" style="border-left:6px solid ${w0===1?"#3b5bdb":"#c2410c"}"><div class="big"><span class="i">🏠</span><span><b>Aujourd'hui, ${esc(enfants())} ${/ et |,/.test(enfants())||enfants()==="Les enfants"?"sont":"est"} chez ${esc(nm(w0))}</b>
       ${next?`<span class="meta">Changement ${fd(next.d)} (dans ${next.i} jour${next.i>1?"s":""}), chez ${esc(nm(next.p))}</span>`:""}</span></div>
       <div class="actions"><button class="btn ghost" onclick="goTab('outils');oOpen('garde')">Voir le calendrier</button></div></div>
@@ -2757,7 +2789,7 @@ const QT={
    o:[["Demander des nouvelles par écrit","msg"],["Voir les démarches vers le juge","jaf"],["↺ Recommencer depuis le début","q1"]]}
 };
 function quiTree(k){
-  if(k==="ok"||k==="okseul"){ ME.quiOk=1; ME.quiSit=(k==="okseul")?"seul":"deux"; saveNow(); oOpen("qui"); return; }
+  if(k==="ok"||k==="okseul"){ ME.quiOk=1; ME.quiSit=(k==="okseul")?"seul":"deux"; saveNow(); oOpen("qui"); if(QD_PEND){ const [a,b]=QD_PEND; QD_PEND=null; setTimeout(()=>{ quiOpen(a,b); const r=document.getElementById("qd-"+a+"-"+b); if(r) srShow(r.parentElement); },20); } return; }
   if(k==="contacts"){ oOpen("contacts"); return; }
   if(k==="jaf"){ goTab("demarches"); dOpen("desaccord"); return; }
   if(k==="msg"){ goTab("messages"); show("ecrire"); setTheme("autre"); f1.value=""; f2.value=""; f3.value=""; compose(); return; }
@@ -2925,15 +2957,16 @@ function km(a,b,c,d){ const R=6371,r=x=>x*Math.PI/180,dl=r(c-a),dg=r(d-b),h=Math
 function contactsHTML(){ setTimeout(contactsFill,0); return `<div id="an_box"><p class="meta">Recherche des contacts…</p></div>`; }
 async function contactsFill(){
   const box=document.getElementById("an_box"); if(!box) return;
-  if(!ME.lat){ box.innerHTML=`<div class="card"><p>Indiquez votre code postal et votre commune pour voir les contacts les plus proches.</p><div class="actions"><button class="btn main" onclick="ME.prenomOld=ME.prenom;ME.prenom='';goTab('accueil')">Indiquer ma commune</button></div></div>`; return; }
+  if(!ME.lat){ SR_CAT=-1; box.innerHTML=`<div class="card"><p>Indiquez votre code postal et votre commune pour voir les contacts les plus proches.</p><div class="actions"><button class="btn main" onclick="ME.prenomOld=ME.prenom;ME.prenom='';goTab('accueil')">Indiquer ma commune</button></div></div>`; return; }
   let A; try{ A=await annData(); }catch(e){ box.innerHTML=`<div class="card"><p>L'annuaire n'a pas pu être ouvert. Fermez puis rouvrez l'appli.</p></div>`; return; }
   const L=A.data.map(x=>({t:x[0],n:x[1],a:x[2],cp:x[3],v:x[4],tel:x[5],u:x[8]?"https://lannuaire.service-public.gouv.fr/"+x[8]:"",lat:x[9],lon:x[10],km:(x[9]!=null)?km(ME.lat,ME.lon,x[9],x[10]):999}));
   box.innerHTML=`<p class="meta" style="margin:0 0 10px">Autour de ${esc(ME.ville||ME.cp)} · annuaire Service Public du ${esc(A.date)}</p>
-    <div class="card" style="border-left:6px solid var(--ok)" data-tts><h2>🧭 Médiation familiale</h2><p>Les services de médiation familiale sont en partie financés par la CAF : demandez la liste à votre CAF ou à un Point-justice. Chaque cour d'appel publie aussi une liste de médiateurs, et l'Association pour la médiation familiale (APMF) publie l'annuaire de ses adhérents.</p><a class="lnk" href="https://www.apmf.fr" target="_blank" rel="noopener">↗ apmf.fr</a></div>`+
-  CATS.map(([i,t,s,types])=>{ const l=L.filter(x=>types.includes(x.t)).sort((a,b)=>a.km-b.km).slice(0,3); if(!l.length) return "";
-    return `<div class="card"><h2>${i} ${t}</h2><p>${s}</p>${l.map(x=>`<div class="exp" style="display:block"><b>${esc(x.n)}</b><br><span class="meta">${esc(x.a)} ${esc(x.cp)} ${esc(x.v)}${x.km<999?` · ${x.km<1?"moins d'1":Math.round(x.km)} km`:""}</span><br>
+    <div class="card" id="an_med" style="border-left:6px solid var(--ok)" data-tts><h2>🧭 Médiation familiale</h2><p>Les services de médiation familiale sont en partie financés par la CAF : demandez la liste à votre CAF ou à un Point-justice. Chaque cour d'appel publie aussi une liste de médiateurs, et l'Association pour la médiation familiale (APMF) publie l'annuaire de ses adhérents.</p><a class="lnk" href="https://www.apmf.fr" target="_blank" rel="noopener">↗ apmf.fr</a></div>`+
+  CATS.map(([i,t,s,types],ci)=>{ const l=L.filter(x=>types.includes(x.t)).sort((a,b)=>a.km-b.km).slice(0,3); if(!l.length) return "";
+    return `<div class="card" id="an_c${ci}"><h2>${i} ${t}</h2><p>${s}</p>${l.map(x=>`<div class="exp" style="display:block"><b>${esc(x.n)}</b><br><span class="meta">${esc(x.a)} ${esc(x.cp)} ${esc(x.v)}${x.km<999?` · ${x.km<1?"moins d'1":Math.round(x.km)} km`:""}</span><br>
       ${x.tel?`<a class="lnk" href="tel:${x.tel.replace(/\s/g,"")}">📞 ${esc(x.tel)}</a>`:""}${x.lat!=null?`<a class="lnk" href="https://www.openstreetmap.org/?mlat=${x.lat}&mlon=${x.lon}#map=17/${x.lat}/${x.lon}" target="_blank" rel="noopener">🗺️ Plan</a>`:""}${x.u?`<a class="lnk" href="${x.u}" target="_blank" rel="noopener">↗ Horaires</a>`:""}</div>`).join("")}</div>`; }).join("")+
   `<p class="meta">Source : Annuaire de l'administration, Service Public (DILA), et découpage administratif (geo.api.gouv.fr), sous Licence Ouverte. Le tribunal compétent dépend de l'adresse des enfants : vérifiez sur justice.fr.</p>`;
+  if(SR_CAT!==-1){ srShow(document.getElementById(SR_CAT===-2?"an_med":"an_c"+SR_CAT)); SR_CAT=-1; }
 }
 
 /* ================= LECTURE À VOIX HAUTE ================= */
@@ -2968,8 +3001,8 @@ function legal(){ const d=document.createElement("div"); d.className="lock"; d.s
   <h3 class="sub">Événements de l'enfant</h3><p>Les événements que vous notez (rendez-vous, réunions, spectacles…) restent sur votre téléphone. Si vous en choisissez pour le lien du calendrier, le lien contient leur date, leur heure, leur intitulé, leur type, « qui y va » et, si vous le choisissez, leur lieu ; jamais vos notes. Les rendez-vous de santé n'y sont mis que si vous les cochez. Comme le reste du lien, ces informations sont placées après le signe # et ne sont jamais envoyées au serveur.</p>
   <h3 class="sub">Partage des frais</h3><p>Si vous partagez vos frais, le lien et le QR code sont aussi fabriqués sur votre téléphone. Ils contiennent, pour chaque dépense choisie, l'intitulé tel que vous l'avez écrit, le montant, la date, qui a payé et le partage, avec un numéro qui évite de la compter deux fois. Jamais les justificatifs (photos, PDF). Comme pour le calendrier, cette partie du lien n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent.</p>
   <h3 class="sub">Partage de la fiche enfant</h3><p>Si vous partagez la fiche enfant, le lien et le QR code sont fabriqués de la même façon, sur votre téléphone. Ils contiennent seulement les lignes que vous cochez. Les lignes de santé (médecin, allergies, traitement), d'identité (prénom et nom, date de naissance) et les personnes à contacter sont décochées au départ. Cette partie du lien n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent.</p>
-  <h3 class="sub">Vos recherches restent sur votre téléphone</h3><p>L\'annuaire des contacts et la liste des communes sont intégrés à l\'appli : la recherche des contacts proches se fait sur votre téléphone, sans connexion. Les messages que vous envoyez passent par l\'application de votre choix (SMS, WhatsApp, mail), qui a ses propres règles.</p>
-  <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de quatre outils (création du PDF « Mon dossier », création d'un lien de calendrier, de frais ou de fiche enfant), sans jamais leur contenu, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
+  <h3 class="sub">Vos recherches restent sur votre téléphone</h3><p>La recherche dans l\'appli (loupe 🔍) se fait sur votre téléphone, sans connexion. Elle parcourt les contenus de l\'appli et, dans un groupe à part, ce que vous avez noté (événements, frais, brouillons et Journal, fiche enfant, noms des documents du coffre-fort ; jamais le Défouloir, qui n\'est pas enregistré). Les mots que vous tapez ne sont ni enregistrés, ni envoyés, ni comptés : il n\'y a pas d\'historique. L\'annuaire des contacts et la liste des communes sont intégrés à l\'appli : la recherche des contacts proches se fait sur votre téléphone, sans connexion. Les messages que vous envoyez passent par l\'application de votre choix (SMS, WhatsApp, mail), qui a ses propres règles.</p>
+  <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de quatre outils (création du PDF « Mon dossier », création d'un lien de calendrier, de frais ou de fiche enfant) et de la recherche (qu'une recherche a été faite, et si elle n'a rien trouvé), sans jamais leur contenu ni les mots tapés, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
   <h3 class="sub">Ce que voient l'hébergeur et l'outil de mesure</h3><p>Comme pour tout site, votre navigateur transmet votre adresse IP quand il charge l'appli. L'hébergeur GitHub peut la conserver dans ses journaux pour la sécurité du service. GoatCounter ne l'utilise que quelques heures, en mémoire, pour ne pas compter deux fois la même visite, puis l'oublie. Une fois l'appli installée, elle fonctionne sans connexion.</p>
   <h3 class="sub">Vos droits</h3><p>Pour toute question sur vos données : 2aa.formation@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
   <h3 class="sub">Accessibilité</h3><p>La taille du texte et la version facile à lire des fiches se règlent dans Accueil › Accessibilité et taille du texte. Notre démarche, ce qui est en place et ce qui ne l'est pas encore : <a href="accessibilite.html" target="_blank" rel="noopener">déclaration d'accessibilité</a>.</p>
@@ -3054,6 +3087,229 @@ function demoBar(){ if(document.getElementById("demoBar")) return; const b=docum
 function demoStart(){ DEMO=true; demoLoad(); demoBar(); startApp(); goTab("accueil"); toast("Démonstration : explorez librement, rien n'est enregistré."); }
 function demoQuit(){ location.replace(location.pathname); }
 window.addEventListener("hashchange",()=>{ if(location.hash==="#demo") location.reload(); });
+
+/* ================= RECHERCHE DANS TOUTE L'APPLI (mise à jour 34) =================
+   Tout se passe sur le téléphone : l'index est fabriqué à partir des contenus de l'appli (parcours, fiches, « Qui décide ? »,
+   modèles, outils, contacts, numéros, mots difficiles) et, dans un groupe à part, des données de la personne
+   (événements, frais, brouillons et Journal, fiche enfant, noms des documents du coffre ; jamais le Défouloir, qui n'est pas enregistré).
+   La recherche n'est jamais enregistrée : pas d'historique, effacée en quittant l'écran (gardée en mémoire seulement pour « Revenir aux résultats »).
+   Compteur anonyme : « recherche » et « recherche-sans-resultat », jamais les mots tapés. */
+const SR_STOP=new Set("le la les l de des du d un une et ou au aux en dans pour par sur avec sans mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs je j tu il elle on nous vous ils elles que qu qui quoi est sont ce c cet cette ces y ne n pas se s m t me te moi toi lui comment quand faire faut fait peut peux puis dois doit si plus tres ca cela".split(" "));
+const SR_SYN=["passeport|papier|identite|cni",
+ "ecole|college|lycee|classe|cantine|maitresse|maitre|enseignant|professeur|prof|scolaire|scolarite",
+ "vacance|conge|toussaint|noel",
+ "medecin|docteur|pediatre|generaliste",
+ "sante|medical|medicale|soin|malade|maladie|hopital",
+ "dentiste|orthodontiste|dent",
+ "juge|jaf|tribunal|justice|audience|greffe",
+ "mediation|mediateur|mediatrice",
+ "violence|violent|frappe|frapper|menace|emprise|agression|harcelement",
+ "argent|frai|depense|payer|paye|cout|coute|prix|rembourser|remboursement|facture",
+ "pension|alimentaire|aripa|ceee",
+ "impot|fiscal|fisc|declaration|revenu",
+ "demenager|demenagement|demenage|emmenager",
+ "garde|residence|hebergement|alternee|alterne|visite",
+ "calendrier|planning|agenda|rythme",
+ "anniversaire|fete",
+ "message|sms|mail|texto|whatsapp",
+ "ado|adolescent|adolescence",
+ "autorisation|permission|consentement|autoriser",
+ "voyage|voyager|etranger|avion",
+ "enlevement|enlever|kidnapping|rapt|disparu|disparition",
+ "divorce|divorcer|mariage|marie",
+ "pac|pacse|concubinage|concubin",
+ "caf|msa|allocation|alloc|prestation",
+ "bapteme|religion|religieux|communion",
+ "photo|reseau|instagram|facebook|internet",
+ "telephone|portable|smartphone",
+ "coiffeur|cheveu|coupe",
+ "sport|activite|club|loisir|judo|danse|foot|football",
+ "psychologue|psy|therapie|psychiatre|orthophoniste",
+ "convention|homologation|homologuer",
+ "cerfa|formulaire",
+ "urgence|urgent|samu|pompier|police|gendarmerie",
+ "contact|adresse|annuaire",
+ "sauvegarde|sauvegarder|restaurer",
+ "code|verrou|verrouiller|proteger|protection|chiffre",
+ "effacer|supprimer|vider",
+ "taille|pointure|vetement|chaussure",
+ "allergie|allergique",
+ "traitement|medicament",
+ "passage|relai|echange|remise",
+ "revalorisation|indexation|augmentation|inflation",
+ "preuve|justificatif|piece|attestation",
+ "nounou|assistante|creche|babysitter",
+ "logement|apl|appartement",
+ "agrandir|zoom|malvoyant|accessibilite|lisible",
+ "facile|falc"];
+const SR_DANGER=[/^peur$/,/^frapp/,/^battu/,/^coups?$/,/^violen/,/^viol$/,/^menac/,/^danger/,/^agress/,/^enlev/,/^kidnap/,/^harcel/,/^tuer$/,/^emprise$/,/^maltrait/,/^suicid/];
+const SR_SUI=/^suicid/;
+const NUMS=[["17","Police ou gendarmerie, en urgence","tel:17","police gendarmerie urgence danger"],
+ ["112","Numéro d'urgence européen","tel:112","urgence danger europe"],
+ ["114","Urgence par SMS, si vous ne pouvez pas parler à voix haute","sms:114","sms urgence sourd malentendant parler"],
+ ["119","Allô Enfance en danger · gratuit, 24 h/24","tel:119","enfant danger maltraitance"],
+ ["3919","Violences : écoute anonyme et gratuite, 24 h/24","tel:3919","violences femmes peur ecoute"],
+ ["116 006","France Victimes · gratuit","tel:116006","victime aide accompagnement"],
+ ["116 000","Enfants disparus · gratuit, 24 h/24","tel:116000","enfant disparu enlevement fugue"],
+ ["30 39","Points-justice : premier conseil juridique gratuit","tel:3039","point justice juriste avocat conseil gratuit"],
+ ["3238","Pension alimentaire (Aripa, CAF et MSA) · du lundi au vendredi, 9 h-16 h 30, prix d'un appel local","tel:3238","pension alimentaire impaye caf"],
+ ["3230","CAF : dates des séances « Parents après la séparation » et questions","tel:3230","caf allocations seances"],
+ ["0 809 401 401","Impôts : une question sur votre situation · du lundi au vendredi, 8 h 30-19 h","tel:0809401401","impots declaration"]];
+let SR_MEV=new Set(), SR_IX=null, SR_VOC=null, SR_ORIG=null, SR_SYNM=null, SR_ME=[], SR_RES=[], SR_MORE={}, SR_Q="", SR_PREV="accueil", SR_T=null, SR_CNT=0, SR_N0=0, SR_HAS=false, SR_NAV=false, SR_CAT=-1, QD_PEND=null;
+function srNorm(s){ return String(s||"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/(\d)[ \u00a0\u202f](?=\d)/g,"$1").replace(/(\d)\s?[-‑–]\s?(?=\d)/g,"$1_"); }
+function srStem(w){ return (!/^\d/.test(w) && w.length>3 && /[sx]$/.test(w) && !/ss$/.test(w)) ? w.slice(0,-1) : w; }
+function srToks(s,keepStop){ return srNorm(s).split(/[^a-z0-9_]+/).filter(w=>w && (keepStop||!SR_STOP.has(w))).map(srStem); }
+function srText(h){ const d=document.createElement("div"); d.innerHTML=String(h||"").replace(/<(br|\/p|\/li|\/h\d|\/div|\/dd|\/dt)>/gi," $&"); d.querySelectorAll(".tts").forEach(b=>b.remove()); return noEmo(d.textContent||"").replace(/\s+/g," ").trim(); }
+function srSquash(w){ return w.replace(/(.)\1+/g,"$1"); }
+function srDist(a,b,max){ if(Math.abs(a.length-b.length)>max) return max+1; const m=a.length,n=b.length; let p2=null,p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; let lo=i; for(let j=1;j<=n;j++){ let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) v=Math.min(v,p2[j-2]+1); c.push(v); if(v<lo) lo=v; }
+    if(lo>max) return max+1; p2=p; p=c; } return p[n]; }
+function srTypoOk(q,w){ if(q.length<5||/\d/.test(q)) return false; const max=q.length>=9?2:1; return srDist(srSquash(q),srSquash(w),max)<=max; }
+/* --- Fabrication de l'index des contenus (une fois) --- */
+function srAdd(e){ e.tt=new Set(srToks(e.t)); e.bt=new Set(srToks((e.s||"")+" "+(e.b||"")+" "+(e.k||""))); e.tt.forEach(w=>e.bt.delete(w));
+  return e; }
+function srVocab(list){ list.forEach(e=>{ const raw=((e.t||"")+" "+(e.s||"")+" "+(e.b||"")).match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[];
+  raw.forEach(o=>{ const k=srToks(o)[0]; if(k && !SR_ORIG.has(k) && !/^\d/.test(k) && o.length>3) SR_ORIG.set(k,o.toLowerCase()); });
+  e.tt.forEach(w=>SR_VOC.add(w)); e.bt.forEach(w=>SR_VOC.add(w)); }); }
+function srBuild(){
+  if(SR_IX) return; const L=[]; SR_VOC=new Set(); SR_ORIG=new Map(); SR_SYNM=new Map();
+  SR_SYN.forEach(g=>{ const w=g.split("|").map(x=>srStem(srNorm(x))); w.forEach(a=>{ const s=SR_SYNM.get(a)||new Set(); w.forEach(b=>{ if(b!==a) s.add(b); }); SR_SYNM.set(a,s); }); });
+  /* Qui décide ? */
+  QD.forEach(([ic,nom,items],ci)=>items.forEach((it,ii)=>L.push(srAdd({g:"qd",ic:"⚖️",t:it[0],s:"Qui décide ? › "+nom,b:srText(it[2]+" "+(it[3]||"")+" "+(it[4]||"")),qd:[ci,ii],go:()=>srQui(ci,ii)}))));
+  /* Parcours et fiches */
+  const both=Object.assign({},PATHS,FICHES);
+  Object.entries(both).forEach(([k,p])=>{ const wh=PATHS[k]?"Où en êtes-vous ?":"Fiches utiles", F=FALC[k];
+    L.push(srAdd({g:"fi",ic:p.i,t:p.t,s:"Démarches › "+wh,b:p.s+" "+srText(p.alert||"")+(F?" "+srText(F.s)+" facile a lire":""),go:()=>{ goTab("demarches"); dOpen(k); }}));
+    (p.steps||[]).forEach((st,i)=>{ const fs=F&&F.steps[i]; const fb=fs?srText(falcHTML(fs[1])):"";
+      L.push(srAdd({g:"fi",ic:p.i,t:st[0],s:p.t+" › étape "+(i+1),b:srText(st[1])+(fb?" "+fs[0]+" "+fb:""),x:srText(st[1]),xf:fb,go:()=>srStep(k,i)})); });
+    if(F&&F.mots) F.mots.forEach(m=>{ if(!L.some(e=>e.g==="mt"&&srNorm(e.t)===srNorm(m[0]))) L.push(srAdd({g:"mt",ic:"📖",t:m[0],s:"Mot difficile",b:srText(m[1])})); }); });
+  L.push(srAdd({g:"fi",ic:"🤝",t:"La CAF vous accompagne",s:"Démarches",b:srText(cafBox()),go:()=>{ goTab("demarches"); dHome(); srShow(document.getElementById("d-caf")); }}));
+  /* Modèles de messages */
+  Object.entries(THEMES).forEach(([k,th])=>th.m.forEach((m,i)=>L.push(srAdd({g:"mo",ic:th.i,t:m[0],s:"Modèle de message › "+th.n,b:[m[1],m[2],m[3]].join(" ").replace(/\{[A-Za-z]+\}/g,""),mm:m[1],go:()=>{ goTab("messages"); show("ecrire"); setTheme(k); modele(i); srShow(document.getElementById("f1")); }}))));
+  [["relire","🔍","Relire mon texte avant d'envoyer","Repère le ton et les mots qui bloquent, sans rien envoyer.","relecture ton insulte gros mot"],
+   ["repondre","🛡️","Répondre à un message tendu","Une réponse courte, factuelle et calme.","agressif blessant reponse"],
+   ["defouloir","💭","Défouloir","Écrire ce que vous ressentez, sans l'envoyer. Rien n'est enregistré.","colere vider sac"],
+   ["journal","📒","Journal et brouillons à relire","Les messages copiés ou partagés, et ceux mis de côté.","historique trace brouillon"]].forEach(([s,ic,t,d,k])=>L.push(srAdd({g:"ou",ic,t,s:"Messages",b:d,k,go:()=>{ goTab("messages"); show(s); }})));
+  /* Outils */
+  Object.entries(TOOLS).forEach(([k,p])=>L.push(srAdd({g:"ou",ic:p.i,t:p.t,s:"Outils",b:p.s+(k==="parler"?" "+srText(parlerHTML()):""),x:k==="parler"?undefined:p.s,k:{garde:"calendrier garde rythme vacances agenda",frais:"depenses argent",fiche:"ecole medecin taille pointure",coffre:"code sauvegarde documents effacer",dossier:"pdf juge mediateur avocat"}[k]||"",go:()=>{ goTab("outils"); oOpen(k); }})));
+  [["Accessibilité et taille du texte","Agrandir le texte, version facile à lire des fiches","♿",()=>a11yBox(),"zoom police lire"],
+   ["Mentions légales et confidentialité","Vos données, l'éditeur, la mesure d'audience","📜",()=>legal(),"rgpd donnees cnil confidentialite"],
+   ["Modifier mes informations","Prénom, code postal, enfants, nom de l'autre parent","✏️",()=>{ goTab("accueil"); ME.prenomOld=ME.prenom; ME.prenom=""; aRender(); if(ME.cp) cpLook(ME.cp); },"prenom code postal commune zone"]].forEach(([t,s,ic,go,k])=>L.push(srAdd({g:"ou",ic,t,s:"Réglages",b:s,k,go})));
+  /* Contacts */
+  CATS.forEach(([ic,t,s,types],n)=>L.push(srAdd({g:"co",ic,t,s:"Contacts près de chez vous",b:s,k:types.join(" ").replace(/_/g," "),go:()=>{ SR_CAT=n; goTab("outils"); oOpen("contacts"); }})));
+  L.push(srAdd({g:"co",ic:"🧭",t:"Médiation familiale",s:"Contacts près de chez vous",b:"Services de médiation familiale : demandez la liste à votre CAF ou à un Point-justice.",go:()=>{ SR_CAT=-2; goTab("outils"); oOpen("contacts"); }}));
+  /* Numéros utiles */
+  NUMS.forEach(n=>L.push(srAdd({g:"nu",ic:"☎️",t:n[0],s:n[1],b:"",k:n[3],num:n})));
+  /* Mots difficiles */
+  Object.values(M).forEach(m=>{ if(!L.some(e=>e.g==="mt"&&srNorm(e.t)===srNorm(m[0]))) L.push(srAdd({g:"mt",ic:"📖",t:m[0],s:"Mot difficile",b:m[1]})); });
+  SR_IX=L; srVocab(L);
+}
+/* --- Mes données (refait à chaque ouverture de la recherche, jamais enregistré) --- */
+function srMine(){ const L=[], eur=x=>Number(x).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+  try{ evList().forEach(e=>L.push(srAdd({g:"me",ic:"▲",t:e.t,s:"Événement · "+D(e.d).toLocaleDateString("fr-FR")+(e.h?" à "+e.h.replace(":"," h "):""),b:(e.l||"")+" "+(e.n||"")+" "+(EV_C[e.c]||""),x:e.l||"",go:()=>{ goTab("outils"); oOpen("garde"); try{ gMonth=new Date(D(e.d).getFullYear(),D(e.d).getMonth(),1,12); gRender(); }catch(_){ } srShow(document.getElementById("ev_card")); }}))); }catch(_){}
+  frais.forEach(f=>L.push(srAdd({g:"me",ic:"💶",t:f.l,s:"Frais · "+f.d+" · "+eur(f.m),b:"",go:()=>{ goTab("outils"); oOpen("frais"); srShow(document.getElementById("x_list")); }})));
+  brouillons.forEach(b=>L.push(srAdd({g:"me",ic:"⏳",t:"Brouillon à relire",s:"Messages · mis de côté"+(b.d?" le "+b.d:""),b:b.t,x:b.t,go:()=>{ goTab("messages"); show("journal"); srShow(document.getElementById("brouillons")); }})));
+  journal.forEach(j=>L.push(srAdd({g:"me",ic:"📒",t:"Message du Journal",s:"Messages · "+j.d+" · "+noEmo(j.th).trim(),b:j.t,x:j.t,go:()=>{ goTab("messages"); show("journal"); srShow(document.getElementById("journal")); }})));
+  FICHE.forEach((f,i)=>{ const v=(FV[i]||"").trim(); if(v) L.push(srAdd({g:"me",ic:"🧒",t:f[0],s:"Fiche enfant",b:v,x:v,go:()=>{ goTab("outils"); oOpen("fiche"); const x=document.getElementById("fe"+i); srShow(x); if(x) x.focus({preventScroll:true}); }})); });
+  DOCS.forEach(d=>L.push(srAdd({g:"me",ic:d.t&&d.t.startsWith("image")?"🖼️":"📄",t:d.n,s:"Coffre-fort · "+d.d,b:"",go:()=>{ goTab("outils"); oOpen("coffre"); srShow(document.getElementById("cf_l")); }})));
+  return L; }
+/* --- Recherche --- */
+function srCands(q){ const c=new Map(), add=(w,v)=>{ if((c.get(w)||0)<v) c.set(w,v); };
+  const syn=new Set(); if(SR_SYNM.has(q)) SR_SYNM.get(q).forEach(w=>syn.add(w));
+  if(q.length>=4) SR_SYNM.forEach((s,k)=>{ if(k!==q && (k.startsWith(q)||srTypoOk(q,k))){ syn.add(k); s.forEach(w=>syn.add(w)); } });
+  const pre=q.length>=3||/^\d/.test(q);
+  const look=w=>{ if(w===q) add(w,1); else if(pre&&w.startsWith(q)) add(w,.75); else if(syn.has(w)) add(w,.6); else if(srTypoOk(q,w)) add(w,.5);
+    else if(w.length>=5) syn.forEach(s=>{ if(s.length>=5&&w.startsWith(s)) add(w,.55); }); };
+  SR_VOC.forEach(look); SR_MEV.forEach(w=>{ if(!SR_VOC.has(w)) look(w); });
+  return c; }
+function srFind(qs){ if(!qs.length) return [];
+  const all=SR_IX.concat(SR_ME);
+  const C=qs.map(srCands), out=[];
+  all.forEach(e=>{ let sc=0, hit=new Set();
+    for(const c of C){ let best=0;
+      e.tt.forEach(w=>{ const v=c.get(w); if(v){ hit.add(w); if(v*10>best) best=v*10; } });
+      e.bt.forEach(w=>{ const v=c.get(w); if(v){ hit.add(w); if(v*3>best) best=v*3; } });
+      if(!best) return; sc+=best; }
+    out.push({e,sc,hit}); });
+  return out.sort((a,b)=>b.sc-a.sc); }
+function srExcerpt(txt,hit,n){ txt=String(txt||"").replace(/\s+/g," ").trim(); if(!txt) return ""; n=n||150;
+  const words=[...txt.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)]; let at=-1;
+  for(const m of words){ const k=srToks(m[0],true); if(k.some(w=>hit.has(w))){ at=m.index; break; } }
+  let a=0; if(at>60){ a=txt.lastIndexOf(" ",at-40); if(a<0) a=0; }
+  let s=txt.slice(a,a+n); if(a+n<txt.length) s=s.slice(0,s.lastIndexOf(" ")>40?s.lastIndexOf(" "):s.length)+"…"; if(a>0) s="…"+s;
+  return srMark(s,hit); }
+function srMark(t,hit){ t=String(t||""); let o="",at=0;
+  for(const m of t.matchAll(/[\p{L}\p{N}]+/gu)){ const w=m[0], k=srToks(w,true); o+=esc(t.slice(at,m.index)); o+=(k.length===1&&hit.has(k[0])&&w.length>1)?`<b>${esc(w)}</b>`:esc(w); at=m.index+w.length; }
+  return o+esc(t.slice(at)); }
+const SR_G=[["qd","⚖️ Qui décide ?"],["fi","📄 Fiches et démarches"],["mo","✍️ Modèles de messages"],["co","📍 Contacts"],["ou","🧰 Outils"],["nu","☎️ Numéros utiles"],["mt","📖 Mots difficiles"],["me","🗂️ Dans mes données"]];
+function srRow(r,i){ const e=r.e;
+  if(e.g==="nu"){ const n=e.num; return `<div class="srr srn"><span class="sri" aria-hidden="true">☎️</span><span><b>${srMark(n[0],r.hit)}</b><small>${srMark(n[1],r.hit)}</small><a class="lnk" href="${n[2]}">${n[2].startsWith("sms")?"✉️ Envoyer un SMS au "+n[0]:"📞 Appeler le "+n[0]}</a></span></div>`; }
+  if(e.g==="mt") return `<div class="srr srn"><span class="sri" aria-hidden="true">📖</span><span><b>${srMark(e.t,r.hit)}</b><small style="color:var(--ink)">${srMark(e.b,r.hit)}</small></span></div>`;
+  let badge="", ex="";
+  if(e.g==="qd"){ const id=e.qd.join("-"), it=QD[e.qd[0]][2][e.qd[1]], v=QV[it[1]];
+    badge=quiSeen().includes(id)?`<span class="srb" style="background:${v[3]};color:${v[2]}">${v[0]} ${QV_SHORT[v[0]]}</span>`:`<span class="srb" aria-label="réponse pas encore vue">?</span>`;
+    if(quiSeen().includes(id)) ex=srExcerpt(e.b,r.hit,120); }
+  else if(e.g==="me") ex=srExcerpt(e.x||"",r.hit,70);
+  else { const src=(e.xf&&FALC_ON)?e.xf:(e.x!=null?e.x:e.b); ex=srExcerpt(src,r.hit,150); }
+  return `<button type="button" class="srr" onclick="srGo(${i})"><span class="sri" aria-hidden="true">${e.ic}</span><span><b>${srMark(e.t,r.hit)}</b>${badge}<small>${esc(e.s)}</small>${ex?`<span class="srx">${ex}</span>`:""}</span><span class="ch" aria-hidden="true">›</span></button>`; }
+function srDanger(raw){ const t=srNorm(raw).split(/[^a-z0-9_]+/).filter(Boolean); const d=t.some(w=>SR_DANGER.some(r=>r.test(w))); return d?{s:t.some(w=>SR_SUI.test(w))}:null; }
+function srHTMLDanger(x){ return `<div class="alert" style="margin-bottom:12px"><b>Vous êtes en danger, ou l'enfant est en danger ?</b><br>En urgence : <a href="tel:17">17</a> ou <a href="tel:112">112</a>. Si vous ne pouvez pas parler : <a href="sms:114">SMS au 114</a>.<br>Violences : <a href="tel:3919">3919</a> (gratuit, anonyme, 24 h/24). Enfant en danger : <a href="tel:119">119</a>.${x.s?`<br>Idées suicidaires, pour vous ou un proche : <a href="tel:3114">3114</a> (gratuit, confidentiel, 24 h/24).`:""}
+  <div class="actions" style="margin-top:8px"><button class="btn main" onclick="srGoFn(()=>{ goTab('demarches'); dOpen('violences'); })">🛟 Parcours protégé</button></div></div>`; }
+function srRun(){ const inp=document.getElementById("sr_q"); if(!inp) return; const raw=inp.value; SR_Q=raw;
+  const box=document.getElementById("sr_res"), live=document.getElementById("sr_n"), qs=srToks(raw), dg=srDanger(raw);
+  document.getElementById("sr_x").hidden=!raw;
+  if(srNorm(raw).replace(/[^a-z0-9]/g,"").length<2){ box.innerHTML=(dg?srHTMLDanger(dg):"")+`<p class="meta" style="margin:4px 0 8px">Tapez quelques mots. Par exemple :</p><div class="chips">${["vacances","école","pension","passeport","médecin","déménager","impôts","calendrier"].map(w=>`<button class="chip" onclick="srTry('${w}')">${w}</button>`).join("")}</div>
+    <p class="meta">La recherche se fait sur votre téléphone. Elle n'est jamais enregistrée.</p>`; live.textContent=""; SR_RES=[]; return; }
+  const res=qs.length?srFind(qs):[]; SR_RES=res; SR_HAS=true;
+  clearTimeout(SR_T); SR_T=setTimeout(()=>{ live.textContent=res.length?`${res.length} résultat${res.length>1?"s":""}`:"Aucun résultat"; if(!SR_CNT){ SR_CNT=1; stat("recherche","Recherche dans l'appli",true); } if(!res.length&&!SR_N0){ SR_N0=1; stat("recherche-sans-resultat","Recherche sans résultat",true); } },900);
+  let h=dg?srHTMLDanger(dg):"";
+  if(!res.length){ const sug=srSuggest(qs);
+    h+=`<div class="card"><p style="color:var(--ink);margin:0 0 6px"><b>Aucun résultat pour « ${esc(raw.trim())} ».</b></p>${sug?`<p style="margin:0 0 8px">Vouliez-vous dire : <button class="lnk" style="border:0;cursor:pointer" onclick="srTry('${esc(sug).replace(/'/g,"\\'")}')">${esc(sug)}</button> ?</p>`:""}<p style="margin:0">Essayez un autre mot, ou partez d'ici :</p>
+      <div style="display:grid;gap:8px;margin-top:10px"><button class="path" style="--c:var(--ok)" onclick="srGoFn(()=>{ goTab('demarches'); dHome(); })"><span class="i" aria-hidden="true">🗺️</span><span><b>Où en êtes-vous ?</b><small>Les démarches selon votre situation</small></span></button>
+      <button class="path" style="--c:#c2410c" onclick="srGoFn(()=>{ goTab('outils'); oOpen('qui'); })"><span class="i" aria-hidden="true">⚖️</span><span><b>Qui décide : un parent ou les deux ?</b><small>Médecin, école, papiers, photos…</small></span></button>
+      <button class="path" style="--c:var(--brand)" onclick="srGoFn(()=>{ goTab('outils'); oOpen('contacts'); })"><span class="i" aria-hidden="true">📍</span><span><b>Contacts près de chez vous</b><small>Une question précise ? Un point-justice vous répond gratuitement.</small></span></button></div></div>`;
+    box.innerHTML=h; return; }
+  SR_G.forEach(([g,lab])=>{ const l=res.map((r,i)=>[r,i]).filter(([r])=>r.e.g===g); if(!l.length) return; const all=SR_MORE[g]||l.length<=5, sh=all?l:l.slice(0,4);
+    h+=`<section class="srg" aria-label="${noEmo(lab).trim()}"><h3 class="sub">${lab} <span class="meta">(${l.length})</span></h3>${g==="me"?`<p class="meta" style="margin:-4px 0 6px">Ce que vous avez noté dans l'appli. Personne d'autre ne le voit.</p>`:""}${sh.map(([r,i])=>srRow(r,i)).join("")}
+      ${!all?`<button class="btn ghost srmore" onclick="SR_MORE['${g}']=1;srRun()">Voir les ${l.length-4} autres</button>`:""}</section>`; });
+  box.innerHTML=h; }
+function srSuggest(qs){ let best=null;
+  qs.forEach(q=>{ if(q.length<4||/\d/.test(q)) return; let bd=3;
+    SR_ORIG.forEach((o,w)=>{ const d=srDist(srSquash(q),srSquash(w),2); if(d<bd || (d===bd&&best&&o.length<best.length)){ bd=d; best=o; } }); });
+  return best; }
+function srTry(w){ const i=document.getElementById("sr_q"); i.value=w; SR_MORE={}; srRun(); i.focus(); }
+function srClear(){ const i=document.getElementById("sr_q"); i.value=""; SR_MORE={}; srRun(); i.focus(); }
+function srCur(){ const b=document.querySelector("#nav button.on"); return b?b.dataset.v:"accueil"; }
+function srOpen(keep){
+  srBuild(); SR_ME=srMine(); SR_MEV=new Set(); SR_ME.forEach(e=>{ e.tt.forEach(w=>SR_MEV.add(w)); e.bt.forEach(w=>SR_MEV.add(w)); });
+  SR_IX.forEach(e=>{ if(e.mm) e.x=conj(e.mm); }); if(!keep){ SR_Q=""; SR_MORE={}; SR_CNT=0; SR_N0=0; }
+  if(document.getElementById("v-recherche").classList.contains("hide")) SR_PREV=srCur();
+  srBarHide();
+  ["accueil","messages","demarches","outils"].forEach(v=>document.getElementById("v-"+v).classList.add("hide"));
+  const s=document.getElementById("v-recherche"); s.classList.remove("hide");
+  s.innerHTML=`<div class="srtop"><button class="back" onclick="srClose()">‹ Retour</button></div>
+    <div class="srbox" role="search"><label for="sr_q" class="vh">Rechercher dans l'appli</label><input id="sr_q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Vacances, école, pension…" value="${esc(SR_Q)}" oninput="SR_MORE={};srRun()" onkeydown="if(event.key==='Escape')srClose()"><button type="button" id="sr_x" class="srclr" aria-label="Effacer la recherche" onclick="srClear()" hidden>✕</button></div>
+    <p id="sr_n" class="vh" aria-live="polite"></p><div id="sr_res"></div>`;
+  document.getElementById("main").scrollTop=0;
+  const i=document.getElementById("sr_q"); i.focus(); srRun();
+  if(keep&&SR_Y) setTimeout(()=>{ document.getElementById("main").scrollTop=SR_Y; },0);
+}
+let SR_Y=0;
+function srClose(){ SR_Q=""; SR_RES=[]; SR_ME=[]; SR_MEV=new Set(); srBarHide(); const s=document.getElementById("v-recherche"); s.classList.add("hide"); s.innerHTML=""; goTab(SR_PREV||"accueil"); }
+function srGo(i){ const r=SR_RES[i]; if(r&&r.e.go) srGoFn(r.e.go); }
+function srGoFn(fn){ SR_Y=document.getElementById("main").scrollTop; SR_NAV=true; const s=document.getElementById("v-recherche"); s.classList.add("hide"); s.innerHTML="";
+  try{ fn(); if(["accueil","messages","demarches","outils"].every(v=>document.getElementById("v-"+v).classList.contains("hide"))) goTab(SR_PREV||"accueil"); }finally{ SR_NAV=false; } srBar(); }
+function srBar(){ if(!SR_Q) return; let b=document.getElementById("srBar");
+  if(!b){ b=document.createElement("div"); b.id="srBar"; b.className="srbar"; b.innerHTML=`<button type="button" onclick="srOpen(true)">‹ Revenir aux résultats</button><button type="button" class="srbx" aria-label="Fermer la recherche" onclick="srBarHide();SR_Q=''">✕</button>`;
+    const anchor=document.getElementById("demoBar")||document.querySelector("header"); anchor.insertAdjacentElement("afterend",b); } }
+function srBarHide(){ const b=document.getElementById("srBar"); if(b) b.remove(); }
+function srShow(el){ if(!el) return; setTimeout(()=>{ el.scrollIntoView({block:"start",behavior:"smooth"}); el.classList.add("srhl"); setTimeout(()=>el.classList.remove("srhl"),2600); },60); }
+function srStep(k,i){ goTab("demarches"); dOpen(k); const st=document.querySelectorAll("#d-content details.step");
+  st.forEach((d,j)=>{ d.open=(j===i); }); const d=st[i]; if(d){ srShow(d); const s=d.querySelector("summary"); if(s) s.focus({preventScroll:true}); } }
+function srQui(ci,ii){ goTab("outils"); if(!ME.quiOk){ QD_PEND=[ci,ii]; oOpen("qui"); return; } oOpen("qui"); setTimeout(()=>{ quiOpen(ci,ii); const r=document.getElementById("qd-"+ci+"-"+ii); if(r) srShow(r.parentElement); },20); }
+document.getElementById("nav").addEventListener("click",()=>{ const s=document.getElementById("v-recherche"); if(!SR_NAV){ srBarHide(); SR_Q=""; QD_PEND=null; if(s&&!s.classList.contains("hide")){ s.classList.add("hide"); s.innerHTML=""; } } });
 
 /* ================= DÉMARRAGE ================= */
 async function startApp(){ aRender(); oHome(); dHome(); renderThemes(); modele(0); linkLabels(); if(SH_IN){ const x=SH_IN; SH_IN=null; lnOpen(x); } }
