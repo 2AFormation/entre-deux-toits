@@ -1570,7 +1570,7 @@ async function shSend(){ const url=document.getElementById("g_shurl").value;
 async function shCopy(){ const el=document.getElementById("g_shurl");
   try{ await navigator.clipboard.writeText(el.value); toast("Lien copié. Collez-le dans un SMS, WhatsApp ou un mail."); }
   catch(e){ el.select(); try{ document.execCommand("copy"); toast("Lien copié."); }catch(e2){ toast("Sélectionnez le lien et copiez-le."); } } }
-function shPaste(){ const v=(document.getElementById("g_shin").value||"").trim(); if(!/cal=/.test(v)){ toast("Collez le lien complet : il contient « #cal= »."); return; } shOpen(v); }
+function shPaste(){ lnPaste("g_shin"); }
 function oRaw(html){ document.getElementById("o-home").classList.add("hide"); document.getElementById("o-tool").classList.remove("hide"); document.getElementById("main").scrollTop=0; document.getElementById("o-content").innerHTML=html; }
 function shOpen(x){ goTab("outils"); const p=shParse(x);
   if(!p){ oRaw(`<div class="hero" style="border-left:6px solid var(--plan)"><h2>📅 Calendrier reçu</h2><p>Ce lien est incomplet ou abîmé.</p></div><div class="card"><p>Demandez à l'autre parent de vous le renvoyer, ou copiez-le en entier (il est long : c'est normal).</p></div>`); return; }
@@ -1606,9 +1606,9 @@ function shSave(){ const {S,t}=SHR;
     SH_KEYS.forEach(k=>G[k]=k==="ex"?Object.assign({},S.ex):k==="an"?(S.an||[]).map(a=>Object.assign({},a,{n:pn[a.d]||""})):S[k]); G.rcv=t; G.rcvd=iso(new Date());
     SHR=null; gMonth=new Date(shMonth.getFullYear(),shMonth.getMonth(),1,12); oOpen("garde"); scheduleSave(); toast("Calendrier enregistré dans votre appli."); }); }
 function shIcs(){ withG(Object.assign({},SHR.S,{p1:"moi",p2:"l'autre parent"}),()=>gIcs()); }
-try{ if(/^#cal=/.test(location.hash)){ SH_IN=location.hash; history.replaceState(null,"",location.pathname+location.search); } }catch(e){}
-window.addEventListener("hashchange",()=>{ if(!/^#cal=/.test(location.hash)) return; const x=location.hash; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  if(document.getElementById("lock")) SH_IN=x; else shOpen(x); });
+try{ if(/^#(cal|frais)=/.test(location.hash)){ SH_IN=location.hash; history.replaceState(null,"",location.pathname+location.search); } }catch(e){}
+window.addEventListener("hashchange",()=>{ if(!/^#(cal|frais)=/.test(location.hash)) return; const x=location.hash; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  if(document.getElementById("lock")) SH_IN=x; else lnOpen(x); });
 
 /* --- Frais partagés --- */
 let frais=[];
@@ -1669,10 +1669,11 @@ function penMsg(dt){ goTab("messages"); show("ecrire"); setTheme("frais");
 
 function fraisHTML(){ return `
   <div class="card">
-    <label>Dépense</label><input id="x_l" placeholder="Lunettes de Léa">
-    <div class="two"><div><label>Montant (€)</label><input id="x_m" type="number" min="0" step="0.01" placeholder="120"></div>
-    <div><label>Payé par</label><select id="x_p"><option value="1">moi</option><option value="2">l'autre parent</option></select></div></div>
-    <label>Partage</label><select id="x_s"><option value="50">moitié / moitié</option><option value="60">60 % moi / 40 % l'autre</option><option value="40">40 % moi / 60 % l'autre</option><option value="100">à ma charge</option><option value="0">à la charge de l'autre parent</option></select>
+    <label for="x_l">Dépense</label><input id="x_l" placeholder="Lunettes de Léa">
+    <div class="two"><div><label for="x_m">Montant (€)</label><input id="x_m" type="number" min="0" step="0.01" inputmode="decimal" placeholder="120"></div>
+    <div><label for="x_d">Date de la dépense</label><input id="x_d" type="date" value="${iso(new Date())}" max="${iso(new Date())}"></div></div>
+    <label for="x_p">Payé par</label><select id="x_p"><option value="1">moi</option><option value="2">l'autre parent</option></select>
+    <label for="x_s">Partage</label><select id="x_s"><option value="50">moitié / moitié</option><option value="60">60 % moi / 40 % l'autre</option><option value="40">40 % moi / 60 % l'autre</option><option value="100">à ma charge</option><option value="0">à la charge de l'autre parent</option></select>
     <label>Justificatif <em>— facultatif : photo ou PDF</em></label>
     <input type="file" id="x_f" accept="image/*,application/pdf" style="display:none" onchange="fPick(this)"><div id="x_fj">${fjUI()}</div>
     <p class="meta" style="margin:6px 0 0">La photo est gardée dans le coffre-fort, sur votre téléphone. Rien n'est envoyé.</p>
@@ -1682,6 +1683,19 @@ function fraisHTML(){ return `
     <input type="file" id="x_fa" accept="image/*,application/pdf" style="display:none" onchange="fAttach(this)">
     <div class="actions"><button class="btn ghost" onclick="fShare()">📤 Partager le récapitulatif</button></div>
     <p class="meta" style="margin-top:8px">Joignez une photo de chaque justificatif : elle est gardée dans le coffre-fort et peut être reprise dans « Mon dossier en PDF ». Gardez aussi les originaux.</p></div>
+  <div class="card">
+    <h2>🔗 Partager avec l'autre parent</h2>
+    <p style="margin:4px 0 6px">Envoyez vos dépenses à l'autre parent par un lien ou un QR code. Il les voit sans créer de compte et peut les ajouter à son appli : vous aurez le même bilan.</p>
+    <p class="meta" style="margin:0">Le lien est fabriqué sur votre téléphone : rien n'est envoyé sur un serveur. Les justificatifs (photos, PDF) ne partent pas.</p>
+    <div id="fx_pick"></div>
+    <div id="fx_out"></div>
+    <p class="meta" id="fx_st" style="margin:8px 0 0"></p>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Vous avez reçu un lien de l'autre parent ?</summary>
+      <label for="fx_in">Collez le lien ici</label><input id="fx_in" autocomplete="off" placeholder="https://entredeuxtoits.fr/app.html#frais=…">
+      <div class="actions"><button class="btn ghost" onclick="lnPaste('fx_in')">Ouvrir le lien reçu</button></div>
+      <p class="meta" style="margin:6px 0 0">Sur iPhone, un lien touché dans un SMS s'ouvre dans Safari, et non dans l'appli installée sur l'écran d'accueil. Copiez-le, ouvrez l'appli et collez-le ici pour l'enregistrer.</p>
+    </details>
+  </div>
   ${noCode("Les justificatifs peuvent contenir des informations personnelles.")}`; }
 /* --- Justificatifs des frais (mise à jour 27) : le fichier va dans le coffre-fort (chiffré si un code est choisi), la dépense garde son numéro (j) --- */
 let FJ=null, FJI=-1;
@@ -1695,17 +1709,139 @@ async function fAttach(inp){ const f=inp.files[0]; inp.value=""; if(!f||demoNo()
   const id=await docStore(f); if(!id){ toast("Fichier trop lourd (8 Mo au plus)."); return; } frais[FJI].j=id; await saveNow(); fRender(); toast("Justificatif gardé dans le coffre-fort."); }
 async function fAdd(){ const m=Math.round(parseFloat(x_m.value)*100)/100; if(!x_l.value.trim()||!(m>0)){toast("Indiquez la dépense et le montant.");return;}
   if(m>100000){ toast("Ce montant paraît trop élevé : vérifiez-le."); return; }
-  const it={d:new Date().toLocaleDateString("fr-FR"),l:x_l.value.trim().slice(0,120),m,p:+x_p.value,s:+x_s.value};
+  const dv=x_d.value, dd=/^\d{4}-\d{2}-\d{2}$/.test(dv)?D(dv):null; if(!dd||isNaN(dd)||dd.getFullYear()<2020){ toast("Indiquez la date de la dépense."); return; }
+  if(dd>new Date()){ toast("Cette date est dans le futur : vérifiez-la."); return; }
+  const it={k:fxKey(),d:dd.toLocaleDateString("fr-FR"),l:fxClean(x_l.value),m,p:+x_p.value,s:+x_s.value};
   if(FJ){ const id=await docStore(FJ); if(!id){ toast("Fichier trop lourd (8 Mo au plus)."); return; } it.j=id; }
-  frais.unshift(it); x_l.value="";x_m.value=""; FJ=null; x_fj.innerHTML=fjUI(); fRender(); saveNow(); if(it.j) toast("Dépense ajoutée, justificatif gardé dans le coffre-fort."); }
-function fSuppr(i){ askBox(fjDoc(frais[i])?"Supprimer cette dépense ? Sa photo reste dans le coffre-fort : vous pourrez l'y supprimer.":"Supprimer cette dépense ?","Supprimer",()=>{ frais.splice(i,1); fRender(); saveNow(); }); }
+  frais.unshift(it); fSort(); FXS=null; x_l.value="";x_m.value=""; FJ=null; x_fj.innerHTML=fjUI(); fRender(); saveNow(); if(it.j) toast("Dépense ajoutée, justificatif gardé dans le coffre-fort."); }
+function fSuppr(i){ askBox(fjDoc(frais[i])?"Supprimer cette dépense ? Sa photo reste dans le coffre-fort : vous pourrez l'y supprimer.":"Supprimer cette dépense ?","Supprimer",()=>{ frais.splice(i,1); FXS=null; fRender(); saveNow(); }); }
 function fBal(){ let b=0; frais.forEach(f=>{ const mine=f.m*f.s/100; b += f.p===1 ? f.m-mine : -mine; }); return b; } /* >0 : l'autre me doit */
 function fRender(){ const b=fBal(), e=v=>v.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
   x_bal.textContent = Math.abs(b)<0.01 ? "Les comptes sont équilibrés." : b>0 ? `L'autre parent vous doit ${e(b)}` : `Vous devez ${e(-b)} à l'autre parent`;
-  x_list.innerHTML = frais.length ? frais.map((f,i)=>{ const dj=fjDoc(f); return `<div class="exp"><span>${esc(f.l)}<br><span class="meta">${f.d} · payé par ${f.p===1?"moi":"l'autre parent"} · ${f.s}/${100-f.s}${dj?" · 📎 justificatif":""}</span><br>${dj?`<button class="chip" style="margin-top:4px" aria-label="Voir le justificatif de ${esc(f.l)}" onclick="openDoc('${dj.id}')">Voir</button>`:`<button class="chip" style="margin-top:4px" aria-label="Ajouter un justificatif à ${esc(f.l)}" onclick="fAttachAsk(${i})">＋ 📎</button>`}</span><span style="white-space:nowrap"><b>${e(f.m)}</b> <button class="chip" aria-label="Supprimer la dépense ${esc(f.l)}" onclick="fSuppr(${i})">✕</button></span></div>`; }).join("") : `<p class="meta">Aucune dépense pour l'instant.</p>`; }
+  x_list.innerHTML = frais.length ? frais.map((f,i)=>{ const dj=fjDoc(f); return `<div class="exp"><span>${esc(f.l)}<br><span class="meta">${f.d} · payé par ${f.p===1?"moi":"l'autre parent"} · ${f.s}/${100-f.s}${f.o?" · reçue de l'autre parent":""}${dj?" · 📎 justificatif":""}</span><br>${dj?`<button class="chip" style="margin-top:4px" aria-label="Voir le justificatif de ${esc(f.l)}" onclick="openDoc('${dj.id}')">Voir</button>`:`<button class="chip" style="margin-top:4px" aria-label="Ajouter un justificatif à ${esc(f.l)}" onclick="fAttachAsk(${i})">＋ 📎</button>`}</span><span style="white-space:nowrap"><b>${e(f.m)}</b> <button class="chip" aria-label="Supprimer la dépense ${esc(f.l)}" onclick="fSuppr(${i})">✕</button></span></div>`; }).join("") : `<p class="meta">Aucune dépense pour l'instant.</p>`; fxPick(); fxStatus(); }
 async function fShare(){ if(!frais.length){toast("Aucune dépense.");return;} const e=v=>v.toFixed(2).replace(".",",")+" €";
   const t="Récapitulatif des frais partagés\n"+frais.map(f=>`- ${f.d} : ${f.l}, ${e(f.m)}, payé par ${f.p===1?"moi":"toi"} (partage ${f.s}/${100-f.s})`).join("\n")+"\n"+x_bal.textContent.replace("L'autre parent vous doit","Solde : tu me dois").replace("Vous devez","Solde : je te dois").replace(" à l'autre parent","");
   try{ navigator.share?await navigator.share({text:t}):await navigator.clipboard.writeText(t);}catch(err){} toast("Récapitulatif copié."); }
+/* --- Partager les frais avec l'autre parent (mise à jour 29) ---
+   Les dépenses choisies sont placées après le « # » du lien (app.html#frais=…) : un navigateur n'envoie jamais cette partie au serveur.
+   Jamais dans le lien : justificatifs (photos, PDF), noms choisis, reste de l'appli. Chaque dépense a un numéro caché (champ k,
+   6 caractères tirés au hasard) pour ne jamais être comptée deux fois quand les parents s'envoient leurs liens.
+   Contenu : un texte, compressé « deflate-raw » si le navigateur le permet, en base64url ; préfixe « 1 » compressé, « 0 » non compressé.
+   Ligne 1 : date du partage (jours depuis le 01/01/2020, base 36). Puis une ligne par dépense, champs séparés par une tabulation :
+   numéro · date de la dépense (jours, base 36) · montant (centimes, base 36) · payé par (1 = celui qui partage, 2 = l'autre) · sa part en % · intitulé.
+   Chez celui qui reçoit, tout passe à son point de vue (payé par et part inversés) ; la dépense est marquée o:1 (« reçue de l'autre parent »). */
+const FX_MAX=150, FX_QR=900, FX_T0=Date.UTC(2020,0,1);
+let FSH={}, FXR=null, FXS=null; /* FSH : dernier partage et dernière réception (enregistré) ; FXR : lien reçu affiché ; FXS : choix en cours */
+const fxEur=v=>v.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const fxDay=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-FX_T0)/DAY);
+const fxDate=n=>{ const x=new Date(FX_T0+n*DAY); return new Date(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate(),12); };
+const fxClean=s=>String(s||"").replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g," ").replace(/\s+/g," ").trim().slice(0,120);
+function fxKey(){ const a=crypto.getRandomValues(new Uint8Array(6)); return Array.from(a,b=>"0123456789abcdefghijklmnopqrstuvwxyz"[b%36]).join(""); }
+function fKeys(){ const seen=new Set(); frais.forEach(f=>{ if(!f.k||!/^[0-9a-z]{6}$/.test(f.k)||seen.has(f.k)) f.k=fxKey(); seen.add(f.k); }); }
+function fSort(){ frais=frais.map((f,i)=>({f,i,t:(dzDate(f.d)||new Date(0)).getTime()})).sort((a,b)=>b.t-a.t||a.i-b.i).map(x=>x.f); }
+const b64u=u=>{ let s=""; for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+const ub64u=s=>{ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; const b=atob(s); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
+async function fxZip(u){ const cs=new CompressionStream("deflate-raw"), w=cs.writable.getWriter(); w.write(u); w.close(); return new Uint8Array(await new Response(cs.readable).arrayBuffer()); }
+async function fxUnzip(u,cap){ /* refuse tout ce qui dépasse cap octets une fois décompressé */
+  const ds=new DecompressionStream("deflate-raw"), w=ds.writable.getWriter(); w.write(u).catch(()=>{}); w.close().catch(()=>{});
+  const r=ds.readable.getReader(), parts=[]; let n=0;
+  for(;;){ const {done,value}=await r.read(); if(done) break; n+=value.length; if(n>cap){ try{ r.cancel(); }catch(e){} return null; } parts.push(value); }
+  const o=new Uint8Array(n); let p=0; parts.forEach(x=>{ o.set(x,p); p+=x.length; }); return o; }
+function fxText(list){ return [fxDay(new Date()).toString(36)].concat(list.map(f=>[f.k,fxDay(dzDate(f.d)||new Date()).toString(36),Math.round(f.m*100).toString(36),f.p,f.s,fxClean(f.l)].join("\t"))).join("\n"); }
+async function fxEncode(list){ const u=enc.encode(fxText(list)); if(window.CompressionStream){ try{ return "1"+b64u(await fxZip(u)); }catch(e){} } return "0"+b64u(u); }
+async function fxDecode(x){ /* lit un lien reçu ; tout ce qui n'est pas attendu est refusé */
+  const m=String(x||"").trim().match(/frais=([01])([0-9A-Za-z_\-]{4,30000})(?![0-9A-Za-z_\-])/); if(!m) return {err:"bad"};
+  let u; try{ u=ub64u(m[2]); if(m[1]==="1"){ if(!window.DecompressionStream) return {err:"old"}; u=await fxUnzip(u,60000); } }catch(e){ return {err:"bad"}; }
+  if(!u||u.length>60000) return {err:"bad"};
+  let txt; try{ txt=new TextDecoder("utf-8",{fatal:true}).decode(u); }catch(e){ return {err:"bad"}; }
+  const L=txt.split("\n"); if(!/^[0-9a-z]{1,4}$/.test(L[0])) return {err:"bad"}; const t=parseInt(L[0],36); if(t>40000) return {err:"bad"};
+  const rows=L.slice(1); if(!rows.length||rows.length>FX_MAX) return {err:"bad"};
+  const out=[], ks=new Set();
+  for(const r of rows){ const c=r.split("\t"); if(c.length!==6) return {err:"bad"}; const [k,d,mt,p,s,l]=c;
+    if(!/^[0-9a-z]{6}$/.test(k)||!/^[0-9a-z]{1,4}$/.test(d)||!/^[0-9a-z]{1,5}$/.test(mt)||!/^[12]$/.test(p)||!/^(100|[1-9]?\d)$/.test(s)) return {err:"bad"};
+    const dn=parseInt(d,36), cents=parseInt(mt,36), lab=fxClean(l); if(dn>40000||!(cents>0)||cents>1e7||!lab) return {err:"bad"};
+    if(ks.has(k)) continue; ks.add(k);
+    out.push({k,d:fxDate(dn).toLocaleDateString("fr-FR"),l:lab,m:cents/100,p:3-(+p),s:100-(+s),o:1}); }
+  return {t:iso(fxDate(t)),l:out}; }
+function fxBal(list){ let b=0; list.forEach(f=>{ const mine=f.m*f.s/100; b+=f.p===1?f.m-mine:-mine; }); return b; }
+const fxBalTxt=b=>Math.abs(b)<0.01?"les comptes sont équilibrés":b>0?`l'autre parent vous doit ${fxEur(b)}`:`vous devez ${fxEur(-b)} à l'autre parent`;
+const fxPl=(n,a,b)=>n>1?b:a;
+/* --- Côté envoi : période, choix une par une, lien et QR code --- */
+function fxInit(){ fKeys(); const sh=new Set(FSH.ks||[]), un=frais.filter(f=>!f.o&&!sh.has(f.k)), ds=x=>x.map(f=>dzDate(f.d)).filter(Boolean);
+  const dd=ds(FSH.d&&un.length?un:frais), all=ds(frais), t=new Date(), last=all.length?new Date(Math.max(...all)):t; /* depuis la plus ancienne dépense pas encore partagée ; sinon tout */
+  FXS={du:dd.length?iso(new Date(Math.min(...dd))):iso(t),au:iso(last>t?last:t),on:{}}; frais.forEach(f=>FXS.on[f.k]=!f.o); }
+function fxList(){ const a=FXS.du?D(FXS.du):null, b=FXS.au?D(FXS.au):null; return frais.filter(f=>{ const d=dzDate(f.d); return !!d&&(!a||d>=a)&&(!b||d<=b); }); }
+function fxPick(){ const el=document.getElementById("fx_pick"); if(!el) return;
+  if(!frais.length){ el.innerHTML=`<p class="meta" style="margin:8px 0 0">Ajoutez d'abord une dépense.</p>`; document.getElementById("fx_out").innerHTML=""; return; }
+  if(!FXS) fxInit(); const L=fxList();
+  el.innerHTML=`<label style="margin-top:10px">Période <em>— selon la date des dépenses</em></label><div class="two"><input type="date" id="fx_du" value="${FXS.du}" aria-label="Du" onchange="FXS.du=this.value;fxPick()"><input type="date" id="fx_au" value="${FXS.au}" aria-label="Au" onchange="FXS.au=this.value;fxPick()"></div>
+    <p style="margin:10px 0 0"><b id="fx_n" aria-live="polite"></b></p>
+    <div>${L.length?L.map(f=>`<label class="ck" for="fx_${f.k}"><input type="checkbox" id="fx_${f.k}" ${FXS.on[f.k]?"checked":""} onchange="FXS.on['${f.k}']=this.checked;fxCount()"><span>${esc(f.l)} · ${fxEur(f.m)}<br><span class="meta">${f.d} · payé par ${f.p===1?"moi":"l'autre parent"}${f.o?" · reçue de l'autre parent":""}</span></span></label>`).join(""):`<p class="meta">Aucune dépense dans cette période.</p>`}</div>
+    <div class="actions"><button class="btn main" onclick="fxMake()">${document.getElementById("fx_url")?"↺ Refaire le lien":"Créer le lien et le QR code"}</button></div>`;
+  fxCount(); }
+function fxCount(){ const el=document.getElementById("fx_n"); if(!el) return; const n=fxList().filter(f=>FXS.on[f.k]).length;
+  el.textContent=n?`${n} ${fxPl(n,"dépense choisie","dépenses choisies")}${n>FX_MAX?` : ${FX_MAX} au plus par lien, réduisez la période`:""}`:"Aucune dépense choisie"; }
+async function fxMake(){ const L=fxList().filter(f=>FXS.on[f.k]);
+  if(!L.length){ toast("Cochez au moins une dépense."); return; }
+  if(L.length>FX_MAX){ toast(`${FX_MAX} dépenses au plus par lien : réduisez la période.`); return; }
+  const url=SH_URL+"#frais="+await fxEncode(L), qr=url.length<=FX_QR, box=document.getElementById("fx_out");
+  box.innerHTML=`${qr?`<div class="qrbox" id="fx_qr" role="img" aria-label="QR code du lien vers vos dépenses"></div><p class="meta" style="text-align:center;margin:0 0 8px">À scanner avec l'appareil photo de l'autre téléphone.</p>`:`<div class="tip">Trop de dépenses pour un QR code lisible : envoyez le lien, il fonctionne.</div>`}
+    <label for="fx_url">Le lien <em>— ${L.length} ${fxPl(L.length,"dépense","dépenses")}</em></label><input id="fx_url" readonly value="${esc(url)}" onclick="this.select()">
+    <div class="actions"><button class="btn main" onclick="fxSend()">📤 Envoyer le lien</button><button class="btn ghost" onclick="fxCopy()">Copier</button></div>
+    <div class="tip">Les intitulés partent tels que vous les avez écrits. Toute personne qui reçoit ce lien les voit : envoyez-le seulement à l'autre parent.</div>
+    <div class="tip">Vous subissez des violences, ou une ordonnance de protection vous concerne ? Avant de partager quoi que ce soit, parlez-en à votre avocat ou appelez le 3919 (gratuit, anonyme, 24 h/24).</div>`;
+  FSH.d=iso(new Date()); FSH.n=L.length; FSH.ks=Array.from(new Set((FSH.ks||[]).concat(L.map(f=>f.k)))).slice(-3000); scheduleSave(); fxStatus(); fxPick();
+  stat("partage-frais","Lien de frais créé",true);
+  if(qr){ try{ await loadQR(); const q=qrcode(0,"M"); q.addData(url); q.make(); document.getElementById("fx_qr").innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true}); }
+    catch(e){ const b=document.getElementById("fx_qr"); if(b){ b.style.display="none"; b.insertAdjacentHTML("afterend",`<p class="meta" style="text-align:center">Le QR code n'a pas pu être fabriqué hors connexion. Le lien fonctionne : envoyez-le.</p>`); } } } }
+async function fxSend(){ const url=document.getElementById("fx_url").value;
+  if(navigator.share){ try{ await navigator.share({title:"Frais partagés",text:"Voici nos dépenses pour les enfants (appli gratuite Entre Deux Toits, sans compte) :",url}); toast("Lien partagé."); return; }catch(e){ if(e&&e.name==="AbortError"){ toast("Partage annulé : rien n'a été envoyé."); return; } } }
+  fxCopy(); }
+async function fxCopy(){ const el=document.getElementById("fx_url");
+  try{ await navigator.clipboard.writeText(el.value); toast("Lien copié. Collez-le dans un SMS, WhatsApp ou un mail."); }
+  catch(e){ el.select(); try{ document.execCommand("copy"); toast("Lien copié."); }catch(e2){ toast("Sélectionnez le lien et copiez-le."); } } }
+function fxStatus(){ const el=document.getElementById("fx_st"); if(!el) return; const l=[], sh=new Set(FSH.ks||[]);
+  if(FSH.d){ const nw=frais.filter(f=>!f.o&&!sh.has(f.k)).length;
+    l.push(`Dernier lien partagé le ${shFr(FSH.d)} (${FSH.n} ${fxPl(FSH.n,"dépense","dépenses")}).`+(nw?` <b>${nw} ${fxPl(nw,"dépense ajoutée","dépenses ajoutées")} depuis : pensez à renvoyer un lien.</b>`:"")); }
+  if(FSH.rcv) l.push(`Dernières dépenses reçues de l'autre parent : partagées le ${shFr(FSH.rcv)}, ajoutées le ${shFr(FSH.rcvd||FSH.rcv)}.`);
+  el.innerHTML=l.join("<br>"); }
+/* --- Côté réception : rien n'est enregistré sans « Ajouter » --- */
+async function fxOpen(x){ goTab("outils"); const p=await fxDecode(x);
+  if(p.err){ oRaw(`<div class="hero" style="border-left:6px solid var(--frais)"><h2>💶 Frais reçus</h2><p>${p.err==="old"?"Votre navigateur est trop ancien pour lire ce lien.":"Ce lien est incomplet ou abîmé."}</p></div><div class="card"><p>${p.err==="old"?"Mettez à jour votre téléphone ou votre navigateur, puis rouvrez le lien.":"Demandez à l'autre parent de vous le renvoyer, ou copiez-le en entier (il est long : c'est normal)."}</p><p style="text-align:center;margin:4px 0 0"><button class="back" onclick="oHome()">Fermer</button></p></div>`); return; }
+  fKeys(); const mine=new Map(frais.map(f=>[f.k,f]));
+  p.l.forEach(r=>{ const e=mine.get(r.k);
+    if(e){ const same=e.l===r.l&&Math.abs(e.m-r.m)<.005&&e.p===r.p&&e.s===r.s&&e.d===r.d; r.st=(e.o&&!same)?"modif":"deja"; r.on=r.st==="modif"; return; }
+    const rd=dzDate(r.d), near=frais.find(f=>Math.abs(f.m-r.m)<.005 && Math.abs((dzDate(f.d)||new Date(0))-rd)<=7*DAY);
+    if(near){ r.st="proche"; r.near=near; r.on=false; } else { r.st="new"; r.on=true; } });
+  FXR=p; fxRecv(); }
+function fxRecv(){ const {t,l}=FXR, ds=l.map(r=>dzDate(r.d)), a=new Date(Math.min(...ds)), z=new Date(Math.max(...ds)), vieux=FSH.rcv&&t<FSH.rcv, fd=d=>d.toLocaleDateString("fr-FR");
+  const ST={new:"Nouvelle",deja:"Déjà dans vos frais",modif:"Modifiée par l'autre parent : votre copie sera mise à jour",proche:"Ressemble à une dépense déjà notée"};
+  const row=(r,i)=>{ const info=`${esc(r.l)} · ${fxEur(r.m)}<br><span class="meta">${r.d} · payé par ${r.p===1?"vous":"l'autre parent"} · ${r.s}/${100-r.s}</span><br><span class="meta"><b>${ST[r.st]}</b>${r.st==="proche"?` : «\u00a0${esc(r.near.l)}\u00a0», ${fxEur(r.near.m)}, le ${r.near.d}`:""}</span>`;
+    return r.st==="deja"?`<div class="exp" style="display:block">${info}</div>`:`<label class="ck" for="fr_${i}"><input type="checkbox" id="fr_${i}" ${r.on?"checked":""} onchange="FXR.l[${i}].on=this.checked;fxRecvSum()"><span>${info}</span></label>`; };
+  oRaw(`<div class="hero" style="border-left:6px solid var(--frais)"><h2>💶 Frais reçus</h2><p>Partagés le ${shFr(t)}. Rien n'est enregistré tant que vous ne le décidez pas.</p></div>
+  ${vieux?`<div class="tip">Ce lien date du ${shFr(t)} : il est plus ancien que les dépenses reçues le ${shFr(FSH.rcv)}, déjà ajoutées à votre appli.</div>`:""}
+  <div class="card">
+    <p style="margin:0 0 6px">${l.length} ${fxPl(l.length,"dépense","dépenses")}${l.length>1?` du ${fd(a)} au ${fd(z)}`:` du ${fd(a)}`}. D'après ${fxPl(l.length,"cette dépense","ces dépenses")}, ${fxBalTxt(fxBal(l))}.</p>
+    ${l.map(row).join("")}
+    <p class="bal" id="fr_bal" aria-live="polite" style="margin-top:10px"></p>
+    <div class="actions"><button class="btn main" onclick="fxMerge()">Ajouter les dépenses cochées à mes frais</button></div>
+    <p style="text-align:center;margin:4px 0 0"><button class="back" onclick="FXR=null;oHome()">Fermer sans rien enregistrer</button></p>
+    <p class="meta">Les dépenses déjà notées ne sont jamais ajoutées deux fois. Une dépense supprimée chez l'autre parent n'est pas supprimée chez vous : supprimez-la vous-même si besoin. Les justificatifs ne sont pas dans le lien : demandez-les si besoin.</p>
+    <p class="meta">Ce bilan sert à s'organiser. S'il existe un jugement ou une convention homologuée qui prévoit le partage des frais, c'est ce document qui fait foi (art. 371-2 et 373-2-2 C. civ.).</p>
+  </div>`); fxRecvSum(); }
+function fxRecvSum(){ const el=document.getElementById("fr_bal"); if(!el) return; const add=FXR.l.filter(r=>r.on&&r.st!=="deja"), ks=new Set(add.map(r=>r.k));
+  if(!add.length){ el.textContent=`Aucune dépense cochée. Votre bilan reste : ${fxBalTxt(fBal())}.`; return; }
+  const b=fxBal(frais.filter(f=>!ks.has(f.k)).concat(add));
+  el.textContent=`Si vous ajoutez ${fxPl(add.length,"cette dépense","ces "+add.length+" dépenses")}, votre bilan devient : ${fxBalTxt(b)}.`; }
+function fxMerge(){ if(!FXR||demoNo()) return; const add=FXR.l.filter(r=>r.on&&r.st!=="deja"); if(!add.length){ toast("Cochez au moins une dépense."); return; }
+  let n=0, u=0; add.forEach(r=>{ const it={k:r.k,d:r.d,l:r.l,m:r.m,p:r.p,s:r.s,o:1}, i=frais.findIndex(f=>f.k===r.k);
+    if(i>=0){ if(frais[i].j) it.j=frais[i].j; frais[i]=it; u++; } else { frais.push(it); n++; } });
+  fSort(); FSH.rcv=FXR.t; FSH.rcvd=iso(new Date()); FXR=null; FXS=null; saveNow(); oOpen("frais");
+  toast([n?`${n} ${fxPl(n,"dépense ajoutée","dépenses ajoutées")}`:"",u?`${u} ${fxPl(u,"dépense mise à jour","dépenses mises à jour")}`:""].filter(Boolean).join(", ")+" dans vos frais."); }
+/* --- Liens reçus (calendrier ou frais) --- */
+const LN_RE=/^#(cal|frais)=/;
+function lnOpen(x){ if(/frais=/.test(x)) fxOpen(x); else shOpen(x); }
+function lnPaste(id){ const v=(document.getElementById(id).value||"").trim(); if(!/(cal|frais)=/.test(v)){ toast("Collez le lien complet : il contient « #cal= » ou « #frais= »."); return; } lnOpen(v); }
 
 /* --- Fiche enfant --- */
 const FICHE=[["Prénom et NOM",""],["Date de naissance",""],["Médecin traitant",""],["Allergies",""],["Traitement en cours",""],["École et classe",""],["Enseignant·e",""],["Activités (jour, heure, lieu)",""],["Taille vêtements / pointure",""],["Personnes à contacter",""],["Ce qui le ou la rassure (doudou, rituels…)",""]];
@@ -2107,9 +2243,9 @@ async function unseal(box,key){ const pt=await crypto.subtle.decrypt({name:"AES-
 const wrap = async o => META.prot ? await seal(o,KEY) : o;
 const unwrap = async o => (o && o.ct && o.iv) ? await unseal(o,KEY) : o;
 
-function snapshot(){ return {ME,G,PEN,frais,journal,brouillons,dDone,FV,tv,CV,DZ,DOCS:DOCS.map(d=>({id:d.id,n:d.n,t:d.t,s:d.s,d:d.d}))}; }
+function snapshot(){ return {ME,G,PEN,frais,FSH,journal,brouillons,dDone,FV,tv,CV,DZ,DOCS:DOCS.map(d=>({id:d.id,n:d.n,t:d.t,s:d.s,d:d.d}))}; }
 function restore(s){ if(!s) return; Object.assign(ME,s.ME||{}); Object.assign(G,s.G||{});
-  PEN=Object.assign({r:"",m:"",ifp:false,rv:"",l:[]},s.PEN||{}); frais=s.frais||[]; journal=s.journal||[]; brouillons=s.brouillons||[]; dDone=s.dDone||{}; FV=s.FV||FV; tv=s.tv||"tu"; DOCS=s.DOCS||[]; CV=s.CV||{}; DZ=Object.assign({dest:"juge"},s.DZ||{}); }
+  PEN=Object.assign({r:"",m:"",ifp:false,rv:"",l:[]},s.PEN||{}); frais=s.frais||[]; FSH=s.FSH||{}; fKeys(); journal=s.journal||[]; brouillons=s.brouillons||[]; dDone=s.dDone||{}; FV=s.FV||FV; tv=s.tv||"tu"; DOCS=s.DOCS||[]; CV=s.CV||{}; DZ=Object.assign({dest:"juge"},s.DZ||{}); }
 let saveT=null;
 function scheduleSave(){ clearTimeout(saveT); saveT=setTimeout(saveNow,400); }
 async function saveNow(){ if(META.prot && !KEY) return; await kvSet("state", await wrap(snapshot())); }
@@ -2431,8 +2567,9 @@ function legal(){ const d=document.createElement("div"); d.className="lock"; d.s
   <h3 class="sub">Éditeur</h3><p>2A FORMATION, entreprise individuelle d'Alexandre BIGOT, 2885 route de Saint-Papoul, 11400 Castelnaudary. SIRET 897 695 235 00019. Directeur de la publication : Alexandre BIGOT. Téléphone : 04 34 23 25 94. Contact : 2aa.formation@gmail.com. Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone : +1 877 448 4820.</p>
   <h3 class="sub">Vos données restent sur votre téléphone</h3><p>Pas de compte, pas de cookie, pas de publicité : aucune de vos données n'est envoyée à un serveur. Ce que vous saisissez (messages, calendrier, frais, fiche enfant, documents) est enregistré uniquement sur votre téléphone. Avec un code, ces données sont chiffrées. L'éditeur n'y a jamais accès.</p>
   <h3 class="sub">Partage du calendrier</h3><p>Si vous partagez votre calendrier de garde, le lien et le QR code sont fabriqués sur votre téléphone. Ils contiennent le rythme, la zone de vacances et les jours modifiés à venir, sans prénom ni adresse. Cette partie du lien (après le signe #) n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent. Le QR code est fabriqué par la bibliothèque libre qrcode-generator (Kazuhiko Arase, licence MIT), hébergée avec l'appli.</p>
+  <h3 class="sub">Partage des frais</h3><p>Si vous partagez vos frais, le lien et le QR code sont aussi fabriqués sur votre téléphone. Ils contiennent, pour chaque dépense choisie, l'intitulé tel que vous l'avez écrit, le montant, la date, qui a payé et le partage, avec un numéro qui évite de la compter deux fois. Jamais les justificatifs (photos, PDF). Comme pour le calendrier, cette partie du lien n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent.</p>
   <h3 class="sub">Vos recherches restent sur votre téléphone</h3><p>L\'annuaire des contacts et la liste des communes sont intégrés à l\'appli : la recherche des contacts proches se fait sur votre téléphone, sans connexion. Les messages que vous envoyez passent par l\'application de votre choix (SMS, WhatsApp, mail), qui a ses propres règles.</p>
-  <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de deux outils (création du PDF « Mon dossier », création d'un lien de calendrier), sans jamais leur contenu, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
+  <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de trois outils (création du PDF « Mon dossier », création d'un lien de calendrier, création d'un lien de frais), sans jamais leur contenu, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
   <h3 class="sub">Ce que voient l'hébergeur et l'outil de mesure</h3><p>Comme pour tout site, votre navigateur transmet votre adresse IP quand il charge l'appli. L'hébergeur GitHub peut la conserver dans ses journaux pour la sécurité du service. GoatCounter ne l'utilise que quelques heures, en mémoire, pour ne pas compter deux fois la même visite, puis l'oublie. Une fois l'appli installée, elle fonctionne sans connexion.</p>
   <h3 class="sub">Vos droits</h3><p>Pour toute question sur vos données : 2aa.formation@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
   <h3 class="sub">Accessibilité</h3><p>La taille du texte et la version facile à lire des fiches se règlent dans Accueil › Accessibilité et taille du texte. Notre démarche, ce qui est en place et ce qui ne l'est pas encore : <a href="accessibilite.html" target="_blank" rel="noopener">déclaration d'accessibilité</a>.</p>
@@ -2501,7 +2638,7 @@ function demoLoad(){ const t=new Date(), j=n=>new Date(t.getFullYear(),t.getMont
   let ven=j(0); while(ven.getDay()!==5) ven=new Date(ven.getTime()-DAY); const r=new Date(t.getTime()+10*DAY);
   Object.assign(ME,{prenom:"Camille",cp:"69003",ville:"Lyon",lat:45.7597,lon:4.8422,enf:"Léa et Tom",horsZone:false,bk:iso(t),bkRef:iso(t)});
   Object.assign(G,{p1:"Moi",p2:"Sam",r:"alt",j:"5",z:"A",d:iso(ven),w:"1",v:"1",pv:"moitie",ev:"quinzaine",cl:"2",cy:"",ex:{[iso(new Date(t.getTime()+12*DAY))]:1},fm:"",fp:"",an:[{d:iso(new Date(t.getTime()+19*DAY)).slice(5),r:"p1",n:"Léa"}]});
-  frais=[{l:"Cantine du mois",d:fdj(1),p:1,s:50,m:84.6},{l:"Licence de judo de Tom",d:fdj(15),p:2,s:50,m:120},{l:"Lunettes de Léa (reste à charge)",d:fdj(28),p:1,s:50,m:60}];
+  frais=[{l:"Cantine du mois",d:fdj(1),p:1,s:50,m:84.6},{l:"Sortie scolaire au musée",d:fdj(6),p:2,s:50,m:12,o:1},{l:"Licence de judo de Tom",d:fdj(15),p:2,s:50,m:120},{l:"Lunettes de Léa (reste à charge)",d:fdj(28),p:1,s:50,m:60}]; FSH={}; fKeys();
   journal=[{d:fdt(2,18),th:"🎒 École",t:"Bonjour,\nLa réunion parents-professeurs de Léa a lieu jeudi à 18 h. Peux-tu me dire si tu viens ?\nMerci."},{d:fdt(9,20),th:"🔁 Passage",t:"Bonjour,\nJ'ai mis dans le sac de Tom : son kimono et ses chaussons. Peux-tu me rendre son manteau au prochain passage ?\nMerci."}];
   brouillons=[{h:"",d:fdt(1,22),t:"Tu oublies TOUJOURS le carnet de liaison !!!"}];
   dDone={desaccord:[0,1]};
@@ -2516,7 +2653,7 @@ function demoQuit(){ location.replace(location.pathname); }
 window.addEventListener("hashchange",()=>{ if(location.hash==="#demo") location.reload(); });
 
 /* ================= DÉMARRAGE ================= */
-async function startApp(){ aRender(); oHome(); dHome(); renderThemes(); modele(0); linkLabels(); if(SH_IN){ const x=SH_IN; SH_IN=null; shOpen(x); } }
+async function startApp(){ aRender(); oHome(); dHome(); renderThemes(); modele(0); linkLabels(); if(SH_IN){ const x=SH_IN; SH_IN=null; lnOpen(x); } }
 const DEMO_IN=(()=>{ try{ if(location.hash==="#demo"){ history.replaceState(null,"",location.pathname+location.search); return true; } }catch(e){} return false; })();
 (async()=>{ try{ const ts=await kvGet("ts"); if(ts) applyTS(ts); }catch(e){} try{ if(await kvGet("falc")) FALC_DEF=FALC_ON=true; }catch(e){}
   if(DEMO_IN) demoStart(); else { const m=await kvGet("meta"); if(m) META=m;
