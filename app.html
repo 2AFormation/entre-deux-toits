@@ -124,13 +124,28 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .alert{border-left:4px solid #c92a2a;background:#fff0f0;color:#5c1010;border-radius:8px;padding:10px;margin-bottom:12px;font-size:calc(13.5px*var(--ts))}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert{background:#3a1717;color:#ffd6d6}}
 .verif{font-size:calc(13px*var(--ts));color:var(--warn);margin-top:10px}
+/* Versions faciles à lire (mise à jour 28) */
+.ftag{display:table;margin-top:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--brand);color:var(--brand);font-size:calc(12px*var(--ts));font-weight:600}
+.falcsw{display:flex;gap:8px;margin:0 0 12px}
+.falcsw button{flex:1;min-height:44px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--phone);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.falcsw button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.falc{font-size:calc(18px*var(--ts));line-height:1.5}
+.falc .hero p,.falc .step summary{font-size:calc(18px*var(--ts))}
+.falc .step .body{padding-left:14px;text-align:left}
+.falc .step .body p,.falc .alert p{margin:0 0 6px}
+.falc .step .body ul{padding-left:22px}
+.falc .step .body li{margin-bottom:4px}
+.falc .alert,.falc .sos{font-size:calc(17px*var(--ts))}
+.falc .loi{font-size:calc(16px*var(--ts));color:var(--soft);margin:10px 0 8px !important}
+.falc .verif{font-size:calc(16px*var(--ts))}
+.fmots dl{margin:0}.fmots dt{font-weight:700;margin-top:8px}.fmots dd{margin:0}
 .conv label{margin-top:12px}
 .lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
 .lockbox{background:var(--phone);border-radius:20px;padding:22px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.15)}
 .lockbox h2{margin:10px 0 4px}.lockbox p{color:var(--soft)}
 .tts{border:1px solid var(--line);background:none;color:var(--brand);border-radius:999px;padding:5px 12px;font-size:calc(13px*var(--ts));cursor:pointer;margin:0 6px 8px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.big .two{grid-template-columns:1fr} /* texte à 130 % ou 150 % : une seule colonne (mise à jour 27) */
+.bigtxt .two{grid-template-columns:1fr} /* texte à 130 % ou 150 % : une seule colonne (mise à jour 27 ; classe renommée « bigtxt » à la mise à jour 28 : « big » est déjà le nom des cartes de l'accueil) */
 .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:calc(14px*var(--ts));margin:9px 0;cursor:pointer}
 .ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
@@ -652,7 +667,7 @@ const PIECES = `<ul><li>une copie de votre pièce d'identité ;</li><li>les acte
 const PATHS = {
   accord:{i:"🤝",c:"var(--ok)",t:"Nous sommes d'accord",s:"Écrire une convention parentale et la faire valider par le juge",steps:[
     ["Se mettre d'accord sur les points clés",`<p>Résidence des enfants, temps chez chacun, vacances, trajets, pension, partage des frais, façon de communiquer.</p><button class="lnk" style="border:0;cursor:pointer" onclick="dOpen('convention')">✍️ Préparer notre convention</button>`],
-    ["Rédiger et signer la convention",`<p>Les deux parents la datent et la signent. Chacun garde un exemplaire.</p><p>Tant qu'elle n'est pas homologuée par le juge, elle n'est pas exécutoire : si l'un de vous ne la respecte pas, l'autre ne peut pas la faire appliquer (par exemple par un commissaire de justice).</p><p>Pour la pension seulement, des parents qui ne sont pas mariés peuvent aussi demander ensemble à la CAF ou à la MSA de donner force exécutoire à leur accord, si aucun jugement n'a déjà fixé la pension et si son montant atteint un minimum.</p><p class="meta">Art. 373-2-7 et 373-2-2 C. civ. · art. L. 582-2 CSS</p>${lk("titre")}`],
+    ["Rédiger et signer la convention",`<p>Les deux parents la datent et la signent. Chacun garde un exemplaire.</p><p>Tant qu'elle n'est pas homologuée par le juge, elle n'est pas exécutoire : si l'un de vous ne la respecte pas, l'autre ne peut pas la faire appliquer (par exemple par un commissaire de justice).</p><p>Pour la pension seulement, des parents qui étaient en couple sans être mariés (union libre ou Pacs) peuvent aussi demander ensemble à la CAF ou à la MSA de donner force exécutoire à leur accord, si aucun jugement n'a déjà fixé la pension et si son montant atteint un minimum.</p><p class="meta">Art. 373-2-7 et 373-2-2 C. civ. · art. L. 582-2 CSS</p>${lk("titre")}`],
     ["Remplir la demande conjointe d'homologation",`<p>Il s'agit du formulaire Cerfa n° 16139. Il est signé par les deux parents et accompagné de la convention.</p>${lk("c16139")}`],
     ["Rassembler les pièces",PIECES],
     ["Envoyer le dossier au tribunal",`<p>Au greffe du juge aux affaires familiales (JAF) du tribunal judiciaire du lieu où vit l'un ou l'autre parent, au choix.</p><p>Pas besoin d'avocat. La démarche est gratuite : la contribution de 50 € n'est pas due pour une demande d'homologation.</p><p class="meta">Art. 1070 CPC · art. 1635 bis Q, III, 8° CGI</p>`],
@@ -686,7 +701,7 @@ const FICHES = {
     ["L'aide juridictionnelle",`<p>Plafonds 2026 pour une personne seule (revenu fiscal de référence) : prise en charge totale jusqu'à 12 957 €, partielle jusqu'à 19 433 €. Les plafonds augmentent avec le nombre de personnes du foyer.</p><p>Demande en ligne ou par formulaire Cerfa n° 16146.</p>${lk("aj")}`]
   ]},
   couts:{i:"🧾",c:"#5f3dc4",t:"Combien ça coûte ?",s:"Juge, médiation, avocat : ce qui est gratuit, ce qui est payant",steps:[
-    ["En un coup d'œil",`<ul><li><b>Gratuit</b> : faire homologuer votre convention parentale par le juge ; demander à la CAF ou à la MSA un titre exécutoire pour la pension (parents non mariés) ; le versement de la pension par la CAF ou la MSA ; demander une ordonnance de protection ; le premier entretien d'information de médiation familiale ; un conseil au Point-justice.</li><li><b>50 €</b> : demander au juge aux affaires familiales de fixer ou de modifier la résidence des enfants, le droit de visite ou la pension (sauf si vous avez l'aide juridictionnelle).</li><li><b>Selon vos revenus</b> : les séances de médiation familiale.</li><li><b>Prix libre</b> : l'avocat (obligatoire pour divorcer).</li></ul><p class="meta">Art. 1635 bis Q CGI · art. 373-2-2 C. civ. · art. L. 582-2 CSS</p>`],
+    ["En un coup d'œil",`<ul><li><b>Gratuit</b> : faire homologuer votre convention parentale par le juge ; demander à la CAF ou à la MSA un titre exécutoire pour la pension (parents qui étaient en union libre ou pacsés) ; le versement de la pension par la CAF ou la MSA ; demander une ordonnance de protection ; le premier entretien d'information de médiation familiale ; un conseil au Point-justice.</li><li><b>50 €</b> : demander au juge aux affaires familiales de fixer ou de modifier la résidence des enfants, le droit de visite ou la pension (sauf si vous avez l'aide juridictionnelle).</li><li><b>Selon vos revenus</b> : les séances de médiation familiale.</li><li><b>Prix libre</b> : l'avocat (obligatoire pour divorcer).</li></ul><p class="meta">Art. 1635 bis Q CGI · art. 373-2-2 C. civ. · art. L. 582-2 CSS</p>`],
     ["La contribution de 50 €",`<p>Elle est payée une fois par procédure, par le parent qui saisit le juge, avant d'envoyer la demande : c'est un timbre fiscal électronique. Si elle manque, le greffe vous demande de la régulariser dans un délai d'un mois.</p><p>Elle n'est pas due si vous avez l'aide juridictionnelle, pour l'homologation d'une convention parentale, ni pour une ordonnance de protection.</p><p>Pour un divorce devant le juge, c'est l'époux qui engage la procédure qui la paie. Le divorce par consentement mutuel, sans juge, n'est pas concerné.</p><p class="meta">Art. 1635 bis Q CGI</p>${lk("timbre")}`],
     ["La médiation familiale",`<p>Le premier entretien d'information est gratuit. Dans un service conventionné par la CAF, chaque parent paie ensuite par séance selon ses revenus, de 2 € à 131 € (barème national de la Cnaf). Chez un médiateur libéral, le prix est libre : demandez-le avant de commencer.</p><button class="lnk" style="border:0;cursor:pointer" onclick="goTab('outils');oOpen('contacts')">📍 Contacts près de chez moi</button>`],
     ["L'avocat",`<p>Ses honoraires sont libres. Il doit vous faire signer une convention d'honoraires qui indique leur montant ou leur mode de calcul et les frais prévus (sauf urgence ou aide juridictionnelle totale). Vous pouvez la demander avant de vous engager et comparer.</p><p>Il est obligatoire pour divorcer : pour un divorce par consentement mutuel, chaque époux a le sien, et le dépôt de la convention chez le notaire coûte 41,20 € hors taxes (d'autres frais s'ajoutent s'il y a des biens à partager). Il n'est pas obligatoire pour une demande au juge aux affaires familiales hors divorce.</p><p>Pour un premier conseil gratuit : Points-justice, <b>30 39</b>.</p><p class="meta">Art. 10 loi n° 71-1130 du 31 décembre 1971 · art. A. 444-173-1 C. com.</p>`],
@@ -694,7 +709,7 @@ const FICHES = {
   ]},
   pension:{i:"💶",c:"var(--frais)",t:"Pension alimentaire",s:"Combien, comment elle est versée, en cas d'impayé",steps:[
     ["Estimer un montant",`<p>Le ministère de la Justice propose un simulateur et un barème indicatifs : revenus du parent qui verse la pension, nombre d'enfants, temps passé chez chaque parent. Le juge n'est pas tenu de les suivre.</p>${lk("simul")}`],
-    ["Officialiser votre accord sans juge (parents non mariés)",`<p>Si vous n'avez jamais été mariés ensemble, qu'aucun jugement n'a fixé la pension et que vous êtes d'accord sur son montant, vous pouvez demander ensemble à la CAF ou à la MSA un titre exécutoire. C'est gratuit.</p><p>Les deux parents remplissent et signent le formulaire, puis l'envoient avec les justificatifs à la CAF du parent qui reçoit la pension. Le montant doit atteindre un minimum : vérifiez-le d'abord avec le simulateur.</p><p class="meta">Art. L. 582-2 CSS</p>${lk("titre")}`],
+    ["Officialiser votre accord sans juge (union libre ou Pacs)",`<p>Si vous étiez en couple sans être mariés (union libre ou Pacs), qu'aucun jugement n'a fixé la pension et que vous êtes d'accord sur son montant, vous pouvez demander ensemble à la CAF ou à la MSA un titre exécutoire. C'est gratuit.</p><p>Les deux parents remplissent et signent le formulaire, puis l'envoient avec les justificatifs à la CAF du parent qui reçoit la pension. Le montant doit atteindre un minimum : vérifiez-le d'abord avec le simulateur.</p><p class="meta">Art. L. 582-2 CSS</p>${lk("titre")}`],
     ["Le versement par la CAF ou la MSA",`<p>Quand la pension est fixée par un jugement, une convention homologuée, une convention de divorce, un acte notarié, un titre délivré par la CAF ou un accord rendu exécutoire par le greffe, l'intermédiation financière est en principe automatique : l'organisme collecte la pension chaque mois et la reverse. C'est gratuit.</p><p>Si elle n'a pas été mise en place (refus, décision ancienne), l'un ou l'autre parent peut la demander à tout moment à la CAF ou à la MSA, à condition que la pension soit fixée par l'un de ces documents.</p><p>Les deux parents peuvent la refuser ensemble ; ce refus doit figurer dans le jugement ou la convention. Il n'est pas possible si le parent qui paie a fait l'objet d'une plainte ou d'une condamnation pour violences ou menaces sur l'autre parent ou sur l'enfant, ou si une décision de justice en fait état.</p><p class="meta">Art. 373-2-2 C. civ.</p>${lk("aripa")}`],
     ["La revalorisation chaque année",`<p>La pension augmente chaque année avec les prix, à la date prévue dans le jugement ou la convention (souvent le 1<sup>er</sup> janvier ou la date anniversaire de la décision), selon l'indice de l'Insee qu'elle indique.</p><p>Si la pension passe par la CAF ou la MSA, c'est elle qui calcule le nouveau montant : vous n'avez rien à faire. Sinon, c'est au parent qui verse la pension de le calculer et de l'appliquer, sans attendre qu'on le lui demande. Il n'y a pas besoin de retourner devant le juge.</p><p>Une revalorisation oubliée peut être réclamée sur les 5 dernières années.</p><p class="meta">Art. 2224 C. civ. · service-public.gouv.fr, caf.fr</p>${lk("insee")}<button class="lnk" style="border:0;cursor:pointer" onclick="goTab('outils');oOpen('pension')">🔔 Me rappeler la date</button>`],
     ["En cas d'impayé",`<p>Signalez-le à la CAF ou à la MSA, ou appelez le <b>3238</b> (service public des pensions alimentaires, du lundi au vendredi de 9 h à 16 h 30, prix d'un appel local). Selon votre situation, l'allocation de soutien familial (ASF) peut être versée en attendant.</p><a class="lnk" href="tel:3238">📞 Appeler le 3238</a><button class="lnk" style="border:0;cursor:pointer" onclick="dOpen('probleme')">🧭 Toutes les démarches en cas d'impayé</button>`]
@@ -717,6 +732,428 @@ const FICHES = {
   convention:{i:"✍️",c:"var(--ok)",t:"Préparer notre convention",s:"Un modèle guidé à compléter ensemble",builder:true}
 };
 
+/* ================= VERSIONS FACILES À LIRE (mise à jour 28) =================
+   Écrites selon « L'information pour tous », règles européennes d'Inclusion Europe :
+   mots courants, mots difficiles expliqués, une idée par phrase, une phrase par ligne, « vous », chiffres.
+   Pas encore relues par des personnes concernées : pas de logo européen.
+   Règles de loi vérifiées sur Légifrance le 08/12/2026. Chaque règle garde son article.
+   Les parcours (accord, desaccord, violences) ont le même nombre d'étapes que la version complète
+   (les étapes cochées « C'est fait » sont communes aux deux versions).
+   Balisage : « - » liste, « ### » sous-titre, « § » ligne « La loi : … », « < » HTML tel quel, **gras**. */
+const PIECES_F = `Préparez ces papiers :
+- une copie de votre pièce d'identité,
+- l'acte de naissance des parents et des enfants. Demandez la copie intégrale. Elle doit dater de moins de 3 mois.
+- les décisions du juge déjà rendues, s'il y en a,
+- si vous demandez une pension : votre dernier avis d'impôt, vos 3 dernières fiches de paie, les papiers de vos aides et de vos dépenses fixes, un justificatif de domicile.`;
+const BTN = (js,t)=>`<button class="lnk" style="border:0;cursor:pointer" onclick="${js}">${t}</button>`;
+const FALC_VERIF = "Cette version facile à lire suit les règles européennes du facile à lire. Elle n'a pas encore été relue par des personnes en situation de handicap intellectuel. Les règles de loi ont été vérifiées le 8 décembre 2026. Pour votre situation, demandez conseil à un Point-justice ou à un avocat.";
+const M = {
+  jaf:["Juge aux affaires familiales","Le juge du tribunal qui s'occupe des familles."],
+  med:["Médiation familiale","Une rencontre entre les 2 parents et une personne neutre, le médiateur. Il aide les parents à se mettre d'accord."],
+  conv:["Convention parentale","Un texte écrit et signé par les 2 parents. Il dit comment vous vous organisez pour vos enfants."],
+  homol:["Homologuer","Valider. Le juge homologue la convention : il la rend officielle."],
+  caf:["CAF et MSA","Les caisses qui versent les aides aux familles. La MSA s'occupe des personnes qui travaillent dans l'agriculture."],
+  cerfa:["Cerfa","Le nom des formulaires officiels."],
+  interm:["Intermédiation financière","La CAF ou la MSA reçoit la pension du parent qui paie. Puis elle la verse à l'autre parent."],
+  pension:["Pension alimentaire","L'argent qu'un parent verse à l'autre pour les besoins de l'enfant."],
+  aj:["Aide juridictionnelle","L'argent de l'État qui paie tout ou une partie de vos frais de justice, si vos revenus sont modestes."],
+  timbre:["Timbre fiscal électronique","Un timbre que vous achetez sur internet pour payer les 50 euros."],
+  procureur:["Procureur de la République","Un magistrat. Il fait respecter la loi."],
+  pj:["Point-justice","Un lieu où des juristes vous conseillent gratuitement."],
+  cdj:["Commissaire de justice","Un professionnel qui fait appliquer les décisions de justice."],
+  delit:["Délit","Une faute grave, punie par la loi."]
+};
+const FALC = {
+  violences:{s:"Des solutions pour vous protéger, vous et vos enfants",
+    alert:`<div class="alert"><p><b>Vous êtes en danger maintenant ?</b></p><p>Appelez le <b>17</b>. C'est la police ou la gendarmerie.</p><p>Vous pouvez aussi appeler le <b>112</b>. C'est le numéro des urgences.</p><p>Vous ne pouvez pas parler ?</p><p>Envoyez un SMS au <b>114</b>.</p><p>Vous voulez parler à quelqu'un ?</p><p>Appelez le <b>3919</b>.</p><p>C'est gratuit.</p><p>Vous pouvez rester anonyme. Anonyme veut dire : sans donner votre nom.</p><p>On vous répond le jour et la nuit.</p><p>Un enfant est en danger ?</p><p>Appelez le <b>119</b>.</p></div>`,
+    steps:[
+    ["Vous n'avez pas à faire de médiation",`La **médiation**, c'est une rencontre entre les 2 parents et une personne neutre.
+Cette personne aide les parents à se mettre d'accord.
+Vous dites au juge qu'il y a des violences ?
+Alors le juge ne peut pas vous proposer de médiation.
+Il ne peut pas non plus vous obliger à rencontrer un médiateur.
+C'est pareil s'il y a des violences sur votre enfant.
+C'est pareil si l'autre parent a une **emprise** claire sur vous.
+Emprise veut dire : l'autre parent vous contrôle et vous empêche de décider librement.
+Vous n'avez pas à discuter d'un accord avec l'autre parent.
+§ article 373-2-10 du code civil.`],
+    ["Demander une ordonnance de protection",`Une **ordonnance de protection** est une décision du juge.
+Elle vous protège, vous et vos enfants.
+Vous pouvez la demander quand :
+- votre mari, votre femme, votre compagnon, votre compagne ou votre ex est violent avec vous,
+- et ces violences vous mettent en danger, vous ou vos enfants.
+C'est possible même si vous n'avez jamais vécu ensemble.
+Vous pouvez faire la demande sans avoir porté plainte.
+La demande est gratuite.
+Le **juge aux affaires familiales** décide.
+C'est le juge du tribunal qui s'occupe des familles.
+Le juge choisit une date pour vous écouter.
+Il écoute aussi l'autre parent.
+Vous pouvez demander à être écouté sans l'autre parent dans la salle.
+À partir du jour où il a choisi la date, le juge a 6 jours au plus pour décider.
+Le juge peut par exemple :
+- interdire à l'autre parent de vous contacter ou de vous voir,
+- interdire à l'autre parent d'aller dans certains lieux, par exemple votre travail,
+- décider qui garde le logement : en principe, c'est vous,
+- décider où vivent les enfants et quand ils voient l'autre parent,
+- vous permettre de cacher votre adresse.
+§ articles 515-9, 515-10 et 515-11 du code civil. Pour la gratuité : article 1635 bis Q du code général des impôts.
+### Le danger est très grave et immédiat ?
+Le **procureur de la République** peut demander en plus une protection immédiate.
+Le procureur est un magistrat. Il fait respecter la loi.
+Il le fait seulement si vous êtes d'accord.
+Le juge décide alors en 24 heures au plus.
+Cette protection dure jusqu'à la décision sur l'ordonnance de protection.
+§ article 515-13-1 du code civil.
+### Votre enfant est en danger ?
+Appelez le **119**.
+Vous pouvez aussi écrire au **juge des enfants**.
+Il peut décider de mesures pour protéger votre enfant.
+§ article 375 du code civil.
+${lk("viol")}`],
+    ["Garder les preuves",`Gardez tout ce qui montre les violences :
+- les messages et les mails,
+- les certificats du médecin,
+- les témoignages écrits. Un témoignage écrit s'appelle une **attestation**.
+Vous pouvez ranger ces preuves dans le coffre-fort de l'appli.
+Vous pouvez protéger le coffre-fort avec un code.
+${BTN("goTab('outils');oOpen('coffre')","🔒 Mon coffre-fort")}`],
+    ["Se faire aider",`Des personnes peuvent vous aider :
+- France Victimes : appelez le **116 006**. C'est gratuit.
+- des associations près de chez vous, par exemple le **CIDFF**. CIDFF veut dire : centre d'information sur les droits des femmes et des familles.
+- un **avocat**. Vous avez peu d'argent ? L'État peut payer tout ou une partie de votre avocat. Cela s'appelle l'**aide juridictionnelle**.
+Pendant l'ordonnance de protection, le juge peut vous accorder cette aide tout de suite.
+§ article 515-11 (7°) du code civil.
+${BTN("goTab('outils');oOpen('contacts')","📍 Contacts près de chez moi")}`]
+  ], mots:[["Médiation","Une rencontre entre les 2 parents et une personne neutre, le médiateur. Il aide les parents à se mettre d'accord."],["Emprise","L'autre parent vous contrôle et vous empêche de décider librement."],["Ordonnance de protection","Une décision du juge qui vous protège, vous et vos enfants, contre la personne violente."],M.jaf,M.procureur,["Juge des enfants","Le juge qui protège les enfants en danger."],["Attestation","Un témoignage écrit."],M.aj]},
+
+  accord:{s:"Écrire votre accord et le faire valider par le juge",steps:[
+    ["Vous mettre d'accord",`Parlez ensemble de ces points :
+- où vivent les enfants,
+- les jours chez chaque parent,
+- les vacances,
+- les trajets,
+- la pension alimentaire,
+- le partage des frais,
+- la façon de vous parler et de vous écrire.
+L'appli peut vous aider à écrire votre accord.
+${BTN("dOpen('convention')","✍️ Préparer notre convention")}`],
+    ["Écrire et signer la convention",`Votre accord écrit s'appelle une **convention parentale**.
+Les 2 parents écrivent la date et signent la convention.
+Chaque parent garde un exemplaire.
+Ensuite, le juge doit valider la convention.
+Valider la convention se dit **homologuer**.
+Tant que le juge ne l'a pas validée, personne ne peut obliger un parent à la respecter.
+### Pour la pension seulement
+Vous étiez en couple sans être mariés : en union libre ou pacsés ?
+Aucun juge n'a fixé la pension ?
+Alors vous pouvez demander ensemble à la CAF ou à la MSA de valider votre accord sur la pension.
+Le montant doit atteindre un minimum.
+§ articles 373-2-7 et 373-2-2 du code civil ; article L. 582-2 du code de la sécurité sociale.
+${lk("titre")}`],
+    ["Remplir la demande au juge",`Vous remplissez ensemble un formulaire.
+Son nom : formulaire **Cerfa** numéro 16139.
+Cerfa est le nom des formulaires officiels.
+Les 2 parents signent le formulaire.
+Vous ajoutez la convention.
+${lk("c16139")}`],
+    ["Rassembler les papiers",PIECES_F],
+    ["Envoyer le dossier au tribunal",`Envoyez le dossier au **juge aux affaires familiales**.
+C'est le juge du tribunal qui s'occupe des familles.
+Vous choisissez le tribunal : celui de chez vous ou celui de chez l'autre parent.
+Vous n'avez pas besoin d'avocat.
+C'est gratuit.
+§ article 1070 du code de procédure civile ; article 1635 bis Q du code général des impôts.`],
+    ["Après la décision",`Le juge vérifie que la convention protège bien l'intérêt de l'enfant.
+Il peut valider la convention sans vous voir.
+Il peut aussi vous demander de venir au tribunal.
+La convention validée a la même force qu'une décision du juge.
+Une pension est prévue ?
+En principe, la CAF ou la MSA reçoit la pension et vous la verse.
+Cela s'appelle l'**intermédiation financière**.
+§ articles 373-2-7 et 373-2-2 du code civil.
+${lk("aripa")}`]
+  ], mots:[M.conv,M.homol,M.pension,M.caf,M.cerfa,M.jaf,M.interm]},
+
+  desaccord:{s:"La médiation, puis la demande au juge si besoin",steps:[
+    ["Essayer la médiation familiale",`La **médiation familiale**, c'est une rencontre entre les 2 parents et une personne neutre.
+Cette personne s'appelle le **médiateur familial**.
+Il aide les parents à trouver un accord.
+En principe, ce que vous dites en médiation reste secret.
+Il y a des exceptions, par exemple pour protéger un enfant.
+Le premier rendez-vous est gratuit.
+Ensuite, le prix dépend de vos revenus.
+La médiation n'est pas obligatoire avant de demander au juge.
+Mais le juge peut vous obliger à aller à une réunion d'information avec un médiateur.
+Vous n'y allez pas sans bonne raison ? Vous pouvez payer une amende.
+Cette amende peut aller jusqu'à 10 000 euros.
+Il y a des violences ou une emprise ? Alors le juge ne peut pas vous obliger.
+§ article 373-2-10 du code civil ; articles 1071, 1533 et 1533-3 du code de procédure civile ; article 21-3 de la loi n° 95-125 du 8 février 1995.
+${BTN("dOpen('violences')","🛟 Il y a des violences")}${BTN("goTab('outils');oOpen('contacts')","📍 Contacts près de chez moi")}`],
+    ["Vous avez trouvé un accord ?",`Écrivez votre accord.
+Puis faites-le valider par le juge.
+${BTN("dOpen('accord')","🤝 Aller au parcours accord")}`],
+    ["Remplir la demande au juge",`Vous remplissez un formulaire : le **Cerfa** numéro 11530.
+Une notice explique comment le remplir : la notice numéro 50720.
+Ce formulaire sert à demander au juge de décider ou de changer :
+- qui prend les décisions pour l'enfant,
+- où vit l'enfant,
+- quand l'enfant voit l'autre parent,
+- la pension alimentaire.
+Dans le formulaire, vous écrivez :
+- qui vous êtes et qui est l'autre parent, avec vos adresses,
+- qui sont vos enfants,
+- ce que vous demandez. Soyez précis : les jours, les heures, le montant.
+- ce que vous avez essayé avant : un courrier ou une médiation, par exemple. Ou pourquoi ce n'était pas possible.
+- si vous voulez que la pension passe par la CAF ou la MSA.
+${lk("c11530")}`],
+    ["Rassembler les papiers",PIECES_F+`
+Ajoutez aussi ce qui aide à comprendre votre demande.
+Par exemple : votre planning de travail, une attestation de l'école, des messages calmes et précis.
+Le Journal de l'appli peut vous aider.`],
+    ["Envoyer la demande au tribunal",`Envoyez la demande au **juge aux affaires familiales**.
+En général, c'est le tribunal de la ville où vivent les enfants.
+Les enfants vivent autant chez chaque parent ? Alors c'est le tribunal de la ville de l'autre parent.
+Vous demandez seulement la pension, et les enfants vivent surtout chez vous ? Vous pouvez aussi choisir le tribunal de chez vous.
+Vérifiez le bon tribunal sur justice.fr.
+Vous n'avez pas besoin d'avocat.
+### Payer 50 euros
+Depuis le 1er mars 2026, vous payez 50 euros avant d'envoyer la demande.
+Vous payez avec un **timbre fiscal électronique**.
+Vous l'achetez sur le site timbres.impots.gouv.fr.
+Une France services peut vous aider à l'acheter. France services est un lieu public qui aide pour les démarches.
+Vous avez l'**aide juridictionnelle** ? Alors vous ne payez pas les 50 euros.
+Vous avez oublié de payer ? Le tribunal vous demande de payer dans un délai de 1 mois.
+Sans ce paiement, le juge n'examine pas votre demande.
+§ article 1070 du code de procédure civile ; article 1635 bis Q du code général des impôts.
+${lk("timbre")}${BTN("dOpen('couts')","🧾 Combien ça coûte ?")}`],
+    ["Préparer le rendez-vous au tribunal",`Le tribunal vous envoie une lettre avec une date et une heure.
+Cette lettre s'appelle une **convocation**.
+L'autre parent reçoit aussi une convocation.
+Venez avec vos papiers.
+Expliquez les faits simplement.
+Pensez d'abord à l'organisation des enfants.
+Votre enfant peut demander à parler au juge, s'il est assez mûr pour comprendre et donner son avis.
+Le juge doit alors l'écouter.
+§ article 388-1 du code civil.`],
+    ["Après la décision",`La décision du juge s'applique aux 2 parents.
+Vous n'êtes pas d'accord avec la décision ?
+Vous pouvez faire **appel**. Faire appel veut dire : demander à un autre tribunal de juger à nouveau.
+La décision indique le délai pour faire appel.
+Votre situation change ? Par exemple un déménagement, un nouveau travail, ou les besoins de l'enfant.
+Vous pouvez faire une nouvelle demande au juge.
+§ article 373-2-13 du code civil.`]
+  ], mots:[M.med,M.jaf,M.cerfa,M.caf,M.timbre,M.aj,["Convocation","La lettre du tribunal qui vous donne la date et l'heure du rendez-vous avec le juge."],["Appel","Demander à un autre tribunal de juger à nouveau."]]},
+
+  pension:{s:"Combien, comment la recevoir, que faire si elle n'est pas payée",steps:[
+    ["Estimer le montant",`La **pension alimentaire**, c'est l'argent qu'un parent verse à l'autre pour les besoins de l'enfant.
+Le ministère de la Justice propose un **simulateur**.
+Un simulateur est un outil sur internet qui fait le calcul.
+Il tient compte :
+- des revenus du parent qui verse la pension,
+- du nombre d'enfants,
+- du temps que l'enfant passe chez chaque parent.
+Le résultat est une indication.
+Le juge peut décider un autre montant.
+§ article 373-2-2 du code civil.
+${lk("simul")}`],
+    ["Faire valider votre accord sans juge",`Ce cas est pour vous si :
+- vous étiez en couple sans être mariés : en union libre ou pacsés,
+- aucun juge n'a fixé la pension,
+- vous êtes d'accord sur le montant.
+Alors vous pouvez demander ensemble à la CAF ou à la MSA de valider votre accord.
+C'est gratuit.
+Les 2 parents remplissent et signent le formulaire.
+Vous l'envoyez avec les justificatifs à la CAF du parent qui reçoit la pension.
+Le montant doit atteindre un minimum. Vérifiez-le d'abord avec le simulateur.
+L'accord validé a la même force qu'une décision du juge.
+§ article L. 582-2 du code de la sécurité sociale.
+${lk("titre")}`],
+    ["La CAF ou la MSA verse la pension",`Souvent, la CAF ou la MSA s'occupe de la pension.
+Chaque mois, elle reçoit l'argent du parent qui paie.
+Puis elle le verse à l'autre parent.
+Cela s'appelle l'**intermédiation financière**.
+C'est gratuit.
+C'est prévu en principe quand la pension est écrite dans :
+- une décision du juge,
+- une convention validée par le juge,
+- une convention de divorce,
+- un acte fait chez un notaire,
+- un accord validé par la CAF ou la MSA,
+- un accord signé avec vos avocats et rendu officiel par le tribunal.
+Ce n'est pas en place ? Un des 2 parents peut le demander à la CAF ou à la MSA, à tout moment.
+Les 2 parents peuvent refuser ensemble.
+Ce refus doit être écrit dans la décision ou la convention.
+Ce refus n'est pas possible si le parent qui paie a eu une plainte ou une condamnation pour violences ou menaces, sur l'autre parent ou sur l'enfant.
+§ article 373-2-2 du code civil.
+${lk("aripa")}`],
+    ["Le montant augmente chaque année",`Chaque année, la pension augmente avec les prix.
+On dit qu'elle est **revalorisée**.
+La date est écrite dans la décision ou la convention.
+Souvent, c'est le 1er janvier ou le jour anniversaire de la décision.
+La pension passe par la CAF ou la MSA ? Elle calcule le nouveau montant. Vous n'avez rien à faire.
+Sinon, le parent qui paie calcule le nouveau montant.
+Il l'applique lui-même, sans attendre qu'on le lui demande.
+Il n'y a pas besoin de retourner voir le juge.
+Le parent a oublié d'augmenter la pension ?
+Vous pouvez réclamer l'argent des 5 dernières années.
+§ article 2224 du code civil.
+${lk("insee")}${BTN("goTab('outils');oOpen('pension')","🔔 Me rappeler la date")}`],
+    ["La pension n'est pas payée",`Prévenez la CAF ou la MSA.
+Ou appelez le **3238**.
+Le 3238 répond du lundi au vendredi, de 9 heures à 16 heures 30.
+L'appel coûte le prix d'un appel local.
+En attendant, vous pouvez peut-être recevoir une aide de la CAF ou de la MSA : l'**allocation de soutien familial**.
+Cela dépend de votre situation.
+<a class="lnk" href="tel:3238">📞 Appeler le 3238</a>${BTN("dOpen('probleme')","🧭 Toutes les démarches si la pension n'est pas payée")}`]
+  ], mots:[M.pension,M.caf,["Simulateur","Un outil sur internet qui fait le calcul."],M.interm,["Notaire","Un professionnel qui écrit des actes officiels."],["Revalorisée","Augmentée chaque année, avec les prix."],["Allocation de soutien familial","Une aide de la CAF ou de la MSA, par exemple quand la pension n'est pas payée."]]},
+
+  probleme:{s:"L'enfant n'est pas remis, la pension n'est pas payée, la décision ne convient plus",
+    alert:`<div class="sos"><span><b>Vous avez peur ? Votre enfant est en danger ?</b><br>Appelez le 17 ou le 112 en urgence.<br>Appelez le 119 si un enfant est en danger.<br>Appelez le 3919 en cas de violences.</span><button onclick="dOpen('violences')">Parcours protégé</button></div>`,
+    steps:[
+    ["D'abord, gardez une trace, calmement",`Un passage n'a pas eu lieu ? La pension arrive en retard ?
+Notez ce qui s'est passé : la date, l'heure, ce qui était prévu.
+Gardez les messages.
+Souvent, un message calme règle le problème.
+Par exemple : « Le passage prévu le ………… n'a pas eu lieu. Peux-tu me dire quand tu proposes de le rattraper ? »
+Avant d'aller plus loin, demandez un conseil gratuit au **Point-justice**.
+Appelez le **30 39**.
+Un Point-justice est un lieu où des juristes vous conseillent gratuitement.
+Il vous aide à choisir : parler, faire une médiation, demander au juge ou porter plainte.
+${BTN("goTab('messages');show('ecrire')","✍️ Écrire un message calme")}${BTN("goTab('outils');oOpen('contacts')","📍 Point-justice près de chez moi")}`],
+    ["L'autre parent ne vous remet pas l'enfant",`Le juge a décidé quand l'enfant est chez vous ?
+Ou c'est écrit dans une convention validée par le juge, ou dans une convention de divorce ?
+Alors l'autre parent doit vous remettre l'enfant à ces moments-là.
+S'il refuse, c'est un **délit**. Un délit est une faute grave, punie par la loi.
+Ce délit s'appelle la **non-représentation d'enfant**.
+La peine peut aller jusqu'à 1 an de prison et 15 000 euros d'amende.
+Il n'y a pas de décision du juge, ni de convention validée ?
+En principe, ce n'est pas un délit.
+Demandez au juge aux affaires familiales de fixer l'organisation.
+Vous pouvez porter plainte au commissariat ou à la gendarmerie.
+Apportez la décision et vos preuves : les messages, les témoignages.
+Le délit recommence chaque fois que l'enfant n'est pas remis.
+### Le problème continue ?
+Le juge aux affaires familiales peut changer l'organisation.
+Il peut aussi obliger le parent à payer une somme tant qu'il ne respecte pas la décision.
+Cette somme s'appelle une **astreinte**.
+Le parent bloque la décision de façon grave ou plusieurs fois ?
+Le juge peut lui donner une amende jusqu'à 10 000 euros.
+Dans des cas rares, le procureur de la République peut demander l'aide de la police pour faire respecter la décision.
+§ article 227-5 du code pénal ; articles 373-2 et 373-2-6 du code civil.
+${lk("spnre")}`],
+    ["Votre enfant refuse d'y aller, ou vous avez peur pour lui",`Même si votre enfant refuse, vous devez en principe le remettre à l'autre parent.
+Parlez-en avec l'autre parent, ou en médiation.
+Rien ne change ?
+Le juge aux affaires familiales peut changer l'organisation.
+Il tient compte de l'âge et de la maturité de l'enfant.
+Votre enfant peut demander à parler au juge, s'il est assez mûr pour comprendre et donner son avis.
+Vous pensez que votre enfant est en danger réel et immédiat ? Par exemple à cause de violences.
+Alors ne restez pas sans aide :
+- appelez le 17 ou le 119,
+- portez plainte,
+- demandez au juge de décider en urgence.
+Une dispute entre parents ou une simple inquiétude ne suffit pas pour garder l'enfant.
+§ article 388-1 du code civil.
+${BTN("dOpen('violences')","🛟 Parcours protégé")}`],
+    ["La pension n'est pas payée",`La pension passe par la CAF ou la MSA ?
+Prévenez-la. Elle relance le parent et récupère l'argent.
+Sinon, vous pouvez demander à la CAF ou à la MSA de s'occuper de la pension : appelez le **3238**.
+Elle peut aussi récupérer l'argent non payé.
+Un **commissaire de justice** peut aussi demander l'argent directement à l'employeur ou à la banque du parent qui doit la pension.
+Cela s'appelle le **paiement direct**.
+Il récupère les mois à venir et les 6 derniers mois.
+Dans tous les cas, l'argent non payé se réclame sur 5 ans au plus.
+### Plus de 2 mois sans payer
+La pension n'est pas payée en entier pendant plus de 2 mois ?
+C'est un délit : l'**abandon de famille**.
+La peine peut aller jusqu'à 2 ans de prison et 15 000 euros d'amende.
+Vous pouvez porter plainte.
+Le parent qui ne peut plus payer ne doit pas arrêter tout seul.
+Il doit demander au juge de baisser ou d'arrêter la pension.
+§ article 227-3 du code pénal ; article 2224 du code civil ; article L. 213-4 du code des procédures civiles d'exécution.
+<a class="lnk" href="tel:3238">📞 Appeler le 3238</a>${lk("spimp")}${BTN("goTab('outils');oOpen('pension')","🧾 Noter les versements")}`],
+    ["L'organisation ne convient plus",`Un déménagement, un nouveau travail, les besoins de l'enfant changent ?
+Vous pouvez vous mettre d'accord et faire valider une nouvelle convention par le juge.
+Ou vous pouvez demander au juge de changer la décision.
+Tant qu'il n'y a pas de nouvelle décision, l'ancienne continue de s'appliquer.
+Même si un parent ne la trouve plus adaptée.
+§ articles 373-2-7 et 373-2-13 du code civil.
+${BTN("dOpen('accord')","🤝 Nous sommes d'accord")}${BTN("dOpen('desaccord')","🧭 Nous ne sommes pas d'accord")}`]
+  ], mots:[M.pj,M.delit,["Non-représentation d'enfant","Le délit d'un parent qui refuse de remettre l'enfant à l'autre parent, alors qu'une décision l'y oblige."],M.jaf,["Astreinte","Une somme à payer tant que la décision du juge n'est pas respectée."],M.procureur,M.cdj,["Paiement direct","L'employeur ou la banque du parent qui doit la pension vous verse directement l'argent."],["Abandon de famille","Le délit d'un parent qui ne paie pas la pension en entier pendant plus de 2 mois."]]},
+
+  couts:{s:"Ce qui est gratuit, ce qui est payant",steps:[
+    ["En résumé",`### Gratuit
+- faire valider votre convention parentale par le juge,
+- demander à la CAF ou à la MSA de valider votre accord sur la pension, si vous n'étiez pas mariés,
+- le versement de la pension par la CAF ou la MSA,
+- demander une ordonnance de protection,
+- le premier rendez-vous d'information de médiation familiale,
+- un conseil au Point-justice.
+### 50 euros
+- demander au juge aux affaires familiales de décider où vit l'enfant, quand il voit l'autre parent, ou la pension.
+Vous ne payez pas les 50 euros si vous avez l'aide juridictionnelle.
+### Le prix dépend de vos revenus
+- les rendez-vous de médiation familiale.
+### Le prix est libre
+- l'avocat. Chaque avocat fixe son prix.
+§ article 1635 bis Q du code général des impôts ; article 373-2-2 du code civil ; article L. 582-2 du code de la sécurité sociale.`],
+    ["Les 50 euros pour demander au juge",`Le parent qui fait la demande au juge paie 50 euros.
+Il paie une seule fois pour la même affaire.
+Il paie avant d'envoyer la demande, avec un **timbre fiscal électronique**.
+Vous avez oublié ? Le tribunal vous demande de payer dans un délai de 1 mois.
+Vous ne payez pas les 50 euros :
+- si vous avez l'aide juridictionnelle,
+- pour faire valider une convention parentale,
+- pour une ordonnance de protection.
+Pour un divorce devant le juge, l'époux qui commence la procédure paie les 50 euros.
+Le divorce par consentement mutuel se fait sans juge : il n'y a pas ces 50 euros.
+§ article 1635 bis Q du code général des impôts.
+${lk("timbre")}`],
+    ["La médiation familiale",`Le premier rendez-vous d'information est gratuit.
+Dans un service aidé par la CAF, chaque parent paie ensuite pour chaque rendez-vous.
+Le prix dépend de vos revenus : de 2 euros à 131 euros par rendez-vous.
+Chez un médiateur qui travaille à son compte, le prix est libre.
+Demandez le prix avant de commencer.
+${BTN("goTab('outils');oOpen('contacts')","📍 Contacts près de chez moi")}`],
+    ["L'avocat",`L'avocat fixe son prix avec vous.
+Ce prix s'appelle les **honoraires**.
+L'avocat doit vous faire signer un contrat écrit : la **convention d'honoraires**.
+Ce contrat indique le prix, ou la façon de le calculer, et les frais.
+Il n'y a pas de contrat en cas d'urgence, ou si l'aide juridictionnelle paie tout.
+Vous pouvez demander ce contrat avant de vous engager.
+Vous pouvez comparer plusieurs avocats.
+L'avocat est obligatoire pour divorcer.
+Il n'est pas obligatoire pour les autres demandes au juge aux affaires familiales.
+Pour un premier conseil gratuit : appelez le Point-justice au **30 39**.
+§ article 10 de la loi n° 71-1130 du 31 décembre 1971.
+${BTN("dOpen('divorce')","💍 Nous sommes mariés")}`],
+    ["Vos revenus sont modestes",`L'**aide juridictionnelle** paie tout ou une partie des frais : l'avocat, les 50 euros, le commissaire de justice.
+Elle dépend de vos revenus et du nombre de personnes dans votre foyer.
+En 2026, pour une personne seule :
+- l'aide paie tout si votre revenu fiscal de référence est de 12 957 euros par an ou moins,
+- l'aide paie une partie si votre revenu fiscal de référence est de 19 433 euros par an ou moins.
+Le revenu fiscal de référence est écrit sur votre avis d'impôt.
+L'aide juridictionnelle peut aussi être accordée pour un divorce par consentement mutuel.
+§ article 10 de la loi n° 91-647 du 10 juillet 1991.
+${BTN("dOpen('avocat')","⚖️ Fiche avocat et aide")}${lk("aj")}`]
+  ], mots:[M.pj,M.aj,M.timbre,M.med,["Honoraires","Le prix de l'avocat."],["Convention d'honoraires","Le contrat écrit entre vous et l'avocat. Il indique le prix."],["Divorce par consentement mutuel","Un divorce sans juge, quand les 2 époux sont d'accord. Chaque époux a son avocat."],["Revenu fiscal de référence","Un montant écrit sur votre avis d'impôt."],M.cdj]}
+};
+/* rendu */
+const fmtF = s => s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function falcHTML(src){ let h="",ul=false;
+  src.split("\n").forEach(l=>{ l=l.trim(); if(!l) return; const li=l.startsWith("- ");
+    if(ul&&!li){ h+="</ul>"; ul=false; }
+    if(li){ if(!ul){ h+="<ul>"; ul=true; } h+="<li>"+fmtF(l.slice(2))+"</li>"; }
+    else if(l.startsWith("### ")) h+=`<h3 class="sub">${fmtF(l.slice(4))}</h3>`;
+    else if(l.startsWith("§ ")) h+=`<p class="loi">La loi : ${fmtF(l.slice(2))}</p>`;
+    else if(l.startsWith("<")) h+=l;
+    else h+=`<p>${fmtF(l)}</p>`; });
+  if(ul) h+="</ul>"; return h; }
+let FALC_DEF=false, FALC_ON=false;
+function falcSet(v,k){ FALC_ON=!!v; dOpen(k); const b=document.querySelector('.falcsw [aria-pressed="true"]'); if(b) b.focus(); }
+function setFalcDef(v){ FALC_DEF=FALC_ON=!!v; if(v) kvSet("falc",1); else kvDel("falc"); toast(v?"Les fiches s'ouvriront en version facile à lire.":"Les fiches s'ouvriront en version complète."); }
+
 let dDone = {};
 /* Encadré « La CAF vous accompagne » (mise à jour 17, vérifié sur caf.fr et pension-alimentaire.caf.fr le 25/11/2026) – masqué en Nouvelle-Calédonie, Polynésie, Wallis-et-Futuna (pas de CAF) */
 function cafBox(){ if(estCOM()) return "";
@@ -734,7 +1171,7 @@ function cafBox(){ if(estCOM()) return "";
   <p>C'est le numéro du service public des pensions alimentaires (Aripa), géré par la CAF et la MSA. Il répond du lundi au vendredi de 9 h à 16 h 30, au prix d'un appel local. Ayez sous la main votre numéro d'allocataire ou de sécurité sociale. Depuis l'étranger : +33 9 69 32 08 08.</p>
   <a class="lnk" href="tel:3238">📞 Appeler le 3238</a>${lk("aripa")}
   <p class="meta" style="margin:8px 0 0">Vérifié sur caf.fr et pension-alimentaire.caf.fr le 25/11/2026.</p></div>`; }
-function pathCard(k,p){ return `<button class="path" style="--c:${p.c}" onclick="dOpen('${k}')"><span class="i">${p.i}</span><span><b>${p.t}</b><small>${p.s}</small></span></button>`; }
+function pathCard(k,p){ return `<button class="path" style="--c:${p.c}" onclick="dOpen('${k}')"><span class="i">${p.i}</span><span><b>${p.t}</b><small>${p.s}</small>${FALC[k]?'<span class="ftag">Facile à lire</span>':""}</span></button>`; }
 function dHome(){
   document.getElementById("paths").innerHTML = Object.entries(PATHS).map(([k,p])=>pathCard(k,p)).join("");
   document.getElementById("fiches").innerHTML = `<button class="path" style="--c:#c2410c" onclick="goTab('outils');oOpen('qui')"><span class="i">⚖️</span><span><b>Qui décide : un parent ou les deux ?</b><small>Médecin, école, papiers, photos…</small></span></button>` + Object.entries(FICHES).map(([k,p])=>pathCard(k,p)).join("");
@@ -748,14 +1185,18 @@ function dOpen(k){
   document.getElementById("main").scrollTop=0;
   if(p.builder){ box.innerHTML = builderHTML(); convGen(); return; }
   dDone[k] = dDone[k]||[];
-  const n=p.steps.length, d=dDone[k].length;
-  box.innerHTML = `<div class="hero" style="border-left:6px solid ${p.c}"><h2>${p.i} ${p.t}</h2><p>${p.s}</p>
+  const F=FALC[k], fl=!!(F&&FALC_ON), steps=fl?F.steps.map(s=>[s[0],falcHTML(s[1])]):p.steps;
+  const n=steps.length, d=dDone[k].length;
+  const sw = F ? `<div class="falcsw" role="group" aria-label="Version du texte"><button type="button" aria-pressed="${fl}" onclick="falcSet(true,'${k}')">Facile à lire</button><button type="button" aria-pressed="${!fl}" onclick="falcSet(false,'${k}')">Version complète</button></div>` : "";
+  box.innerHTML = `<div class="${fl?"falc":""}"><div class="hero" style="border-left:6px solid ${p.c}"><h2>${p.i} ${p.t}</h2><p>${fl?F.s:p.s}</p>
     ${PATHS[k]?`<div class="prog"><i style="width:${Math.round(d/n*100)}%"></i></div><span class="meta">${d} étape${d>1?"s":""} sur ${n}</span>`:""}</div>
-    ${p.alert||""}
-    ${p.steps.map((s,i)=>`<details class="step ${dDone[k].includes(i)?"done":""}" ${i===firstTodo(k,n)?"open":""}>
+    ${sw}
+    ${(fl?F.alert:p.alert)||""}
+    ${steps.map((s,i)=>`<details class="step ${dDone[k].includes(i)?"done":""}" ${i===firstTodo(k,n)?"open":""}>
       <summary><span class="n">${dDone[k].includes(i)?'✓<span class="vh"> fait</span>':i+1}</span>${s[0]}</summary>
       <div class="body" data-tts>${TTS}${s[1]}${PATHS[k]?`<button class="donebtn" onclick="dToggle('${k}',${i})">${dDone[k].includes(i)?"✓ Fait":"C'est fait"}</button>`:""}</div></details>`).join("")}
-    <p class="verif">${p.verif||"Informations vérifiées le 03/12/2026 sur Légifrance et les sites officiels. Elles ne remplacent pas l'avis d'un professionnel du droit."}</p>`;
+    ${fl?`<div class="card fmots" data-tts>${TTS}<h3 class="sub">Les mots difficiles</h3><dl>${F.mots.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join("")}</dl></div>`:""}
+    <p class="verif">${fl?FALC_VERIF:(p.verif||"Informations vérifiées le 03/12/2026 sur Légifrance et les sites officiels. Elles ne remplacent pas l'avis d'un professionnel du droit.")}</p></div>`;
 }
 function firstTodo(k,n){ for(let i=0;i<n;i++) if(!dDone[k].includes(i)) return i; return -1; }
 function dToggle(k,i){ const a=dDone[k]; const j=a.indexOf(i); j<0?a.push(i):a.splice(j,1); dOpen(k); }
@@ -1813,7 +2254,7 @@ function quiHTML(){ if(!ME.quiOk){ setTimeout(()=>quiTree((ME.quiSit==="non"||ME
   <div id="qd-list"></div>
   <div class="card" style="margin-top:12px"><h2>Vous n'êtes pas d'accord ?</h2><p>Proposez d'en parler, par écrit et calmement. La médiation familiale peut vous aider. En dernier recours, le juge aux affaires familiales peut autoriser un parent à décider seul.</p>
     <div class="actions"><button class="btn ghost" onclick="goTab('demarches');dOpen('desaccord')">Voir les démarches</button></div></div>
-  <details class="card"><summary style="cursor:pointer;font-weight:700">📚 Tous les textes cités</summary><p class="meta">Vérifiés sur Légifrance le 03/12/2026, dans leur version en vigueur.</p><ul style="padding-left:18px;font-size:calc(13.5px*var(--ts))"><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527338" target="_blank" rel="noopener">Art. 60 C. civ. – changement de prénom</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006421039" target="_blank" rel="noopener">Art. 61-3 C. civ. – nom, accord de l'enfant de plus de 13 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045289223" target="_blank" rel="noopener">Art. 311-24-2 C. civ. – nom d'usage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164413" target="_blank" rel="noopener">Art. 371-1 C. civ. – définition de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778192" target="_blank" rel="noopener">Art. 371-2 C. civ. – contribution à l'entretien</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027432028" target="_blank" rel="noopener">Art. 371-4 C. civ. – liens avec les grands-parents</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032634037" target="_blank" rel="noopener">Art. 371-6 C. civ. – autorisation de sortie du territoire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043895534" target="_blank" rel="noopener">Art. 372 C. civ. – exercice en commun</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164419" target="_blank" rel="noopener">Art. 372-1 C. civ. – droit à l'image</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426536" target="_blank" rel="noopener">Art. 372-2 C. civ. – accord présumé pour les actes usuels</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136678" target="_blank" rel="noopener">Art. 373-1 C. civ. – décès d'un parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294125" target="_blank" rel="noopener">Art. 373-2 C. civ. – séparation, déménagement, force publique</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000022469781" target="_blank" rel="noopener">Art. 373-2-1 C. civ. – exercice par un seul parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164431" target="_blank" rel="noopener">Art. 373-2-6 C. civ. – sortie du territoire, publications, astreinte, amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136610" target="_blank" rel="noopener">Art. 375-7 C. civ. – enfant confié par le juge des enfants</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294106" target="_blank" rel="noopener">Art. 378 C. civ. – retrait de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032206532" target="_blank" rel="noopener">Art. 381-1 C. civ. – délaissement</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031322882" target="_blank" rel="noopener">Art. 382-1 C. civ. – biens de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031345293" target="_blank" rel="noopener">Art. 387 C. civ. – désaccord sur les biens de l'enfant : le juge des tutelles</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460871" target="_blank" rel="noopener">Art. 229-1 C. civ. – divorce par consentement mutuel</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460869" target="_blank" rel="noopener">Art. 229-2 C. civ. – cas où le juge reste nécessaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373093" target="_blank" rel="noopener">Art. 1635 bis Q CGI – contribution de 50 € pour saisir le juge</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054616333" target="_blank" rel="noopener">Art. 10 loi n° 71-1130 – honoraires et convention d'honoraires de l'avocat</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033460749" target="_blank" rel="noopener">Art. 10 loi n° 91-647 – champ de l'aide juridictionnelle</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041684669" target="_blank" rel="noopener">Art. A. 444-173-1 C. com. – dépôt de la convention de divorce chez le notaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426549" target="_blank" rel="noopener">Art. 373 C. civ. – parent hors d'état de manifester sa volonté</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629469" target="_blank" rel="noopener">Art. 373-2-2 C. civ. – pension, intermédiation financière</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426763" target="_blank" rel="noopener">Art. 373-2-7 C. civ. – homologation de la convention</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460816" target="_blank" rel="noopener">Art. 373-2-13 C. civ. – seul le juge modifie une décision ou une convention homologuée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042193469" target="_blank" rel="noopener">Art. 373-2-10 C. civ. – médiation, sauf violences ou emprise</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006427150" target="_blank" rel="noopener">Art. 388-1 C. civ. – audition de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715075" target="_blank" rel="noopener">Art. 515-9 C. civ. – ordonnance de protection</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778131" target="_blank" rel="noopener">Art. 515-10 C. civ. – demande, même sans plainte</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715065" target="_blank" rel="noopener">Art. 515-11 C. civ. – mesures et délai</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049708580" target="_blank" rel="noopener">Art. 515-13-1 C. civ. – ordonnance provisoire de protection immédiate</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019017112" target="_blank" rel="noopener">Art. 2224 C. civ. – réclamer les sommes dues : 5 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629406" target="_blank" rel="noopener">Art. 227-3 C. pén. – abandon de famille (pension impayée)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418025" target="_blank" rel="noopener">Art. 227-5 C. pén. – non-représentation d'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053281694" target="_blank" rel="noopener">Art. L. 213-4 C. proc. civ. exéc. – paiement direct de la pension</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054137430" target="_blank" rel="noopener">Art. L. 1111-4 CSP – consentement, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629425" target="_blank" rel="noopener">Art. L. 582-2 CSS – force exécutoire donnée par la CAF</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051720804" target="_blank" rel="noopener">Art. R. 513-1 CSS – un seul allocataire par enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029963006" target="_blank" rel="noopener">Art. L. 521-1 CSS – allocations familiales dès le 2<sup>e</sup> enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039099826" target="_blank" rel="noopener">Art. L. 521-2 CSS – résidence alternée, partage des allocations familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750608" target="_blank" rel="noopener">Art. R. 521-2 CSS – allocataire unique ou partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750610" target="_blank" rel="noopener">Art. R. 521-3 CSS – calcul du partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053284067" target="_blank" rel="noopener">Art. L. 531-5 CSS – complément de libre choix du mode de garde</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051716737" target="_blank" rel="noopener">Art. D. 531-18-2 CSS – CMG pour chaque parent en résidence alternée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029962999" target="_blank" rel="noopener">Art. L. 755-12 CSS – allocations familiales outre-mer</a></li><li><a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054245283" target="_blank" rel="noopener">Art. 11 loi n° 2026-492 – AJPP pour les deux parents (12/12/2027)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039644533" target="_blank" rel="noopener">Art. 1070 CPC – tribunal compétent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051928863" target="_blank" rel="noopener">Art. 1071 CPC – mission du juge aux affaires familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051930567" target="_blank" rel="noopener">Art. 1533-3 CPC – amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031927576" target="_blank" rel="noopener">Art. L. 1111-5 CSP – secret médical du mineur</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006908207" target="_blank" rel="noopener">Art. R. 1112-35 CSP – opération, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018150775" target="_blank" rel="noopener">Art. R. 1311-11 CSP – tatouage et perçage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701919" target="_blank" rel="noopener">Art. L. 3111-2 CSP – vaccins obligatoires</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701924" target="_blank" rel="noopener">Art. L. 5134-1 CSP – contraception</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288" target="_blank" rel="noopener">Art. 9 C. civ. – respect de la vie privée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410102" target="_blank" rel="noopener">Art. 9 CPC – chacun prouve ce qu'il avance</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032042394" target="_blank" rel="noopener">Art. 1379 C. civ. – une copie ; l'original peut toujours être demandé</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410108" target="_blank" rel="noopener">Art. 15 CPC – contradiction</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021450408" target="_blank" rel="noopener">Art. 132 CPC – communication des pièces à l'autre partie</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000024806405" target="_blank" rel="noopener">Art. 21-3 loi n° 95-125 – confidentialité de la médiation</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000023780802" target="_blank" rel="noopener">Art. 66-5 loi n° 71-1130 – secret professionnel de l'avocat</a></li></ul><p class="meta">Autres sources : cours « La personne vulnérable » (DU droit de l'enfant et de la famille, Université Toulouse Capitole) ; guide DGCS (ministère des Solidarités) sur l'exercice de l'autorité parentale des enfants placés, mars 2026, indicatif ; service-public.gouv.fr (cartes d'identité et passeports des mineurs) ; justice.fr (plafonds 2026 de l'aide juridictionnelle, simulateur de pension) ; caf.fr (barème national de la médiation familiale, titre exécutoire de la CAF, revalorisation par la CAF) ; service-public.gouv.fr (non-représentation d'enfant, pension impayée, revalorisation) ; Insee (calcul de la revalorisation).</p></details>
+  <details class="card"><summary style="cursor:pointer;font-weight:700">📚 Tous les textes cités</summary><p class="meta">Vérifiés sur Légifrance le 03/12/2026, dans leur version en vigueur.</p><ul style="padding-left:18px;font-size:calc(13.5px*var(--ts))"><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054527338" target="_blank" rel="noopener">Art. 60 C. civ. – changement de prénom</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006421039" target="_blank" rel="noopener">Art. 61-3 C. civ. – nom, accord de l'enfant de plus de 13 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045289223" target="_blank" rel="noopener">Art. 311-24-2 C. civ. – nom d'usage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164413" target="_blank" rel="noopener">Art. 371-1 C. civ. – définition de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778192" target="_blank" rel="noopener">Art. 371-2 C. civ. – contribution à l'entretien</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027432028" target="_blank" rel="noopener">Art. 371-4 C. civ. – liens avec les grands-parents</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032634037" target="_blank" rel="noopener">Art. 371-6 C. civ. – autorisation de sortie du territoire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043895534" target="_blank" rel="noopener">Art. 372 C. civ. – exercice en commun</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164419" target="_blank" rel="noopener">Art. 372-1 C. civ. – droit à l'image</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426536" target="_blank" rel="noopener">Art. 372-2 C. civ. – accord présumé pour les actes usuels</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136678" target="_blank" rel="noopener">Art. 373-1 C. civ. – décès d'un parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294125" target="_blank" rel="noopener">Art. 373-2 C. civ. – séparation, déménagement, force publique</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000022469781" target="_blank" rel="noopener">Art. 373-2-1 C. civ. – exercice par un seul parent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049164431" target="_blank" rel="noopener">Art. 373-2-6 C. civ. – sortie du territoire, publications, astreinte, amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136798" target="_blank" rel="noopener">Art. 375 C. civ. – enfant en danger : le juge des enfants</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045136610" target="_blank" rel="noopener">Art. 375-7 C. civ. – enfant confié par le juge des enfants</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049294106" target="_blank" rel="noopener">Art. 378 C. civ. – retrait de l'autorité parentale</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032206532" target="_blank" rel="noopener">Art. 381-1 C. civ. – délaissement</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031322882" target="_blank" rel="noopener">Art. 382-1 C. civ. – biens de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031345293" target="_blank" rel="noopener">Art. 387 C. civ. – désaccord sur les biens de l'enfant : le juge des tutelles</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460871" target="_blank" rel="noopener">Art. 229-1 C. civ. – divorce par consentement mutuel</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460869" target="_blank" rel="noopener">Art. 229-2 C. civ. – cas où le juge reste nécessaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373093" target="_blank" rel="noopener">Art. 1635 bis Q CGI – contribution de 50 € pour saisir le juge</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054616333" target="_blank" rel="noopener">Art. 10 loi n° 71-1130 – honoraires et convention d'honoraires de l'avocat</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033460749" target="_blank" rel="noopener">Art. 10 loi n° 91-647 – champ de l'aide juridictionnelle</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041684669" target="_blank" rel="noopener">Art. A. 444-173-1 C. com. – dépôt de la convention de divorce chez le notaire</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426549" target="_blank" rel="noopener">Art. 373 C. civ. – parent hors d'état de manifester sa volonté</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629469" target="_blank" rel="noopener">Art. 373-2-2 C. civ. – pension, intermédiation financière</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006426763" target="_blank" rel="noopener">Art. 373-2-7 C. civ. – homologation de la convention</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460816" target="_blank" rel="noopener">Art. 373-2-13 C. civ. – seul le juge modifie une décision ou une convention homologuée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042193469" target="_blank" rel="noopener">Art. 373-2-10 C. civ. – médiation, sauf violences ou emprise</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006427150" target="_blank" rel="noopener">Art. 388-1 C. civ. – audition de l'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715075" target="_blank" rel="noopener">Art. 515-9 C. civ. – ordonnance de protection</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039778131" target="_blank" rel="noopener">Art. 515-10 C. civ. – demande, même sans plainte</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049715065" target="_blank" rel="noopener">Art. 515-11 C. civ. – mesures et délai</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049708580" target="_blank" rel="noopener">Art. 515-13-1 C. civ. – ordonnance provisoire de protection immédiate</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019017112" target="_blank" rel="noopener">Art. 2224 C. civ. – réclamer les sommes dues : 5 ans</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629406" target="_blank" rel="noopener">Art. 227-3 C. pén. – abandon de famille (pension impayée)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418025" target="_blank" rel="noopener">Art. 227-5 C. pén. – non-représentation d'enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053281694" target="_blank" rel="noopener">Art. L. 213-4 C. proc. civ. exéc. – paiement direct de la pension</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054137430" target="_blank" rel="noopener">Art. L. 1111-4 CSP – consentement, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044629425" target="_blank" rel="noopener">Art. L. 582-2 CSS – force exécutoire donnée par la CAF</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051720804" target="_blank" rel="noopener">Art. R. 513-1 CSS – un seul allocataire par enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029963006" target="_blank" rel="noopener">Art. L. 521-1 CSS – allocations familiales dès le 2<sup>e</sup> enfant</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039099826" target="_blank" rel="noopener">Art. L. 521-2 CSS – résidence alternée, partage des allocations familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750608" target="_blank" rel="noopener">Art. R. 521-2 CSS – allocataire unique ou partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006750610" target="_blank" rel="noopener">Art. R. 521-3 CSS – calcul du partage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053284067" target="_blank" rel="noopener">Art. L. 531-5 CSS – complément de libre choix du mode de garde</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051716737" target="_blank" rel="noopener">Art. D. 531-18-2 CSS – CMG pour chaque parent en résidence alternée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029962999" target="_blank" rel="noopener">Art. L. 755-12 CSS – allocations familiales outre-mer</a></li><li><a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054245283" target="_blank" rel="noopener">Art. 11 loi n° 2026-492 – AJPP pour les deux parents (12/12/2027)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039644533" target="_blank" rel="noopener">Art. 1070 CPC – tribunal compétent</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051928863" target="_blank" rel="noopener">Art. 1071 CPC – mission du juge aux affaires familiales</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054559785" target="_blank" rel="noopener">Art. 1533 CPC – le juge peut enjoindre de rencontrer un médiateur</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051930567" target="_blank" rel="noopener">Art. 1533-3 CPC – amende civile</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031927576" target="_blank" rel="noopener">Art. L. 1111-5 CSP – secret médical du mineur</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006908207" target="_blank" rel="noopener">Art. R. 1112-35 CSP – opération, urgence</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018150775" target="_blank" rel="noopener">Art. R. 1311-11 CSP – tatouage et perçage</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701919" target="_blank" rel="noopener">Art. L. 3111-2 CSP – vaccins obligatoires</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048701924" target="_blank" rel="noopener">Art. L. 5134-1 CSP – contraception</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419288" target="_blank" rel="noopener">Art. 9 C. civ. – respect de la vie privée</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410102" target="_blank" rel="noopener">Art. 9 CPC – chacun prouve ce qu'il avance</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032042394" target="_blank" rel="noopener">Art. 1379 C. civ. – une copie ; l'original peut toujours être demandé</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006410108" target="_blank" rel="noopener">Art. 15 CPC – contradiction</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021450408" target="_blank" rel="noopener">Art. 132 CPC – communication des pièces à l'autre partie</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000024806405" target="_blank" rel="noopener">Art. 21-3 loi n° 95-125 – confidentialité de la médiation</a></li><li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000023780802" target="_blank" rel="noopener">Art. 66-5 loi n° 71-1130 – secret professionnel de l'avocat</a></li></ul><p class="meta">Autres sources : cours « La personne vulnérable » (DU droit de l'enfant et de la famille, Université Toulouse Capitole) ; guide DGCS (ministère des Solidarités) sur l'exercice de l'autorité parentale des enfants placés, mars 2026, indicatif ; service-public.gouv.fr (cartes d'identité et passeports des mineurs) ; justice.fr (plafonds 2026 de l'aide juridictionnelle, simulateur de pension) ; caf.fr (barème national de la médiation familiale, titre exécutoire de la CAF, revalorisation par la CAF) ; service-public.gouv.fr (non-représentation d'enfant, pension impayée, revalorisation) ; Insee (calcul de la revalorisation).</p></details>
   <p class="verif">Il n'existe pas de liste officielle des actes « usuels » : tout dépend de la situation et de l'âge de l'enfant. Ces repères viennent du Code civil (vérifié sur Légifrance), d'un cours universitaire de droit de la famille et du guide du ministère sur l'autorité parentale (DGCS, mars 2026), écrit pour les enfants placés et indicatif. Ils ne remplacent pas l'avis d'un professionnel du droit. Si un juge a confié l'autorité parentale à un seul parent, ces règles ne s'appliquent pas de la même façon.</p>`; }
 const QD_COL=["#c92a2a","#c2410c","#1971c2","#237032","#c2255c","#7048e8","#0b7285","#4263eb","#8a6500"];
 const QV_SHORT={"✅":"Un parent seul","🤝":"Les deux parents","🧑":"L'enfant","⚠️":"Règle particulière"};
@@ -1994,7 +2435,7 @@ function legal(){ const d=document.createElement("div"); d.className="lock"; d.s
   <h3 class="sub">Mesure d'audience anonyme</h3><p>Pour savoir combien de personnes utilisent l'appli, nous comptons les ouvertures de l'appli et du site, les installations, et l'usage de deux outils (création du PDF « Mon dossier », création d'un lien de calendrier), sans jamais leur contenu, avec l'outil GoatCounter : sans cookie, sans rien enregistrer sur votre téléphone, sans conserver votre adresse IP. Ces chiffres sont anonymes, servent uniquement à des statistiques et sont effacés au bout de 25 mois. Rien de ce que vous écrivez dans l'appli n'est envoyé.</p>
   <h3 class="sub">Ce que voient l'hébergeur et l'outil de mesure</h3><p>Comme pour tout site, votre navigateur transmet votre adresse IP quand il charge l'appli. L'hébergeur GitHub peut la conserver dans ses journaux pour la sécurité du service. GoatCounter ne l'utilise que quelques heures, en mémoire, pour ne pas compter deux fois la même visite, puis l'oublie. Une fois l'appli installée, elle fonctionne sans connexion.</p>
   <h3 class="sub">Vos droits</h3><p>Pour toute question sur vos données : 2aa.formation@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
-  <h3 class="sub">Accessibilité</h3><p>La taille du texte se règle dans Accueil › Accessibilité et taille du texte. Notre démarche, ce qui est en place et ce qui ne l'est pas encore : <a href="accessibilite.html" target="_blank" rel="noopener">déclaration d'accessibilité</a>.</p>
+  <h3 class="sub">Accessibilité</h3><p>La taille du texte et la version facile à lire des fiches se règlent dans Accueil › Accessibilité et taille du texte. Notre démarche, ce qui est en place et ce qui ne l'est pas encore : <a href="accessibilite.html" target="_blank" rel="noopener">déclaration d'accessibilité</a>.</p>
   <h3 class="sub">Durée et suppression</h3><p>Vos données sont conservées sur votre téléphone tant que vous ne les effacez pas (Outils › Coffre-fort › Tout effacer), ou que vous ne désinstallez pas l'appli.</p>
   <h3 class="sub">Information, pas conseil</h3><p>Les informations sont générales et vérifiées à la date indiquée. Elles ne remplacent pas l'avis d'un professionnel du droit. ${COM_TXT} En cas de danger : 17, 112, SMS 114, et 3919.</p>
   <h3 class="sub">Données publiques</h3><p>Annuaire de l'administration (Service Public, DILA) et découpage administratif (geo.api.gouv.fr), réutilisés sous Licence Ouverte / Open Licence (Etalab).</p>
@@ -2012,7 +2453,8 @@ new MutationObserver(()=>linkLabels()).observe(document.body,{childList:true,sub
 /* ================= ACCESSIBILITÉ (mise à jour 26) =================
    1. Emojis masqués aux lecteurs d'écran : chaque emoji affiché est placé dans <span aria-hidden="true">,
       automatiquement, sans toucher aux champs de saisie ni au texte copié.
-   2. Taille du texte : 4 niveaux (variable --ts), enregistrée sur le téléphone (clé « ts »), effacée par « Tout effacer ». */
+   2. Taille du texte : 4 niveaux (variable --ts), enregistrée sur le téléphone (clé « ts »), effacée par « Tout effacer ».
+   3. (mise à jour 28) Versions faciles à lire : choix par défaut enregistré sur le téléphone (clé « falc »), effacé par « Tout effacer », jamais écrit en démonstration. */
 const EMO_RE=/(?:\p{Extended_Pictographic}|[←-⇿✓✕★])(?:️|‍\p{Extended_Pictographic})*/gu;
 const noEmo=t=>String(t).replace(EMO_RE,"").replace(/[ \t]{2,}/g," ");
 const EMO_SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|NOSCRIPT)$/;
@@ -2033,7 +2475,7 @@ hideEmo(document.body);
 
 const TS_LV=[[1,"Normale","100 %"],[1.15,"Grande","115 %"],[1.3,"Très grande","130 %"],[1.5,"Maximale","150 %"]];
 let TS=1;
-function applyTS(v){ v=Number(v); if(!TS_LV.some(x=>x[0]===v)) v=1; TS=v; document.documentElement.style.setProperty("--ts",String(v)); document.documentElement.classList.toggle("big",v>=1.3); }
+function applyTS(v){ v=Number(v); if(!TS_LV.some(x=>x[0]===v)) v=1; TS=v; document.documentElement.style.setProperty("--ts",String(v)); document.documentElement.classList.toggle("bigtxt",v>=1.3); }
 function setTS(v){ applyTS(v); if(TS===1) kvDel("ts"); else kvSet("ts",TS);
   document.querySelectorAll(".tsz button").forEach(b=>{ const on=Number(b.dataset.v)===TS; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
   toast("Taille du texte : "+TS_LV.find(x=>x[0]===TS)[1].toLowerCase()); }
@@ -2046,6 +2488,9 @@ function a11yBox(){ const d=document.createElement("div"); d.className="lock"; d
   <p>Ce réglage reste sur ce téléphone. Vous pouvez aussi zoomer avec deux doigts.</p>
   <h3 class="sub">Lecteur d'écran et lecture à voix haute</h3>
   <p>Les boutons et les champs ont un nom, les emojis décoratifs sont masqués. Le bouton « 🔊 Écouter » lit les fiches à voix haute.</p>
+  <h3 class="sub">Textes faciles à lire</h3>
+  <p>Six fiches ont une version facile à lire, avec des phrases courtes et les mots difficiles expliqués : violences, d'accord, pas d'accord, pension alimentaire, quand ça ne se passe pas comme prévu, combien ça coûte. Un bouton en haut de la fiche permet de passer d'une version à l'autre.</p>
+  <label class="ck" for="falcdef"><input type="checkbox" id="falcdef" ${FALC_DEF?"checked":""} onchange="setFalcDef(this.checked)"><span>Ouvrir les fiches en version facile à lire</span></label>
   <div class="actions"><a class="btn ghost" href="accessibilite.html" target="_blank" rel="noopener" style="text-decoration:none">Lire la déclaration d'accessibilité</a><button class="btn main">Fermer</button></div></div>`;
   let done=()=>{}; const close=()=>{ d.remove(); done(); }; d.querySelector(".btn.main").onclick=close; document.body.appendChild(d); done=dlg(d,close); }
 
@@ -2073,7 +2518,7 @@ window.addEventListener("hashchange",()=>{ if(location.hash==="#demo") location.
 /* ================= DÉMARRAGE ================= */
 async function startApp(){ aRender(); oHome(); dHome(); renderThemes(); modele(0); linkLabels(); if(SH_IN){ const x=SH_IN; SH_IN=null; shOpen(x); } }
 const DEMO_IN=(()=>{ try{ if(location.hash==="#demo"){ history.replaceState(null,"",location.pathname+location.search); return true; } }catch(e){} return false; })();
-(async()=>{ try{ const ts=await kvGet("ts"); if(ts) applyTS(ts); }catch(e){}
+(async()=>{ try{ const ts=await kvGet("ts"); if(ts) applyTS(ts); }catch(e){} try{ if(await kvGet("falc")) FALC_DEF=FALC_ON=true; }catch(e){}
   if(DEMO_IN) demoStart(); else { const m=await kvGet("meta"); if(m) META=m;
   if(META.prot) lockScreen(); else { restore(await kvGet("state")); startApp(); } }
   if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
