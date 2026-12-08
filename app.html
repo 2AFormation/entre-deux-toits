@@ -159,6 +159,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .qrbox svg{display:block;width:100%;height:auto}
 .cal .d.ex::before{content:"◆";position:absolute;top:1px;right:4px;font-size:calc(9px*var(--ts));line-height:1}
 .cal .d i.fe{position:absolute;top:1px;left:4px;font-size:calc(9px*var(--ts));line-height:1;font-style:normal}
+.cal .d i.em{position:absolute;bottom:1px;right:3px;font-size:calc(8px*var(--ts));line-height:1;font-style:normal}
+.evr{border-top:1px solid var(--line);padding:8px 0 4px}.evr:first-child{border-top:0;padding-top:2px}
+.evtag{display:inline-block;font-size:calc(11.5px*var(--ts));font-weight:600;padding:0 6px;border-radius:6px;background:var(--brand-soft);color:var(--ink)}.evtag.san{background:var(--warn-soft);color:var(--warn)}
+.evf{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
 .anrow{border-top:1px solid var(--line);padding-top:6px;margin-top:8px}
 .calnav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 .calnav button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:5px 12px;cursor:pointer}
@@ -1437,7 +1441,7 @@ const VAC = { /* arrêtés du 22/10/2025 (2026-2027) et du 21/07/2026 (2027-2028
 const PONTS = [["2027-05-07","2027-05-09","Pont de l'Ascension (pas de classe le vendredi 7 et le samedi 8 mai 2027)"],["2028-05-26","2028-05-28","Pont de l'Ascension (pas de classe le vendredi 26 et le samedi 27 mai 2028)"]];
 const D = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d,12); };
 const DAY = 864e5, iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const G={p1:"Moi",p2:"l'autre parent",r:"alt",j:"5",z:"C",d:"2026-11-06",w:"1",v:"1",mw:"3",wed:"2",pv:"moitie",ev:"moitie",cl:"2",cy:"",ex:{},fm:"",fp:"",an:[]};
+const G={p1:"Moi",p2:"l'autre parent",r:"alt",j:"5",z:"C",d:"2026-11-06",w:"1",v:"1",mw:"3",wed:"2",pv:"moitie",ev:"moitie",cl:"2",cy:"",ex:{},fm:"",fp:"",an:[],evt:[]};
 let gMonth = new Date(); gMonth = new Date(gMonth.getFullYear(), gMonth.getMonth(), 1, 12);
 const G_KEYS=["p1","p2","r","j","z","d","w","v","mw","wed","pv","ev","cl","fm","fp"];
 const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
@@ -1483,22 +1487,24 @@ function gardeHTML(){ return `
   <div class="card">
     <div class="calnav"><button onclick="gMove(-1)" aria-label="Mois précédent">‹</button><b id="g_m" aria-live="polite"></b><button onclick="gMove(1)" aria-label="Mois suivant">›</button></div>
     <div class="cal" id="g_cal"></div>
-    <div class="leg"><span><i style="background:#3b5bdb"></i><span id="l1"></span></span><span><i style="background:#c2410c"></i><span id="l2"></span></span><span>• vacances scolaires</span><span>◆ jour modifié</span><span>★ fête ou anniversaire</span></div>
+    <div class="leg"><span><i style="background:#3b5bdb"></i><span id="l1"></span></span><span><i style="background:#c2410c"></i><span id="l2"></span></span><span>• vacances scolaires</span><span>◆ jour modifié</span><span>★ fête ou anniversaire</span><span>▲ événement</span></div>
     <p class="meta" style="margin:6px 0 0">Un échange ponctuel (week-end déplacé, événement familial) ? <b>Touchez le jour</b> pour le passer chez l'autre parent. Touchez-le encore pour revenir au rythme habituel. Les fêtes et les anniversaires se règlent plus haut, une fois pour toutes.</p>
     <div id="g_info" class="meta" style="margin-top:8px"></div>
     <div id="g_anb" style="margin-top:6px"><label for="g_an">Sur une année</label><select id="g_an" onchange="G_AN=this.value;gAnnee()"></select></div>
     <p id="g_ans" style="margin:6px 0 0" aria-live="polite"></p>
     <p class="meta" style="margin:2px 0 0">Un repère pour s'organiser, selon le calendrier ci-dessus et les jours modifiés : le jour d'un changement compte pour le parent chez qui l'enfant arrive. Ce n'est pas un calcul officiel (CAF, impôts…).</p>
-    <label class="ck" for="g_al" style="margin-top:10px"><input type="checkbox" id="g_al" ${G.al?"checked":""} onchange="G.al=this.checked?1:0;scheduleSave()"><span>Me prévenir la veille de chaque changement, à 18 h</span></label>
+    <label class="ck" for="g_al" style="margin-top:10px"><input type="checkbox" id="g_al" ${G.al?"checked":""} onchange="G.al=this.checked?1:0;scheduleSave()"><span>Me prévenir la veille de chaque changement et de chaque événement, à 18 h</span></label>
     <div class="actions"><button class="btn main" onclick="gIcs()">📲 Ajouter à mon agenda</button><button class="btn ghost" id="g_exb" onclick="gExClear()">Effacer les jours modifiés</button></div>
     <p class="meta" style="margin-top:6px">L'alerte est enregistrée dans votre agenda : c'est lui qui vous prévient, même appli fermée. Certains agendas (Google Agenda notamment) ne gardent pas les alertes d'un fichier importé : réglez alors une notification pour les événements « toute la journée » dans votre agenda.</p>
     <p class="meta" style="margin-top:8px">Dates des vacances : arrêtés du 22 octobre 2025 et du 21 juillet 2026. La rentrée de septembre 2028 n'est pas encore publiée : l'appli la fixe provisoirement au 1er septembre 2028.</p>${ME.horsZone?`<p class="alert" style="margin-top:8px">Corse et outre-mer : votre académie a son propre calendrier. Les dates affichées sont celles de la zone ${G.z} ; vérifiez-les auprès de votre académie.</p>`:""}
     <p class="meta">Ce calendrier sert à s'organiser. S'il existe un jugement ou une convention homologuée, c'est ce document qui fait foi : seul le juge peut le modifier (art. 373-2-7 et 373-2-13 C. civ.).</p>
   </div>
+  ${evCard()}
   <div class="card">
     <h2>🔗 Partager avec l'autre parent</h2>
     <p style="margin:4px 0 6px">Envoyez ce calendrier à l'autre parent par un lien ou un QR code. Il le voit sans créer de compte, et peut l'enregistrer dans son appli ou l'ajouter à son agenda.</p>
-    <p class="meta" style="margin:0">Le lien contient le rythme, les vacances, les jours modifiés à venir, et les fêtes et anniversaires réglés (jour et mois seulement). Il est fabriqué sur votre téléphone : rien n'est envoyé sur un serveur. Aucun prénom, aucune adresse.</p>
+    <p class="meta" style="margin:0">Le lien contient le rythme, les vacances, les jours modifiés à venir, les fêtes et anniversaires réglés (jour et mois seulement), et les événements de l'enfant que vous choisissez. Il est fabriqué sur votre téléphone : rien n'est envoyé sur un serveur. Aucun prénom, aucune adresse.</p>
+    <div id="g_shev"></div>
     <div id="g_shout"></div>
     <div class="actions" id="g_shbt"><button class="btn main" onclick="shMake()">Créer le lien et le QR code</button></div>
     <p class="meta" id="g_shst" style="margin:8px 0 0"></p>
@@ -1560,7 +1566,7 @@ function gCyToggle(i){ const cy=gCy().split(""); cy[i]=cy[i]==="1"?"2":"1"; G.cy
 function gCyFrom(){ G.cy=""; gCy(); gCyRender(); gRender(); scheduleSave(); }
 function gExToggle(k){ G.ex=G.ex||{}; if(G.ex[k]) delete G.ex[k]; else G.ex[k]=1; gRender(); scheduleSave(); }
 function gExClear(){ askBox("Revenir au rythme habituel pour tous les jours modifiés ?","Effacer",()=>{ G.ex={}; oOpen("garde"); scheduleSave(); }); }
-function gInit(){ G_KEYS.forEach(k=>{ const el=document.getElementById("g_"+k); if(el) el.value=G[k]; }); document.querySelectorAll("#o-content input:not([data-an]),#o-content select:not([data-an])").forEach(el=>el.oninput=()=>{ if(el.id==="g_cl"||el.id==="g_d") G.cy=""; gRender(); }); gAnRender(); gRender(); }
+function gInit(){ G_KEYS.forEach(k=>{ const el=document.getElementById("g_"+k); if(el) el.value=G[k]; }); document.querySelectorAll("#o-content input:not([data-an]),#o-content select:not([data-an])").forEach(el=>el.oninput=()=>{ if(el.id==="g_cl"||el.id==="g_d") G.cy=""; gRender(); }); gAnRender(); gRender(); EVF=null; evRender(); }
 function gMove(n){ gMonth=new Date(gMonth.getFullYear(),gMonth.getMonth()+n,1,12); gRender(); }
 function gRender(){
   G_KEYS.forEach(k=>{ const el=document.getElementById("g_"+k); if(el) G[k]=el.value; });
@@ -1571,9 +1577,10 @@ function gRender(){
   const y=gMonth.getFullYear(), m=gMonth.getMonth(), first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate();
   let h=["L","M","M","J","V","S","D"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(first);
   const t=iso(new Date()); let c1=0,c2=0; const fl=[];
-  for(let i=1;i<=n;i++){ const d=new Date(y,m,i,12), w=who(d), k=iso(d); w.p===1?c1++:c2++;
+  for(let i=1;i<=n;i++){ const d=new Date(y,m,i,12), w=who(d), k=iso(d), ev=evOn(k); w.p===1?c1++:c2++;
     if(w.fe) fl.push(`★ ${esc(w.fe)} : ${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}, chez ${esc(w.p===1?p1:p2)}`);
-    h+=`<button class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${k===t?"today":""}" style="border:0;cursor:pointer" onclick="gExToggle('${k}')" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : chez ${esc(w.p===1?p1:p2)}${w.ex?", jour modifié":""}${w.fe?", "+esc(w.fe):""}">${i}${w.fe?'<i class="fe" aria-hidden="true">★</i>':""}</button>`; }
+    ev.forEach(e=>fl.push(`▲ ${esc(e.t)} : ${esc(evWhen(e,true))}`));
+    h+=`<button class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${k===t?"today":""}" style="border:0;cursor:pointer" onclick="gExToggle('${k}')" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : chez ${esc(w.p===1?p1:p2)}${w.ex?", jour modifié":""}${w.fe?", "+esc(w.fe):""}${ev.length?", "+(ev.length>1?ev.length+" événements : ":"événement : ")+esc(ev.map(e=>e.t).join(", ")):""}">${i}${w.fe?'<i class="fe" aria-hidden="true">★</i>':""}${ev.length?'<i class="em" aria-hidden="true">▲</i>':""}</button>`; }
   g_cal.innerHTML=h; const exb=document.getElementById("g_exb"); if(exb) exb.style.display=Object.keys(G.ex||{}).length?"":"none";
   const vs=VAC[G.z].filter(([a,b])=>D(a)<=new Date(y,m+1,0,12)&&D(b)>new Date(y,m,1,12)).map(v=>`${v[2]} : du ${D(v[0]).toLocaleDateString("fr-FR")} au ${new Date(D(v[1])-DAY).toLocaleDateString("fr-FR")}`)
     .concat(PONTS.filter(([a,b])=>D(a)<=new Date(y,m+1,0,12)&&D(b)>new Date(y,m,1,12)).map(v=>v[2]));
@@ -1641,10 +1648,142 @@ function gIcs(){
     if(!cur||cur.p!==w){ if(cur) ev.push(cur); cur={p:w,s:new Date(d),e:new Date(d)}; } else cur.e=new Date(d); }
   ev.push(cur);
   const f=x=>iso(x).replace(/-/g,""), stamp=f(new Date())+"T000000Z", ic=t=>String(t).replace(/[\\;,]/g,c=>"\\"+c).replace(/\r?\n/g," ");
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Entre Deux Toits//FR"].concat(...ev.map((e,i)=>["BEGIN:VEVENT",`UID:dm-${i}-${f(e.s)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(e.s)}`,`DTEND;VALUE=DATE:${f(new Date(e.e.getTime()+DAY))}`,`SUMMARY:${ic("Enfants chez "+(e.p===1?p1:p2))}`].concat(al&&i>0?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ic("Demain : enfants chez "+(e.p===1?p1:p2))}`,"TRIGGER:-PT6H","END:VALARM"]:[],["END:VEVENT"])),...fe.map(([x,t],i)=>["BEGIN:VEVENT",`UID:fe-${i}-${f(x)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(x)}`,`DTEND;VALUE=DATE:${f(new Date(x.getTime()+DAY))}`,`SUMMARY:${ic("★ "+t)}`,"TRANSP:TRANSPARENT","END:VEVENT"]),["END:VCALENDAR"]).join("\r\n");
+  const t0=iso(new Date()), evs=evList().filter(e=>e.d>=t0).sort(evSort), hh=x=>String(x).padStart(2,"0");
+  const evl=evs.map(e=>{ const dd=shYmd(e.d), q=evQui(e.q,p1,p2), ds=[q?"Qui y va : "+q:"",e.n?"Note : "+e.n:""].filter(Boolean).map(ic).join("\\n");
+    let st, en, tr="-PT6H";
+    if(e.h){ const [H,M]=e.h.split(":").map(Number); st=`DTSTART:${dd}T${e.h.replace(":","")}00`;
+      if(e.f) en=`DTEND:${dd}T${e.f.replace(":","")}00`; else { const x=new Date(D(e.d)); x.setHours(H+1,M,0,0); en=`DTEND:${f(x)}T${hh(x.getHours())}${hh(x.getMinutes())}00`; }
+      const mn=H*60+M+360; tr=`-PT${Math.floor(mn/60)}H${mn%60?mn%60+"M":""}`; }
+    else { st=`DTSTART;VALUE=DATE:${dd}`; en=`DTEND;VALUE=DATE:${f(new Date(D(e.d).getTime()+DAY))}`; }
+    return ["BEGIN:VEVENT",`UID:ev-${e.k}@entre-deux-toits`,`DTSTAMP:${stamp}`,st,en,`SUMMARY:${ic("📌 "+e.t)}`].concat(e.l?[`LOCATION:${ic(e.l)}`]:[],ds?[`DESCRIPTION:${ds}`]:[],al?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ic("Demain : "+e.t)}`,`TRIGGER:${tr}`,"END:VALARM"]:[],["END:VEVENT"]); });
+  const fold=l=>{ let o="", n=0; for(const ch of l){ const b=enc.encode(ch).length; if(n+b>74){ o+="\r\n "; n=1; } o+=ch; n+=b; } return o; };
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Entre Deux Toits//FR"].concat(...ev.map((e,i)=>["BEGIN:VEVENT",`UID:dm-${i}-${f(e.s)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(e.s)}`,`DTEND;VALUE=DATE:${f(new Date(e.e.getTime()+DAY))}`,`SUMMARY:${ic("Enfants chez "+(e.p===1?p1:p2))}`].concat(al&&i>0?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ic("Demain : enfants chez "+(e.p===1?p1:p2))}`,"TRIGGER:-PT6H","END:VALARM"]:[],["END:VEVENT"])),...fe.map(([x,t],i)=>["BEGIN:VEVENT",`UID:fe-${i}-${f(x)}@entre-deux-toits`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(x)}`,`DTEND;VALUE=DATE:${f(new Date(x.getTime()+DAY))}`,`SUMMARY:${ic("★ "+t)}`,"TRANSP:TRANSPARENT","END:VEVENT"]),...evl,["END:VCALENDAR"]).map(fold).join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="calendrier-garde.ics"; a.click();
-  toast(`${ev.length} périodes${fe.length?` et ${fe.length} jour${fe.length>1?"s":""} de fête ou d'anniversaire exportés`:" exportées"}${al?", avec une alerte la veille de chaque changement":""}. Ouvrez le fichier pour les ajouter à votre agenda.`);
+  toast(`${ev.length} périodes${fe.length?` et ${fe.length} jour${fe.length>1?"s":""} de fête ou d'anniversaire exportés`:" exportées"}${evs.length?`, ${evs.length} événement${evs.length>1?"s":""}`:""}${al?", avec une alerte la veille de chaque changement"+(evs.length?" et de chaque événement":""):""}. Ouvrez le fichier pour les ajouter à votre agenda.`);
 }
+
+/* --- Événements de l'enfant (mise à jour 33) ---
+   G.evt : jusqu'à 150 événements {k, d:"AAAA-MM-JJ", h:"HH:MM"|"", f:"HH:MM"|"", t, c, l, q, n, r, a}.
+   k : numéro caché de 6 caractères (comme les frais), pour reconnaître un événement d'un lien à l'autre.
+   c : "eco" école, "san" santé, "act" activité, "fam" famille, "aut" autre.
+   q : qui y va, "1" vous, "2" l'autre parent, "3" les deux, "0" à décider, "" non précisé.
+   n : note pour soi, jamais mise dans le lien ni dans le PDF. r:1 : reçu de l'autre parent. a : date d'ajout ou de modification (ms).
+   Un rendez-vous de santé n'est mis dans le lien du calendrier que si le parent le coche. */
+const EV_MAX=150, EV_SH=30;
+const EV_C={eco:"École",san:"Santé",act:"Activité",fam:"Famille",aut:"Autre"}, EV_CL={eco:"e",san:"s",act:"a",fam:"f",aut:"o"};
+let EVF=null, SHE=null; /* EVF : événement en cours de saisie (null, "new" ou son numéro) ; SHE : choix pour le prochain lien */
+const evClean=s=>Array.from(fxClean(s).replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g,"")).slice(0,60).join("").trim(); /* 60 caractères, sans couper un emoji */
+function evList(){ return (G.evt||[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)); }
+function evSort(a,b){ return (a.d+(a.h||"")).localeCompare(b.d+(b.h||"")); }
+function evOn(k){ return evList().filter(e=>e.d===k).sort(evSort); }
+function evKey(){ const s=new Set(evList().map(e=>e.k)); let k; do k=fxKey(); while(s.has(k)); return k; }
+const evH=h=>h?h.replace(":"," h ").replace(/ h 00$/," h"):"";
+function evWhen(e,long){ const d=D(e.d).toLocaleDateString("fr-FR",long?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{weekday:"short",day:"numeric",month:"short"});
+  return d+(e.h?" · "+evH(e.h)+(e.f?" à "+evH(e.f):""):""); }
+function evQui(q,p1,p2){ return {"1":p1,"2":p2,"3":"les deux","0":"à décider"}[q||""]||""; }
+function evRow(e){ const qu=evQui(e.q,"vous",G.p2||"l'autre parent");
+  return `<div class="evr"><p style="margin:0"><b>${esc(evWhen(e))}</b> <span class="evtag${e.c==="san"?" san":""}">${EV_C[e.c]||"Autre"}</span></p>
+    <p style="margin:2px 0 0;color:var(--ink)">${esc(e.t)}</p>
+    ${e.l||qu||e.r?`<p class="meta" style="margin:2px 0 0">${[e.l?esc(e.l):"",qu?"Qui y va : "+esc(qu):"",e.r?"reçu de l'autre parent":""].filter(Boolean).join(" · ")}</p>`:""}
+    ${e.n?`<p class="meta" style="margin:2px 0 0">Note pour vous : ${esc(e.n)}</p>`:""}
+    <p style="margin:2px 0 0"><button class="back" style="padding:4px 0" onclick="evEdit('${e.k}')" aria-label="Modifier : ${esc(e.t)}">Modifier</button> · <button class="back" style="padding:4px 0" onclick="evDel('${e.k}')" aria-label="Supprimer : ${esc(e.t)}">Supprimer</button></p></div>`; }
+function evCard(){ return `<div class="card" id="ev_card">
+    <h2>📌 Événements de l'enfant</h2>
+    <p class="meta" style="margin:4px 0 6px">Rendez-vous, réunions d'école, spectacles, compétitions… Ils apparaissent dans le calendrier (▲), dans votre agenda et, si vous le choisissez, dans le lien envoyé à l'autre parent.</p>
+    <div id="ev_list"></div>
+    <div id="ev_form"></div>
+    <div class="actions" id="ev_addb"><button class="btn ghost" onclick="evEdit('new')">＋ Ajouter un événement</button></div>
+  </div>`; }
+function evRender(){ const box=document.getElementById("ev_list"); if(!box) return; const t=iso(new Date()), L=evList().sort(evSort), up=L.filter(e=>e.d>=t), past=L.filter(e=>e.d<t).reverse();
+  const op=!!(box.querySelector("details")||{}).open;
+  box.innerHTML=(up.length?up.map(evRow).join(""):`<p class="meta" style="margin:2px 0 0">Aucun événement à venir.</p>`)+
+    (past.length?`<details style="margin-top:8px"${op?" open":""}><summary style="cursor:pointer;font-weight:600">Passés (${past.length})</summary>${past.map(evRow).join("")}<div class="actions"><button class="btn ghost" onclick="evClearPast()">Effacer les événements passés</button></div></details>`:"");
+  evFormRender(); shEvPick(); }
+function evFormRender(){ const f=document.getElementById("ev_form"), ab=document.getElementById("ev_addb"); if(!f) return;
+  if(!EVF){ f.innerHTML=""; if(ab) ab.style.display=""; return; }
+  const e=EVF==="new"?{d:iso(new Date()),h:"",f:"",t:"",c:"eco",l:"",q:"",n:""}:evList().find(x=>x.k===EVF); if(!e){ EVF=null; f.innerHTML=""; return; }
+  if(ab) ab.style.display="none";
+  const o=(l,v)=>l.map(([a,b])=>`<option value="${a}" ${a===v?"selected":""}>${esc(b)}</option>`).join("");
+  f.innerHTML=`<div class="evf"><h3 class="sub" style="margin-top:0">${EVF==="new"?"Nouvel événement":"Modifier l'événement"}</h3>
+    <label for="ev_d">Date</label><input type="date" id="ev_d" data-an value="${e.d}">
+    <div class="two"><div><label for="ev_h">Heure <em>— facultative</em></label><input type="time" id="ev_h" data-an value="${e.h||""}"></div><div><label for="ev_f">Fin <em>— facultative</em></label><input type="time" id="ev_f" data-an value="${e.f||""}"></div></div>
+    <label for="ev_c">Type</label><select id="ev_c" data-an onchange="evType()">${o(Object.entries(EV_C),e.c)}</select>
+    <label for="ev_t">Intitulé</label><input id="ev_t" data-an maxlength="60" autocomplete="off" value="${esc(e.t)}" placeholder="Réunion parents-professeurs">
+    <div id="ev_san"></div>
+    <label for="ev_l">Lieu <em>— facultatif</em></label><input id="ev_l" data-an maxlength="60" autocomplete="off" value="${esc(e.l||"")}" placeholder="Salle des fêtes">
+    <label for="ev_q">Qui y va ?</label><select id="ev_q" data-an>${o([["","Non précisé"],["1","Vous"],["2",G.p2||"L'autre parent"],["3","Les deux"],["0","À décider"]],e.q||"")}</select>
+    <label for="ev_n">Note pour vous <em>— facultative ; jamais partagée, jamais dans le PDF</em></label><textarea id="ev_n" data-an maxlength="200" rows="2">${esc(e.n||"")}</textarea>
+    <div class="actions"><button class="btn main" onclick="evSave()">Enregistrer</button><button class="btn ghost" onclick="EVF=null;evRender()">Annuler</button></div></div>`;
+  evType(true); }
+function evType(init){ const c=(document.getElementById("ev_c")||{}).value, t=document.getElementById("ev_t"), s=document.getElementById("ev_san"); if(!s) return;
+  if(c==="san"){ if(t&&!t.value.trim()&&!init) t.value="Rendez-vous médical";
+    s.innerHTML=`<p class="meta" style="margin:6px 0 0">Inutile d'écrire le motif : « Rendez-vous médical » suffit. Un rendez-vous de santé n'est mis dans le lien envoyé à l'autre parent que si vous le cochez.</p><p style="margin:2px 0 0"><button class="back" style="padding:4px 0" onclick="EVF=null;goTab('outils');oOpen('qui')">Un seul parent peut-il décider ? Voir « Qui décide ? »</button></p>`; }
+  else s.innerHTML=""; }
+function evEdit(k){ EVF=k; evRender(); const d=document.getElementById("ev_form"); if(d){ d.scrollIntoView({block:"nearest",behavior:"smooth"}); const x=document.getElementById("ev_d"); if(x) x.focus({preventScroll:true}); } }
+function evSave(){ const v=id=>(document.getElementById(id)||{}).value||"", d=v("ev_d"), h=v("ev_h").slice(0,5), f=v("ev_f").slice(0,5), t=evClean(v("ev_t")), l=evClean(v("ev_l")), n=fxClean(v("ev_n")).slice(0,200), c=v("ev_c"), q=v("ev_q"), hm=/^([01]\d|2[0-3]):[0-5]\d$/;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||iso(D(d))!==d||+d.slice(0,4)<2000||+d.slice(0,4)>2100){ toast("Choisissez la date."); return; }
+  if(!t){ toast("Indiquez un intitulé."); return; }
+  if((h&&!hm.test(h))||(f&&!hm.test(f))){ toast("Vérifiez l'heure."); return; }
+  if(f&&!h){ toast("Indiquez l'heure de début, ou effacez l'heure de fin."); return; }
+  if(h&&f&&f<=h){ toast("L'heure de fin doit être après l'heure de début."); return; }
+  G.evt=evList(); const x={d,h,f,t,c:EV_C[c]?c:"aut",l,q:["","0","1","2","3"].includes(q)?q:"",n,a:Date.now()};
+  if(EVF==="new"){ if(G.evt.length>=EV_MAX){ toast(`${EV_MAX} événements au plus : effacez d'abord les événements passés.`); return; } x.k=evKey(); G.evt.push(x); }
+  else { const e=G.evt.find(y=>y.k===EVF); if(!e){ EVF=null; evRender(); return; } Object.assign(e,x); }
+  EVF=null; scheduleSave(); gRender(); evRender(); toast("Événement enregistré."); }
+function evDel(k){ const e=evList().find(x=>x.k===k); if(!e) return;
+  askBox(`Supprimer l'événement « ${e.t} » ?`,"Supprimer",()=>{ G.evt=evList().filter(x=>x.k!==k); if(EVF===k) EVF=null; scheduleSave(); gRender(); evRender(); toast("Événement supprimé."); }); }
+function evClearPast(){ const t=iso(new Date()), n=evList().filter(e=>e.d<t).length; if(!n) return;
+  askBox(`Effacer ${n>1?"les "+n+" événements passés":"l'événement passé"} ?`,"Effacer",()=>{ G.evt=evList().filter(e=>e.d>=t); scheduleSave(); gRender(); evRender(); toast("Événements passés effacés."); }); }
+
+/* Choix des événements pour le lien du calendrier : à venir, 12 mois au plus, 30 au plus ; santé décochée au départ. */
+function shEvUp(){ const n=new Date(), t=iso(n), lim=iso(new Date(n.getFullYear()+1,n.getMonth(),n.getDate(),12)); return evList().filter(e=>e.d>=t&&e.d<=lim).sort(evSort); }
+function shEvSel(){ const L=shEvUp(); SHE=SHE||{sel:{},l:true}; L.forEach(e=>{ if(!(e.k in SHE.sel)) SHE.sel[e.k]=e.c!=="san"; }); return L.filter(e=>SHE.sel[e.k]); }
+function shEvPick(){ const box=document.getElementById("g_shev"); if(!box) return; const L=shEvUp(); if(!L.length){ box.innerHTML=""; return; }
+  const ch=shEvSel(), op=!!(box.querySelector("details")||{}).open;
+  box.innerHTML=`<p style="margin:10px 0 2px"><b>Événements à venir dans le lien</b> <span class="meta">— ${ch.length} sur ${L.length}</span></p>
+    <details${op?" open":""}><summary style="cursor:pointer;font-size:calc(13.5px*var(--ts));color:var(--brand)">Choisir un par un</summary>${L.map(e=>`<label class="ck" for="she_${e.k}"><input type="checkbox" id="she_${e.k}" data-an ${SHE.sel[e.k]?"checked":""} onchange="SHE.sel['${e.k}']=this.checked;shEvPick()"><span>${esc(evWhen(e))} · ${esc(e.t)}${e.c==="san"?" <span class='meta'>(santé)</span>":""}</span></label>`).join("")}</details>
+    <label class="ck" for="she_l" style="margin-top:4px"><input type="checkbox" id="she_l" data-an ${SHE.l?"checked":""} onchange="SHE.l=this.checked"><span>Mettre les lieux</span></label>
+    <p class="meta" style="margin:4px 0 0">Jamais dans le lien : vos notes et les événements passés. ${EV_SH} événements au plus par lien.</p>${ch.length>EV_SH?`<p class="alert" style="margin-top:6px">${ch.length} événements choisis : décochez-en ${ch.length-EV_SH} pour créer le lien.</p>`:""}`; }
+function evText(L,lx){ return ["1\t"+(lx?"L":"-")].concat(L.map(e=>[e.k,shYmd(e.d),(e.h||"").replace(":",""),(e.f||"").replace(":",""),EV_CL[e.c]||"o",e.q||"",evClean(e.t),lx?evClean(e.l):""].join("\t"))).join("\n"); }
+async function evEncode(L,lx){ const u=enc.encode(evText(L,lx)); if(window.CompressionStream){ try{ return "1"+b64u(await fxZip(u)); }catch(e){} } return "0"+b64u(u); }
+async function evDecode(c){ /* tout ce qui n'est pas attendu est refusé */
+  const m=/^([01])([0-9A-Za-z_\-]{4,20000})$/.exec(c||""); if(!m) return {err:"bad"};
+  let u; try{ u=ub64u(m[2]); if(m[1]==="1"){ if(!window.DecompressionStream) return {err:"old"}; u=await fxUnzip(u,40000); } }catch(e){ return {err:"bad"}; }
+  if(!u||u.length>40000) return {err:"bad"};
+  let txt; try{ txt=new TextDecoder("utf-8",{fatal:true}).decode(u); }catch(e){ return {err:"bad"}; }
+  const L=txt.split("\n"), hd=(L.shift()||"").split("\t"); if(hd.length!==2||hd[0]!=="1"||!["L","-"].includes(hd[1])||L.length<1||L.length>EV_SH) return {err:"bad"};
+  const lx=hd[1]==="L", seen=new Set(), out=[], C=shInv(EV_CL), hm=x=>x===""||/^([01]\d|2[0-3])[0-5]\d$/.test(x);
+  for(const ln of L){ const a=ln.split("\t"); if(a.length!==8) return {err:"bad"}; const [k,d,h,f,c,q,t,l]=a;
+    if(!/^[0-9a-z]{6}$/.test(k)||seen.has(k)||!/^\d{8}$/.test(d)||!hm(h)||!hm(f)||(f&&!h)||(h&&f&&f<=h)||!C[c]||!["","0","1","2","3"].includes(q)) return {err:"bad"};
+    const di=shIso(d); if(iso(D(di))!==di||+d.slice(0,4)<2000||+d.slice(0,4)>2100) return {err:"bad"};
+    if(!t||evClean(t)!==t||evClean(l)!==l||(!lx&&l)) return {err:"bad"};
+    seen.add(k); out.push({k,d:di,h:h?h.slice(0,2)+":"+h.slice(2):"",f:f?f.slice(0,2)+":"+f.slice(2):"",c:C[c],q,t,l}); }
+  return {l:out,lx}; }
+function evShSig(keys){ return (keys||[]).map(k=>{ const e=evList().find(x=>x.k===k); return e?[k,e.d,e.h,e.f,e.c,e.q,e.t,e.l].join("~"):k+"~x"; }).join("|"); }
+function evShChanged(){ if(!G.shd) return false; if(evShSig(G.shek)!==(G.she||"")) return true;
+  const t=iso(new Date()), ks=new Set(G.shek||[]); return evList().some(e=>e.d>=t&&e.c!=="san"&&!ks.has(e.k)&&(e.a||0)>(G.shdt||0)); }
+
+/* Chez celui qui reçoit : chaque événement est nouveau, modifié, déjà noté, ou ressemble à un événement déjà noté. */
+function evRecv(E,lx){ const mine=evList(), F=["d","h","f","c","q","t"].concat(lx?["l"]:[]);
+  return E.map(e=>{ const m=mine.find(x=>x.k===e.k);
+    if(m){ const df=F.filter(k=>(m[k]||"")!==(e[k]||"")); return Object.assign({},e,df.length?{st:"mod",on:true,av:evWhen(m)+" · "+m.t+(m.l&&lx?" · "+m.l:"")+(evQui(m.q,"vous","l'autre parent")?" · "+evQui(m.q,"vous","l'autre parent"):"")}:{st:"same",on:false}); }
+    const s=mine.find(x=>x.d===e.d&&x.t.toLowerCase()===e.t.toLowerCase()); return Object.assign({},e,s?{st:"sim",on:false}:{st:"new",on:true}); }); }
+function shEvHTML(){ const E=(SHR&&SHR.E)||[]; if(!E.length) return "";
+  const lab={new:"Nouveau",mod:"Modifié par l'autre parent",same:"Déjà noté",sim:"Ressemble à un événement déjà noté"};
+  return `<h3 class="sub" style="margin-top:14px">📌 Événements reçus</h3>`+E.map((e,i)=>{ const qu=evQui(e.q,"vous","l'autre parent");
+      const t=`<b>${lab[e.st]}</b> · ${esc(evWhen(e))} · ${esc(e.t)} <span class="meta">(${EV_C[e.c]}${e.l?", "+esc(e.l):""}${qu?", qui y va : "+esc(qu):""})</span>${e.av?`<br><span class="meta">Votre version : ${esc(e.av)}</span>`:""}`;
+      return e.st==="same"?`<p class="meta" style="margin:4px 0 4px 28px">${t}</p>`:`<label class="ck" for="shr_${i}"><input type="checkbox" id="shr_${i}" ${e.on?"checked":""} onchange="SHR.E[${i}].on=this.checked"><span>${t}</span></label>`; }).join("")+
+    `<p class="meta" style="margin:6px 0 0">« Qui y va » est indiqué à votre point de vue.${SHR.lx?"":" L'autre parent n'a pas mis les lieux dans ce lien."} Un événement que l'autre parent a supprimé n'est pas effacé de votre appli.</p>`; }
+function evMerge(alone){ const E=((SHR&&SHR.E)||[]).filter(e=>e.on&&e.st!=="same");
+  if(alone&&!E.length){ toast("Cochez au moins un événement."); return -1; }
+  G.evt=evList(); let n=0, full=false;
+  for(const e of E){ const x={d:e.d,h:e.h,f:e.f,c:e.c,q:e.q,t:e.t,a:Date.now()}, m=e.st==="mod"&&G.evt.find(y=>y.k===e.k);
+    if(m){ Object.assign(m,x); if(SHR.lx) m.l=e.l; n++; continue; }
+    if(G.evt.length>=EV_MAX){ full=true; break; }
+    G.evt.push(Object.assign(x,{k:G.evt.some(y=>y.k===e.k)?evKey():e.k,l:e.l||"",n:"",r:1})); n++; }
+  if(full) setTimeout(()=>toast(`${EV_MAX} événements au plus : effacez les événements passés, puis rouvrez le lien.`),2500);
+  if(alone){ const sm=shMonth; SHR=null; gMonth=new Date(sm.getFullYear(),sm.getMonth(),1,12); oOpen("garde"); scheduleSave(); toast(`${n} événement${n>1?"s":""} ajouté${n>1?"s":""} à votre appli. Votre calendrier n'a pas changé.`); }
+  return n; }
 
 /* --- Partager le calendrier (mise à jour 16) ---
    Tout le calendrier est placé après le « # » du lien : un navigateur n'envoie jamais cette partie au serveur.
@@ -1652,7 +1791,11 @@ function gIcs(){
    les jours modifiés à venir et la date du partage. Format 1, champs séparés par des points :
    1.rythme.jour.zone.départ.qui.vacances.soir.weekend.petites.été.cycle.surmesure.joursmodifiés.date
    Format 2 (mise à jour 25), seulement si des fêtes ou des anniversaires sont réglés : mêmes champs, puis
-   fêtedesmères.fêtedespères.anniversaires (MMJJ + règle n/a/b/1/2, séparés par des tirets ; jamais de prénom). */
+   fêtedesmères.fêtedespères.anniversaires (MMJJ + règle n/a/b/1/2, séparés par des tirets ; jamais de prénom).
+   Format 3 (mise à jour 33), seulement si des événements de l'enfant sont choisis : les 17 champs du format 2, puis les événements
+   (préfixe 1 compressé « deflate-raw » ou 0, en base64url). Ligne 1 : « 1 », tabulation, L (avec les lieux) ou - (sans).
+   Puis un événement par ligne : numéro · AAAAMMJJ · HHMM ou rien · fin HHMM ou rien · type e/s/a/f/o · qui y va (1 = celui qui
+   partage, 2 = l'autre, 3 = les deux, 0 = à décider) · intitulé · lieu. Jamais les notes. Sans événement, le lien reste au format 1 ou 2. */
 const SH_URL="https://entredeuxtoits.fr/app.html", SH_R=["alt","we","wem","223","sur"], SH_PV={moitie:"m",semaine:"s",normal:"n"}, SH_EV={moitie:"m",quinzaine:"q",semaine:"s",normal:"n"};
 const SH_KEYS=["r","j","z","d","w","v","mw","wed","pv","ev","cl","cy","ex","fm","fp","an"];
 const SH_AN={"":"n",p1:"a",p2:"b","1":"1","2":"2"};
@@ -1660,17 +1803,19 @@ function shAn(){ return (G.an||[]).filter(a=>a&&/^\d\d-\d\d$/.test(a.d)).slice(0
 const shInv=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[v,k])), shYmd=x=>x.replace(/-/g,""), shIso=x=>x.slice(0,4)+"-"+x.slice(4,6)+"-"+x.slice(6,8);
 const shFr=x=>D(x).toLocaleDateString("fr-FR");
 let SHR=null, shMonth=null, SH_IN=null;
-function withG(S,fn){ const old={}; SH_KEYS.concat(["p1","p2"]).forEach(k=>old[k]=G[k]); Object.assign(G,S); try{ return fn(); } finally{ Object.assign(G,old); } }
+function withG(S,fn){ const old={}; S=Object.assign({evt:[]},S); SH_KEYS.concat(["p1","p2","evt"]).forEach(k=>old[k]=G[k]); Object.assign(G,S); try{ return fn(); } finally{ Object.assign(G,old); } }
 function shSig(){ const an=shAn(); return [G.r,G.j,G.z,G.d,G.w,G.v,G.mw,G.wed,G.pv,G.ev,G.cl,G.r==="sur"?gCy():"",Object.keys(G.ex||{}).sort().join(",")].join("|")+(G.fm||G.fp||an?"|"+[G.fm||"",G.fp||"",an].join("|"):""); }
-function shCode(){ /* point de vue de celui qui partage : 1 = lui, 2 = l'autre parent */
+function shCode(evc){ /* point de vue de celui qui partage : 1 = lui, 2 = l'autre parent ; evc : événements déjà codés */
   const t=iso(new Date()), ex=Object.keys(G.ex||{}).filter(k=>k>=t).sort().map(k=>Math.round((D(k)-D(t))/DAY).toString(36));
   const an=shAn(), v2=!!(G.fm||G.fp||an);
-  return [v2?"2":"1",SH_R.indexOf(G.r),G.j,G.z,shYmd(G.d),G.w,G.v,G.mw,G.wed,SH_PV[G.pv],SH_EV[G.ev],G.cl,G.r==="sur"?gCy():"",ex.join("-"),shYmd(t)].concat(v2?[G.fm||"0",G.fp||"0",an]:[]).join(".");
+  return [evc?"3":v2?"2":"1",SH_R.indexOf(G.r),G.j,G.z,shYmd(G.d),G.w,G.v,G.mw,G.wed,SH_PV[G.pv],SH_EV[G.ev],G.cl,G.r==="sur"?gCy():"",ex.join("-"),shYmd(t)].concat(v2||evc?[G.fm||"0",G.fp||"0",an]:[],evc?[evc]:[]).join(".");
 }
 function shParse(x){ /* lit un lien reçu ; tout ce qui n'est pas attendu est refusé */
-  x=String(x||"").trim(); const m=x.match(/cal=([0-9A-Za-z.\-]+)/); if(!m) return null;
-  const f=m[1].split("."); if(!((f.length===15&&f[0]==="1")||(f.length===18&&f[0]==="2"))) return null;
-  const [,r,j,z,d,w,v,mw,wed,pv,ev,cl,cy,ex,t,fm="0",fp="0",an=""]=f, ok=(a,re)=>re.test(a), PV=shInv(SH_PV), EV=shInv(SH_EV), AN=shInv(SH_AN);
+  x=String(x||"").trim(); const m=x.match(/cal=([0-9A-Za-z.\-_]+)/); if(!m) return null;
+  const f=m[1].split("."); if(!((f.length===15&&f[0]==="1")||(f.length===18&&f[0]==="2")||(f.length===19&&f[0]==="3"))) return null;
+  const [,r,j,z,d,w,v,mw,wed,pv,ev,cl,cy,ex,t,fm="0",fp="0",an="",evc=""]=f;
+  if(f[0]==="3" && !/^[01][0-9A-Za-z_\-]{4,20000}$/.test(evc)) return null;
+  const ok=(a,re)=>re.test(a), PV=shInv(SH_PV), EV=shInv(SH_EV), AN=shInv(SH_AN);
   if(!ok(fm,/^[012]$/)||!ok(fp,/^[012]$/)||(an && !/^(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[nab12](-(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[nab12]){0,3}$/.test(an))) return null;
   if(!ok(r,/^[0-4]$/)||!ok(j,/^[0-6]$/)||!ok(z,/^[ABC]$/)||!ok(d,/^20\d{6}$/)||!ok(w,/^[12]$/)||!ok(v,/^[12]$/)||!ok(mw,/^[0-6]$/)||!ok(wed,/^[23]$/)||!PV[pv]||!EV[ev]||!ok(cl,/^[1-4]$/)||!ok(t,/^20\d{6}$/)) return null;
   const R=SH_R[+r]; if(R==="sur" && !new RegExp("^[12]{"+(7*cl)+"}$").test(cy)) return null;
@@ -1678,7 +1823,7 @@ function shParse(x){ /* lit un lien reçu ; tout ce qui n'est pas attendu est re
   const t0=D(shIso(t)); if(isNaN(t0)||isNaN(D(shIso(d)))||iso(t0)!==shIso(t)||iso(D(shIso(d)))!==shIso(d)) return null;
   const S={r:R,j,z,d:shIso(d),w,v,mw,wed,pv:PV[pv],ev:EV[ev],cl,cy:R==="sur"?cy:"",ex:{},fm:fm==="0"?"":fm,fp:fp==="0"?"":fp,an:an?an.split("-").map(x=>({d:x.slice(0,2)+"-"+x.slice(2,4),r:AN[x[4]],n:""})):[]};
   if(ex) ex.split("-").forEach(k=>{ S.ex[iso(new Date(t0.getTime()+parseInt(k,36)*DAY))]=1; });
-  return {S,t:shIso(t),o:R};
+  return {S,t:shIso(t),o:R,evc};
 }
 function shFlip(S){ /* passe au point de vue de celui qui reçoit : ses jours = ceux de « l'autre parent » de l'envoyeur */
   const sw={"1":"2","2":"1",p1:"p2",p2:"p1"};
@@ -1688,22 +1833,24 @@ function shFlip(S){ /* passe au point de vue de celui qui reçoit : ses jours = 
   return F;
 }
 function shStatus(){ const el=document.getElementById("g_shst"); if(!el) return; const l=[];
-  if(G.shd) l.push(shSig()!==G.shs?`Lien partagé le ${shFr(G.shd)}. <b>Vous avez changé le calendrier depuis : pensez à renvoyer un nouveau lien.</b>`:`Dernier lien partagé le ${shFr(G.shd)}.`);
+  if(G.shd) l.push(shSig()!==G.shs||evShChanged()?`Lien partagé le ${shFr(G.shd)}. <b>Vous avez changé le calendrier ou les événements depuis : pensez à renvoyer un nouveau lien.</b>`:`Dernier lien partagé le ${shFr(G.shd)}.`);
   if(G.rcv) l.push(`Calendrier reçu de l'autre parent (partagé le ${shFr(G.rcv)}) enregistré le ${shFr(G.rcvd||G.rcv)}.`);
   el.innerHTML=l.join("<br>"); }
 let QRP=null;
 function loadQR(){ if(window.qrcode) return Promise.resolve(); if(QRP) return QRP;
   QRP=new Promise((ok,ko)=>{ const sc=document.createElement("script"); sc.src="qrcode.js"; sc.onload=ok; sc.onerror=()=>{ QRP=null; ko(); }; document.head.appendChild(sc); }); return QRP; }
 async function shMake(){
-  gRender(); const url=SH_URL+"#cal="+shCode(), box=document.getElementById("g_shout");
+  gRender(); const EV=shEvSel(), lx=!!(SHE&&SHE.l);
+  if(EV.length>EV_SH){ toast(`${EV_SH} événements au plus par lien : décochez-en ${EV.length-EV_SH}.`); return; }
+  const evc=EV.length?await evEncode(EV,lx):"", url=SH_URL+"#cal="+shCode(evc), box=document.getElementById("g_shout"), san=EV.some(e=>e.c==="san");
   box.innerHTML=`<div class="qrbox" id="g_qr" role="img" aria-label="QR code du lien vers votre calendrier"></div>
     <p class="meta" style="text-align:center;margin:0 0 8px">À scanner avec l'appareil photo de l'autre téléphone.</p>
-    <label>Le lien</label><input id="g_shurl" readonly value="${esc(url)}" onclick="this.select()">
+    <label>Le lien</label><input id="g_shurl" readonly value="${esc(url)}" onclick="this.select()">${EV.length?`<p class="meta" style="margin:4px 0 0">Avec ${EV.length} événement${EV.length>1?"s":""} de l'enfant${san?", <b>dont un rendez-vous de santé</b>":""}.</p>`:""}
     <div class="actions"><button class="btn main" onclick="shSend()">📤 Envoyer le lien</button><button class="btn ghost" onclick="shCopy()">Copier</button></div>
-    <div class="tip">Toute personne qui reçoit ce lien voit quels jours l'enfant est chez chaque parent, et votre zone de vacances${(G.an||[]).length?", et le jour et le mois des anniversaires notés":""}. Aucun prénom, aucune adresse n'y figure. Envoyez-le seulement à l'autre parent.</div>
+    <div class="tip">Toute personne qui reçoit ce lien voit ${(()=>{ const l=["quels jours l'enfant est chez chaque parent","votre zone de vacances"].concat((G.an||[]).length?["le jour et le mois des anniversaires notés"]:[],EV.length?["les événements choisis"]:[]); return l.slice(0,-1).join(", ")+" et "+l[l.length-1]; })()}. Aucun prénom, aucune adresse n'y figure. Envoyez-le seulement à l'autre parent.</div>${EV.length?`<div class="tip">Les intitulés${lx?" et les lieux":""} des événements sont envoyés tels quels : relisez-les. Un événement partagé dit où et quand sera l'enfant.</div>`:""}
     <div class="tip">Vous subissez des violences, ou une ordonnance de protection vous concerne ? Avant de partager quoi que ce soit, parlez-en à votre avocat ou appelez le 3919 (gratuit, anonyme, 24 h/24).</div>`;
   document.getElementById("g_shbt").innerHTML=`<button class="btn ghost" onclick="shMake()">↺ Refaire le lien</button>`;
-  G.shd=iso(new Date()); G.shs=shSig(); scheduleSave(); shStatus();
+  G.shd=iso(new Date()); G.shs=shSig(); G.shdt=Date.now(); G.shek=EV.map(e=>e.k); G.she=evShSig(G.shek); scheduleSave(); shStatus();
   stat("partage-calendrier","Lien de calendrier créé",true);
   try{ await loadQR(); const q=qrcode(0,"M"); q.addData(url); q.make(); document.getElementById("g_qr").innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true}); }
   catch(e){ const b=document.getElementById("g_qr"); if(b){ b.style.display="none"; b.insertAdjacentHTML("afterend",`<p class="meta" style="text-align:center">Le QR code n'a pas pu être fabriqué hors connexion. Le lien fonctionne : envoyez-le.</p>`); } }
@@ -1716,17 +1863,19 @@ async function shCopy(){ const el=document.getElementById("g_shurl");
   catch(e){ el.select(); try{ document.execCommand("copy"); toast("Lien copié."); }catch(e2){ toast("Sélectionnez le lien et copiez-le."); } } }
 function shPaste(){ lnPaste("g_shin"); }
 function oRaw(html){ document.getElementById("o-home").classList.add("hide"); document.getElementById("o-tool").classList.remove("hide"); document.getElementById("main").scrollTop=0; document.getElementById("o-content").innerHTML=html; }
-function shOpen(x){ goTab("outils"); const p=shParse(x);
-  if(!p){ oRaw(`<div class="hero" style="border-left:6px solid var(--plan)"><h2>📅 Calendrier reçu</h2><p>Ce lien est incomplet ou abîmé.</p></div><div class="card"><p>Demandez à l'autre parent de vous le renvoyer, ou copiez-le en entier (il est long : c'est normal).</p></div>`); return; }
-  SHR={S:shFlip(p.S),t:p.t,o:p.o,mw:p.S.mw,wed:p.S.wed,j:p.S.j}; const n=new Date(); shMonth=new Date(n.getFullYear(),n.getMonth(),1,12); shRender(); }
+async function shOpen(x){ goTab("outils"); const p=shParse(x); let E=null;
+  if(p&&p.evc){ E=await evDecode(p.evc); if(E.err==="old"){ oRaw(`<div class="hero" style="border-left:6px solid var(--plan)"><h2>📅 Calendrier reçu</h2><p>Ce navigateur est trop ancien pour lire ce lien.</p></div><div class="card"><p>Mettez à jour votre téléphone ou votre navigateur, ou ouvrez le lien sur un autre appareil.</p></div>`); return; } }
+  if(!p||(E&&E.err)){ oRaw(`<div class="hero" style="border-left:6px solid var(--plan)"><h2>📅 Calendrier reçu</h2><p>Ce lien est incomplet ou abîmé.</p></div><div class="card"><p>Demandez à l'autre parent de vous le renvoyer, ou copiez-le en entier (il est long : c'est normal).</p></div>`); return; }
+  SHR={S:shFlip(p.S),t:p.t,o:p.o,mw:p.S.mw,wed:p.S.wed,j:p.S.j,lx:!!(E&&E.lx)};
+  const FE=(E?E.l:[]).map(e=>Object.assign({},e,{q:{"1":"2","2":"1"}[e.q]||e.q})); SHR.S.evt=FE; SHR.E=evRecv(FE,SHR.lx); const n=new Date(); shMonth=new Date(n.getFullYear(),n.getMonth(),1,12); shRender(); }
 function shMove(k){ shMonth=new Date(shMonth.getFullYear(),shMonth.getMonth()+k,1,12); shRender(); }
 function shRender(){ const {S,t,o}=SHR, we=SHR.wed==="3"?"du vendredi au dimanche":"samedi et dimanche";
   const R={alt:`une semaine sur deux, changement le ${JOURS[+SHR.j]}`,we:`un week-end sur deux chez vous (${we})`,wem:`un week-end sur deux chez vous (${we}) et le ${JOURS[+SHR.mw]} soir`,"223":"alternance 2-2-3",sur:`rythme sur mesure, qui se répète toutes les ${S.cl} semaine${+S.cl>1?"s":""}`}[o]||"";
   const PV={moitie:"moitié / moitié",semaine:"semaine par semaine",normal:"rythme habituel"}, EV={moitie:"moitié / moitié",quinzaine:"par quinzaines",semaine:"semaine par semaine",normal:"rythme habituel"};
   const y=shMonth.getFullYear(), m=shMonth.getMonth(), first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate(), td=iso(new Date());
   let h=["L","M","M","J","V","S","D"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(first), c1=0, c2=0;
-  withG(S,()=>{ for(let i=1;i<=n;i++){ const d=new Date(y,m,i,12), w=who(d); w.p===1?c1++:c2++;
-    h+=`<div class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${iso(d)===td?"today":""}" role="img" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : ${w.p===1?"chez vous":"chez l'autre parent"}${w.ex?", jour modifié":""}${w.fe?", "+esc(w.fe):""}">${i}${w.fe?'<i class="fe" aria-hidden="true">★</i>':""}</div>`; } });
+  withG(S,()=>{ for(let i=1;i<=n;i++){ const d=new Date(y,m,i,12), w=who(d), ev=evOn(iso(d)); w.p===1?c1++:c2++;
+    h+=`<div class="d p${w.p} ${w.vac?"vac":""} ${w.ex?"ex":""} ${iso(d)===td?"today":""}" role="img" aria-label="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} : ${w.p===1?"chez vous":"chez l'autre parent"}${w.ex?", jour modifié":""}${w.fe?", "+esc(w.fe):""}${ev.length?", "+(ev.length>1?ev.length+" événements : ":"événement : ")+esc(ev.map(e=>e.t).join(", ")):""}">${i}${w.fe?'<i class="fe" aria-hidden="true">★</i>':""}${ev.length?'<i class="em" aria-hidden="true">▲</i>':""}</div>`; } });
   const AT={"":"noté seulement",p1:"chez vous les années paires",p2:"chez l'autre parent les années paires","1":"toujours chez vous","2":"toujours chez l'autre parent"}, JP=[];
   if(S.fm) JP.push("fête des mères "+(S.fm==="1"?"chez vous":"chez l'autre parent")); if(S.fp) JP.push("fête des pères "+(S.fp==="1"?"chez vous":"chez l'autre parent"));
   (S.an||[]).forEach(a=>{ const [mm,jj]=a.d.split("-").map(Number); JP.push(`anniversaire le ${jj===1?"1er":jj} ${MOIS[mm-1]} : ${AT[a.r||""]}`); });
@@ -1737,18 +1886,22 @@ function shRender(){ const {S,t,o}=SHR, we=SHR.wed==="3"?"du vendredi au dimanch
     <p style="margin:0 0 6px">Rythme habituel : ${R}. Petites vacances : ${PV[S.pv]} ; été : ${EV[S.ev]} ; ${S.v==="1"?"vous commencez":"l'autre parent commence"} les vacances les années paires. Zone ${S.z}.</p>${JP.length?`<p style="margin:0 0 6px">Fêtes et anniversaires : ${JP.join(" ; ")}.</p>`:""}
     <div class="calnav"><button onclick="shMove(-1)" aria-label="Mois précédent">‹</button><b aria-live="polite">${shMonth.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</b><button onclick="shMove(1)" aria-label="Mois suivant">›</button></div>
     <div class="cal">${h}</div>
-    <div class="leg"><span><i style="background:#3b5bdb"></i>chez vous</span><span><i style="background:#c2410c"></i>chez l'autre parent</span><span>• vacances scolaires</span><span>◆ jour modifié</span>${JP.length?"<span>★ fête ou anniversaire</span>":""}</div>
+    <div class="leg"><span><i style="background:#3b5bdb"></i>chez vous</span><span><i style="background:#c2410c"></i>chez l'autre parent</span><span>• vacances scolaires</span><span>◆ jour modifié</span>${JP.length?"<span>★ fête ou anniversaire</span>":""}${(S.evt||[]).length?"<span>▲ événement</span>":""}</div>
     <p class="meta" style="margin:8px 0 0">Ce mois-ci : ${c1} jours chez vous, ${c2} chez l'autre parent.</p>
-    <div class="actions"><button class="btn main" onclick="shSave()">Enregistrer dans mon appli</button><button class="btn ghost" onclick="shIcs()">📲 Ajouter à mon agenda</button></div>
+    ${shEvHTML()}
+    ${(SHR.E||[]).length?`<div class="actions"><button class="btn main" onclick="shSave()">Enregistrer le calendrier et les événements cochés</button></div>
+    <div class="actions">${(SHR.E||[]).some(e=>e.st!=="same")?`<button class="btn ghost" onclick="evMerge(true)">Ajouter seulement les événements cochés</button>`:""}<button class="btn ghost" onclick="shIcs()">📲 Ajouter à mon agenda</button></div>`
+    :`<div class="actions"><button class="btn main" onclick="shSave()">Enregistrer dans mon appli</button><button class="btn ghost" onclick="shIcs()">📲 Ajouter à mon agenda</button></div>`}
     <p style="text-align:center;margin:4px 0 0"><button class="back" onclick="SHR=null;oHome()">Fermer sans enregistrer</button></p>
     <p class="meta">C'est une photo du calendrier au ${shFr(t)} : il ne se met pas à jour tout seul. Si l'autre parent le modifie, il devra vous envoyer un nouveau lien.</p>
     <p class="meta">Ce calendrier sert à s'organiser. S'il existe un jugement ou une convention homologuée, c'est ce document qui fait foi : seul le juge peut le modifier (art. 373-2-7 et 373-2-13 C. civ.).</p>
   </div>`); }
 function shSave(){ const {S,t}=SHR;
-  askBox("Votre calendrier actuel (rythme, vacances, jours modifiés, fêtes et anniversaires) sera remplacé par celui-ci. Les noms que vous avez choisis restent les mêmes.","Remplacer",()=>{
+  const ne=((SHR.E||[]).filter(e=>e.on&&e.st!=="same")).length;
+  askBox("Votre calendrier actuel (rythme, vacances, jours modifiés, fêtes et anniversaires) sera remplacé par celui-ci. Les noms que vous avez choisis restent les mêmes."+(ne?` ${ne>1?"Les "+ne+" événements cochés seront ajoutés":"L'événement coché sera ajouté"} à vos événements, sans effacer les vôtres.`:""),"Remplacer",()=>{
     const pn={}; (G.an||[]).forEach(a=>{ if(a&&a.n) pn[a.d]=a.n; });
     SH_KEYS.forEach(k=>G[k]=k==="ex"?Object.assign({},S.ex):k==="an"?(S.an||[]).map(a=>Object.assign({},a,{n:pn[a.d]||""})):S[k]); G.rcv=t; G.rcvd=iso(new Date());
-    SHR=null; gMonth=new Date(shMonth.getFullYear(),shMonth.getMonth(),1,12); oOpen("garde"); scheduleSave(); toast("Calendrier enregistré dans votre appli."); }); }
+    const nm=evMerge(false); SHR=null; gMonth=new Date(shMonth.getFullYear(),shMonth.getMonth(),1,12); oOpen("garde"); scheduleSave(); toast("Calendrier enregistré dans votre appli."+(nm>0?` ${nm} événement${nm>1?"s":""} ajouté${nm>1?"s":""} ou mis à jour.`:"")); }); }
 function shIcs(){ withG(Object.assign({},SHR.S,{p1:"moi",p2:"l'autre parent"}),()=>gIcs()); }
 try{ if(/^#(cal|frais|fiche)=/.test(location.hash)){ SH_IN=location.hash; history.replaceState(null,"",location.pathname+location.search); } }catch(e){}
 window.addEventListener("hashchange",()=>{ if(!/^#(cal|frais|fiche)=/.test(location.hash)) return; const x=location.hash; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
@@ -2137,7 +2290,7 @@ function PdfDoc(){
 }
 
 /* --- L'écran « Mon dossier » --- */
-let DZ={dest:"juge"}, DZX={j:new Set(),f:new Set()}, DZ_PDF=null, DZP={}; /* DZP : photos cochées ou décochées à la main */
+let DZ={dest:"juge"}, DZX={j:new Set(),f:new Set(),e:new Set()}, DZ_PDF=null, DZP={}; /* DZP : photos cochées ou décochées à la main */
 const DZ_FICHE_ON=[0,1,5];
 const DZ_DEST={juge:["Le juge","du juge aux affaires familiales"],med:["Un médiateur","de la médiatrice ou du médiateur familial"],avo:["Mon avocat","de mon avocate ou de mon avocat"]};
 const DZ_DEF={juge:{cal:1,fra:1,pen:1,jou:1,con:0,fic:0,pho:1},med:{cal:1,fra:1,pen:0,jou:0,con:1,fic:0,pho:1},avo:{cal:1,fra:1,pen:1,jou:1,con:1,fic:0,pho:1}};
@@ -2170,7 +2323,9 @@ function dossierHTML(){ setTimeout(dzInit,0);
   <div class="card"><h2>3. Que mettre ?</h2>
     <label>Période <em>— pour les messages et les frais</em></label><div class="two"><input type="date" id="dz_du" value="${du}" aria-label="Du"><input type="date" id="dz_au" value="${DZ.au||iso(t)}" aria-label="Au"></div>
     ${ck("dz_cal","📅 <b>Calendrier prévu</b>",DZ_DEF[DZ.dest].cal)}
+    ${(DZX.e=new Set(evList().filter(e=>e.c==="san").map(e=>e.k)),ck("dz_evt","📌 <b>Événements de l'enfant</b> <span class='meta' id='dz_evn'>"+(evList().length?"":"— aucun noté (Outils › Calendrier de garde)")+"</span>",false,!evList().length))}
     <div class="two" id="dz_calopt" style="margin:-2px 0 6px 28px"><div><label>À partir de</label><input type="month" id="dz_m0" value="${DZ.m0||iso(t).slice(0,7)}"></div><div><label>Nombre de mois</label><select id="dz_mn">${[1,2,3,4,5,6,9,12].map(n=>`<option ${n===(+DZ.mn||3)?"selected":""}>${n}</option>`).join("")}</select></div></div>
+    <div id="dz_evl" style="margin-left:28px"></div>
     ${ck("dz_fra","💶 <b>Frais partagés</b> <span class='meta' id='dz_fran'></span>",DZ_DEF[DZ.dest].fra)}<div id="dz_fral" style="margin-left:28px"></div>
     ${ck("dz_pen","🧾 <b>Suivi de la pension</b> <span class='meta' id='dz_penn'>"+(PEN.l.length?"":"— rien de noté pour l'instant (Outils › Suivi de la pension)")+"</span>",DZ_DEF[DZ.dest].pen&&PEN.l.length>0,!PEN.l.length)}
     ${ck("dz_jou","💬 <b>Messages que j'ai envoyés</b> <span class='meta' id='dz_joun'></span>",DZ_DEF[DZ.dest].jou)}<div id="dz_joul" style="margin-left:28px"></div>
@@ -2193,14 +2348,16 @@ function dzDest(k){ DZ.dest=k; document.querySelectorAll("#dz_dest button").forE
   dzSync(); scheduleSave(); }
 function dzSync(){
   const on=id=>{ const e=document.getElementById(id); return !!(e&&e.checked); }, sh=(id,v)=>{ const e=document.getElementById(id); if(e) e.style.display=v?"":"none"; };
-  sh("dz_calopt",on("dz_cal")); sh("dz_ficl",on("dz_fic")); sh("dz_fral",on("dz_fra")); sh("dz_joul",on("dz_jou")); sh("dz_phol",on("dz_pho")); sh("dz_phom",on("dz_pho"));
-  const opn={}; ["dz_fral","dz_joul","dz_phol"].forEach(id=>{ const x=document.querySelector("#"+id+" details"); opn[id]=!!(x&&x.open); }); /* garder la liste ouverte quand on coche */
+  sh("dz_calopt",on("dz_cal")||on("dz_evt")); sh("dz_evl",on("dz_evt")); sh("dz_ficl",on("dz_fic")); sh("dz_fral",on("dz_fra")); sh("dz_joul",on("dz_jou")); sh("dz_phol",on("dz_pho")); sh("dz_phom",on("dz_pho"));
+  const opn={}; ["dz_fral","dz_joul","dz_phol","dz_evl"].forEach(id=>{ const x=document.querySelector("#"+id+" details"); opn[id]=!!(x&&x.open); }); /* garder la liste ouverte quand on coche */
   const fl=dzF(), jl=dzJ(), e=v=>v.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
   dz_fran.textContent=`— ${fl.filter(x=>!DZX.f.has(x.i)).length} sur ${fl.length} dans la période`;
   dz_joun.textContent=`— ${jl.filter(x=>!DZX.j.has(x.i)).length} sur ${jl.length} dans la période`;
   if(PEN.l.length){ const n=dzPen().length; dz_penn.textContent=`— ${n} mois dans la période`; }
   const box=(arr,set,lab,id)=>arr.length?`<details${opn[id]?" open":""}><summary style="cursor:pointer;font-size:calc(13.5px*var(--ts));color:var(--brand)">Choisir un par un</summary>${arr.map(lab).join("")}</details>`:"";
   dz_fral.innerHTML=box(fl,DZX.f,x=>`<label class="ck" for="dzf${x.i}"><input type="checkbox" id="dzf${x.i}" ${DZX.f.has(x.i)?"":"checked"} onchange="dzPick('f',${x.i},this.checked)"><span>${esc(x.f.d)} · ${esc(x.f.l)} · ${e(x.f.m)}${x.f.j&&fjDoc(x.f)?" · 📎":""}</span></label>`,"dz_fral");
+  const el=dzEv(); if(evList().length){ dz_evn.textContent=`— ${el.filter(x=>!DZX.e.has(x.k)).length} sur ${el.length} dans les mois choisis`;
+    dz_evl.innerHTML=box(el,null,x=>`<label class="ck" for="dze${x.k}"><input type="checkbox" id="dze${x.k}" ${DZX.e.has(x.k)?"":"checked"} onchange="dzEvPick('${x.k}',this.checked)"><span>${esc(evWhen(x))} · ${esc(x.t)}${x.c==="san"?" <span class='meta'>(santé)</span>":""}</span></label>`,"dz_evl"); }
   dz_joul.innerHTML=box(jl,DZX.j,x=>`<label class="ck" for="dzj${x.i}"><input type="checkbox" id="dzj${x.i}" ${DZX.j.has(x.i)?"":"checked"} onchange="dzPick('j',${x.i},this.checked)"><span><span class="meta">${esc(x.j.d)}</span><br>${esc(x.j.t.length>140?x.j.t.slice(0,140)+"…":x.j.t)}</span></label>`,"dz_joul");
   const ph=dzPh(); if(ph.length){ dz_phon.textContent=`— ${ph.filter(x=>x.on).length} sur ${ph.length} choisie${ph.length>1?"s":""}`;
     dz_phol.innerHTML=box(ph,null,x=>`<label class="ck" for="dzp${x.d.id}"><input type="checkbox" id="dzp${x.d.id}" ${x.on?"checked":""} onchange="dzPhPick('${x.d.id}',this.checked)"><span>${esc(x.d.n)} · ${esc(x.d.d)}${x.fr?" · justificatif : "+esc(x.fr.l):""}</span></label>`,"dz_phol").replace("Choisir un par un","Choisir une par une"); }
@@ -2212,11 +2369,14 @@ function dzSync(){
     (on("dz_con")?`<li><b>Un projet de convention n'engage personne.</b> Pour qu'elle s'impose, les parents peuvent la faire homologuer par le juge (art. 373-2-7 du code civil).</li>`:`<li><b>Relisez avant d'envoyer.</b> Restez sur les faits qui concernent l'enfant ; laissez de côté la vie privée de l'autre parent (art. 9 du code civil).</li>`)+
     (on("dz_pho")&&ph.some(x=>x.on)?`<li><b>Une photo est une copie.</b> Gardez les originaux : tant qu'ils existent, on peut toujours vous demander de les présenter (art. 1379 du code civil).</li>`:"");
 }
+function dzEv(){ const [y0,m0]=(dzVal("dz_m0")||iso(new Date()).slice(0,7)).split("-").map(Number), nm=Math.min(12,Math.max(1,+dzVal("dz_mn")||3)), a=iso(new Date(y0,m0-1,1,12)), b=iso(new Date(y0,m0-1+nm,0,12));
+  return evList().filter(e=>e.d>=a&&e.d<=b).sort(evSort); }
+function dzEvPick(k,on){ on?DZX.e.delete(k):DZX.e.add(k); dzSync(); }
 function dzPick(k,i,on){ on?DZX[k].delete(i):DZX[k].add(i); dzSync(); }
 function dzKeep(){ DZ.pre=dzVal("dz_pre"); DZ.nom=dzVal("dz_nom"); DZ.enf=dzVal("dz_enf"); DZ.du=dzVal("dz_du"); DZ.au=dzVal("dz_au"); DZ.m0=dzVal("dz_m0"); DZ.mn=dzVal("dz_mn");
   const i=document.getElementById("dz_in"), p=document.getElementById("dz_pj"); if(i) DZ.intro=i.value; if(p) DZ.pieces=p.value; }
 function dzInit(){ const c=document.getElementById("o-content"); if(!c) return;
-  c.querySelectorAll("input,select,textarea").forEach(el=>el.addEventListener(el.type==="checkbox"?"change":"input",()=>{ dzKeep(); if(el.id==="dz_in") relire("dz_in","dz_rel"); else if(!/^dz[fjp][a-z0-9]/.test(el.id)) dzSync(); }));
+  c.querySelectorAll("input,select,textarea").forEach(el=>el.addEventListener(el.type==="checkbox"?"change":"input",()=>{ dzKeep(); if(el.id==="dz_in") relire("dz_in","dz_rel"); else if(!/^dz[fjpe][a-z0-9]/.test(el.id)) dzSync(); }));
   dzSync(); relire("dz_in","dz_rel"); }
 
 /* --- Fabrication du PDF --- */
@@ -2233,7 +2393,7 @@ async function dzBuild(){
   const cover=P.page(); P.y-=14; P.text(P.M,P.y,"Mon dossier",26,true); P.y-=12; P.line(P.M,P.y,P.W-P.M,P.y,0.3); P.y-=8;
   const per=(pa||pb)?`du ${pa?fd(pa):"début"} au ${pb?fd(pb):fd(new Date())}`:"toute la période";
   [["Préparé par",qui],["À l'attention",DZ_DEST[DZ.dest][1]],["Enfant(s)",enf||"…"],["Messages et frais",per],["Document créé le",fd(new Date())]].forEach(([a,b])=>{ P.need(18); P.y-=17; P.text(P.M,P.y,pdfTxt(a+" :"),10.5,true); P.wrap(b,P.CW-120,10.5).forEach((l,k)=>{ if(k){ P.y-=14; } P.text(P.M+120,P.y,l,10.5); }); });
-  P.y-=12; P.h2("Sommaire"); const somY=P.y; const somN=[on("dz_cal"),on("dz_fra"),on("dz_pen"),on("dz_jou"),on("dz_con"),on("dz_fic"),!!dzVal("dz_pj"),PH0.length>0].filter(Boolean).length; P.y-=somN*15+10;
+  P.y-=12; P.h2("Sommaire"); const somY=P.y; const somN=[on("dz_cal"),on("dz_evt"),on("dz_fra"),on("dz_pen"),on("dz_jou"),on("dz_con"),on("dz_fic"),!!dzVal("dz_pj"),PH0.length>0].filter(Boolean).length; P.y-=somN*15+10;
   P.box([["Comment ce document a été fait",true],[`Ce document a été rempli par ${qui} sur son téléphone, avec l'appli gratuite Entre Deux Toits. L'appli met en forme ce que la personne a saisi : elle ne vérifie pas les informations. Les justificatifs sont joints à part.`,false]]);
   const intro=(document.getElementById("dz_in")||{}).value||"";
   if(intro.trim()){ P.h2("Mot d'introduction"); P.para(intro.trim()); }
@@ -2243,7 +2403,8 @@ async function dzBuild(){
     const PV={moitie:"moitié / moitié",semaine:"semaine par semaine",normal:"rythme habituel"}, EV={moitie:"moitié / moitié",quinzaine:"par quinzaines",semaine:"semaine par semaine",normal:"rythme habituel"};
     P.para(`Rythme habituel : ${R}. Petites vacances : ${PV[G.pv]||""} ; été : ${EV[G.ev]||""} ; ${G.v==="1"?p1:p2} commence les vacances les années paires. Zone ${G.z}.`);
     P.box([["Calendrier prévu : ce n'est pas un relevé de ce qui s'est réellement passé.",true],["S'il existe un jugement ou une convention homologuée, c'est ce document qui fait foi. Dates des vacances : arrêtés du 22 octobre 2025 et du 21 juillet 2026.",false]]);
-    P.para(`Légende : case blanche = ${p1} ; case grise = ${p2} ; • = vacances scolaires ; * = jour modifié ponctuellement ; + = fête ou anniversaire.`,{size:9,gray:0.25});
+    const EVM={}; if(on("dz_evt")) dzEv().filter(x=>!DZX.e.has(x.k)).forEach(x=>EVM[x.d]=1);
+    P.para(`Légende : case blanche = ${p1} ; case grise = ${p2} ; • = vacances scolaires ; * = jour modifié ponctuellement ; + = fête ou anniversaire${Object.keys(EVM).length?" ; ^ = événement de l'enfant":""}.`,{size:9,gray:0.25});
     const [yy0,mm0]=(dzVal("dz_m0")||iso(new Date()).slice(0,7)).split("-").map(Number), nm=Math.min(12,Math.max(1,+dzVal("dz_mn")||3)), cw=P.CW/7, rh=25, exl=[], fel=[];
     const finVac=D(VAC[G.z][VAC[G.z].length-1][1]);
     for(let k=0;k<nm;k++){ const y=new Date(yy0,mm0-1+k,1,12).getFullYear(), m=new Date(yy0,mm0-1+k,1,12).getMonth(), first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate(), rows=Math.ceil((first+n)/7);
@@ -2251,12 +2412,20 @@ async function dzBuild(){
       ["lun.","mar.","mer.","jeu.","ven.","sam.","dim."].forEach((j,i)=>P.text(P.M+i*cw+4,P.y-9,j,8,false,0.35)); P.y-=13;
       for(let d=1;d<=n;d++){ const pos=first+d-1, r=Math.floor(pos/7), c=pos%7, x=P.M+c*cw, yb=P.y-(r+1)*rh, dt=new Date(y,m,d,12), w=who(dt);
         if(w.ex) exl.push(fd(dt)); if(w.fe) fel.push(`${fd(dt)}, ${w.fe} (${w.p===1?p1:p2})`);
-        P.rect(x,yb,cw,rh,w.p===2?0.8:1,0.55); P.text(x+3,yb+rh-9,pdfTxt(String(d)+(dt>=finVac?"":w.vac?" •":"")+(w.ex?" *":"")+(w.fe?" +":"")),8,true);
+        P.rect(x,yb,cw,rh,w.p===2?0.8:1,0.55); P.text(x+3,yb+rh-9,pdfTxt(String(d)+(dt>=finVac?"":w.vac?" •":"")+(w.ex?" *":"")+(w.fe?" +":"")+(EVM[iso(dt)]?" ^":"")),8,true);
         let nmz=pdfTxt(w.p===1?p1:p2); while(nmz.length>1&&pdfW(nmz,7.5)>cw-6) nmz=nmz.slice(0,-2)+"."; P.text(x+3,yb+5,nmz,7.5,false,0.15); }
       P.y-=rows*rh+4; }
     if(exl.length) P.para("Jours modifiés ponctuellement : "+exl.join(", ")+".",{size:9});
     if(fel.length) P.para("Fêtes et anniversaires : "+fel.join(" ; ")+".",{size:9});
     const last=new Date(yy0,mm0-1+nm,0,12); if(last>=finVac) P.para("Les vacances scolaires après l'été 2028 ne sont pas encore publiées : elles ne sont pas marquées.",{size:9,gray:0.3});
+  }
+  /* Événements de l'enfant (mise à jour 33) : ni lieu, ni note */
+  if(on("dz_evt")){ const L=dzEv().filter(x=>!DZX.e.has(x.k)); P.need(120); P.y-=10; const pg=P.pages.length-1; SEC.push(["Événements de l'enfant",pg]); P.h1("Événements de l'enfant");
+    const [y0,m0]=(dzVal("dz_m0")||iso(new Date()).slice(0,7)).split("-").map(Number), nm=Math.min(12,Math.max(1,+dzVal("dz_mn")||3));
+    P.para(`Événements notés dans l'appli du ${fd(new Date(y0,m0-1,1,12))} au ${fd(new Date(y0,m0-1+nm,0,12))}, choisis par ${qui}. Les lieux et les notes personnelles ne sont pas repris.`,{size:9.5,gray:0.25});
+    P.box([["Événements prévus : ce n'est pas la preuve que quelqu'un y est allé.",true],["« Prévu pour » indique qui devait y aller, selon ce que le parent a noté.",false]]);
+    if(!L.length) P.para("Aucun événement choisi.");
+    else P.table([{w:92},{w:62},{w:P.CW-92-62-62-100},{w:62},{w:100}],L.map(e=>({c:[D(e.d).toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}),e.h?evH(e.h)+(e.f?" à "+evH(e.f):""):"journée",e.t,EV_C[e.c]||"",evQui(e.q,p1,p2)||"non précisé"]})),{head:["Date","Heure","Événement","Type","Prévu pour"]});
   }
   /* Frais */
   if(on("dz_fra")){ const pg=P.page(); SEC.push(["Frais partagés",pg]); P.h1("Frais partagés");
@@ -2314,7 +2483,7 @@ async function dzBuild(){
   return {bad:PHB.length,bytes:P.bytes("Mon dossier – page {p}/{n} – créé le "+fd(new Date())+" avec Entre Deux Toits","Mon dossier"),n:P.pages.length};
 }
 async function dzMake(){ dzKeep(); const on=id=>{ const e=document.getElementById(id); return !!(e&&e.checked); };
-  if(![ "dz_cal","dz_fra","dz_pen","dz_jou","dz_con","dz_fic","dz_pho"].some(on) && !dzVal("dz_in") && !dzVal("dz_pj")){ toast("Choisissez au moins une partie."); return; }
+  if(![ "dz_cal","dz_evt","dz_fra","dz_pen","dz_jou","dz_con","dz_fic","dz_pho"].some(on) && !dzVal("dz_in") && !dzVal("dz_pj")){ toast("Choisissez au moins une partie."); return; }
   let r; try{ r=await dzBuild(); }catch(e){ toast("Le PDF n'a pas pu être créé. Réessayez."); return; }
   const name="mon-dossier-"+iso(new Date())+".pdf"; DZ_PDF={blob:new Blob([r.bytes],{type:"application/pdf"}),name};
   stat("dossier-pdf","Mon dossier en PDF créé",true);
@@ -2796,6 +2965,7 @@ function legal(){ const d=document.createElement("div"); d.className="lock"; d.s
   <h3 class="sub">Éditeur</h3><p>2A FORMATION, entreprise individuelle d'Alexandre BIGOT, 2885 route de Saint-Papoul, 11400 Castelnaudary. SIRET 897 695 235 00019. Directeur de la publication : Alexandre BIGOT. Téléphone : 04 34 23 25 94. Contact : 2aa.formation@gmail.com. Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone : +1 877 448 4820.</p>
   <h3 class="sub">Vos données restent sur votre téléphone</h3><p>Pas de compte, pas de cookie, pas de publicité : aucune de vos données n'est envoyée à un serveur. Ce que vous saisissez (messages, calendrier, frais, fiche enfant, documents) est enregistré uniquement sur votre téléphone. Avec un code, ces données sont chiffrées. L'éditeur n'y a jamais accès.</p>
   <h3 class="sub">Partage du calendrier</h3><p>Si vous partagez votre calendrier de garde, le lien et le QR code sont fabriqués sur votre téléphone. Ils contiennent le rythme, la zone de vacances et les jours modifiés à venir, sans prénom ni adresse. Cette partie du lien (après le signe #) n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent. Le QR code est fabriqué par la bibliothèque libre qrcode-generator (Kazuhiko Arase, licence MIT), hébergée avec l'appli.</p>
+  <h3 class="sub">Événements de l'enfant</h3><p>Les événements que vous notez (rendez-vous, réunions, spectacles…) restent sur votre téléphone. Si vous en choisissez pour le lien du calendrier, le lien contient leur date, leur heure, leur intitulé, leur type, « qui y va » et, si vous le choisissez, leur lieu ; jamais vos notes. Les rendez-vous de santé n'y sont mis que si vous les cochez. Comme le reste du lien, ces informations sont placées après le signe # et ne sont jamais envoyées au serveur.</p>
   <h3 class="sub">Partage des frais</h3><p>Si vous partagez vos frais, le lien et le QR code sont aussi fabriqués sur votre téléphone. Ils contiennent, pour chaque dépense choisie, l'intitulé tel que vous l'avez écrit, le montant, la date, qui a payé et le partage, avec un numéro qui évite de la compter deux fois. Jamais les justificatifs (photos, PDF). Comme pour le calendrier, cette partie du lien n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent.</p>
   <h3 class="sub">Partage de la fiche enfant</h3><p>Si vous partagez la fiche enfant, le lien et le QR code sont fabriqués de la même façon, sur votre téléphone. Ils contiennent seulement les lignes que vous cochez. Les lignes de santé (médecin, allergies, traitement), d'identité (prénom et nom, date de naissance) et les personnes à contacter sont décochées au départ. Cette partie du lien n'est jamais envoyée au serveur, mais toute personne qui reçoit le lien peut la lire : envoyez-le seulement à l'autre parent.</p>
   <h3 class="sub">Vos recherches restent sur votre téléphone</h3><p>L\'annuaire des contacts et la liste des communes sont intégrés à l\'appli : la recherche des contacts proches se fait sur votre téléphone, sans connexion. Les messages que vous envoyez passent par l\'application de votre choix (SMS, WhatsApp, mail), qui a ses propres règles.</p>
@@ -2867,7 +3037,10 @@ function a11yBox(){ const d=document.createElement("div"); d.className="lock"; d
 function demoLoad(){ const t=new Date(), j=n=>new Date(t.getFullYear(),t.getMonth(),t.getDate()-n,12), fdt=(n,h)=>{ const x=j(n); x.setHours(h,12); return x.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}); }, fdj=n=>j(n).toLocaleDateString("fr-FR"), ym=n=>{ const x=new Date(t.getFullYear(),t.getMonth()-n,1,12); return iso(x).slice(0,7); };
   let ven=j(0); while(ven.getDay()!==5) ven=new Date(ven.getTime()-DAY); const r=new Date(t.getTime()+10*DAY);
   Object.assign(ME,{prenom:"Camille",cp:"69003",ville:"Lyon",lat:45.7597,lon:4.8422,enf:"Léa et Tom",horsZone:false,bk:iso(t),bkRef:iso(t)});
-  Object.assign(G,{p1:"Moi",p2:"Sam",r:"alt",j:"5",z:"A",d:iso(ven),w:"1",v:"1",pv:"moitie",ev:"quinzaine",cl:"2",cy:"",ex:{[iso(new Date(t.getTime()+12*DAY))]:1},fm:"",fp:"",an:[{d:iso(new Date(t.getTime()+19*DAY)).slice(5),r:"p1",n:"Léa"}]});
+  Object.assign(G,{p1:"Moi",p2:"Sam",r:"alt",j:"5",z:"A",d:iso(ven),w:"1",v:"1",pv:"moitie",ev:"quinzaine",cl:"2",cy:"",ex:{[iso(new Date(t.getTime()+12*DAY))]:1},fm:"",fp:"",an:[{d:iso(new Date(t.getTime()+19*DAY)).slice(5),r:"p1",n:"Léa"}],
+    evt:[{k:"demo01",d:iso(new Date(t.getTime()+3*DAY)),h:"18:00",f:"19:30",t:"Réunion parents-professeurs",c:"eco",l:"École des Tilleuls",q:"3",n:"Apporter le carnet de liaison",a:0},
+         {k:"demo02",d:iso(new Date(t.getTime()+8*DAY)),h:"17:30",f:"",t:"Rendez-vous chez le dentiste",c:"san",l:"",q:"1",n:"",a:0},
+         {k:"demo03",d:iso(new Date(t.getTime()+16*DAY)),h:"15:00",f:"",t:"Spectacle de danse de Léa",c:"act",l:"Salle des fêtes",q:"2",n:"",a:0,r:1}]});
   frais=[{l:"Cantine du mois",d:fdj(1),p:1,s:50,m:84.6},{l:"Sortie scolaire au musée",d:fdj(6),p:2,s:50,m:12,o:1},{l:"Licence de judo de Tom",d:fdj(15),p:2,s:50,m:120},{l:"Lunettes de Léa (reste à charge)",d:fdj(28),p:1,s:50,m:60}]; FSH={}; fKeys();
   journal=[{d:fdt(2,18),th:"🎒 École",t:"Bonjour,\nLa réunion parents-professeurs de Léa a lieu jeudi à 18 h. Peux-tu me dire si tu viens ?\nMerci."},{d:fdt(9,20),th:"🔁 Passage",t:"Bonjour,\nJ'ai mis dans le sac de Tom : son kimono et ses chaussons. Peux-tu me rendre son manteau au prochain passage ?\nMerci."}];
   brouillons=[{h:"",d:fdt(1,22),t:"Tu oublies TOUJOURS le carnet de liaison !!!"}];
