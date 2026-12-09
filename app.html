@@ -770,7 +770,7 @@ const PATHS = {
     ["Divorce devant le juge",`<p>En cas de désaccord, ou si l'un des époux le choisit. L'avocat est obligatoire. Le juge fixe les mesures pour les enfants. L'époux qui engage la procédure paie la contribution de 50 €, sauf s'il a l'aide juridictionnelle.</p><p class="meta">Art. 1635 bis Q CGI</p>`],
     ["Financer l'avocat",`<p>L'aide juridictionnelle peut prendre en charge tout ou partie des frais.</p><button class="lnk" style="border:0;cursor:pointer" onclick="dOpen('avocat')">⚖️ Fiche avocat et aide</button>`]
   ]},
-  violences:{i:"🛟",c:"#c92a2a",t:"Il y a des violences, ou j'ai peur",s:"Un parcours protégé, sans médiation",alert:`<div class="alert"><b>En danger maintenant ?</b> Appelez le <b>17</b> ou le <b>112</b>. Si vous ne pouvez pas parler : SMS au <b>114</b>.<br>Écoute anonyme et gratuite, 24 h/24 : <b>3919</b>. Enfant en danger : <b>119</b>.</div>`,steps:[
+  violences:{i:"🛟",c:"#c92a2a",t:"Il y a des violences, ou j'ai peur",s:"Un parcours protégé, sans médiation",alert:`<div class="alert"><b>En danger maintenant ?</b> Appelez le <b>17</b> ou le <b>112</b>. Si vous ne pouvez pas parler : SMS au <b>114</b>.<br>Écoute anonyme et gratuite, 24 h/24 : <b>3919</b>. Enfant en danger : <b>119</b>.<br>✕ <b>Sortie rapide</b>, en haut à droite : ferme l'appli d'un geste et affiche un site météo, si quelqu'un regarde votre écran.</div>`,steps:[
     ["La médiation n'est pas adaptée",`<p>Quand des violences sont invoquées, ou en cas d'emprise manifeste d'un parent sur l'autre, le juge ne peut ni vous proposer ni vous imposer une médiation. Vous n'avez pas à négocier un accord avec l'autre parent.</p><p class="meta">Art. 373-2-10 C. civ.</p>`],
     ["Demander une ordonnance de protection",`<p>En cas de violences dans le couple, ou de la part d'un ex-conjoint ou ex-partenaire, même sans vie commune, lorsqu'elles vous mettent en danger, vous ou vos enfants, le JAF peut, en urgence (décision en 6 jours au plus) et même sans plainte : interdire le contact, attribuer le logement, fixer la résidence des enfants, permettre de cacher votre adresse. Cette demande est gratuite : la contribution de 50 € n'est pas due.</p><p>En cas de danger grave et immédiat, le procureur peut aussi demander, avec votre accord, une <b>ordonnance provisoire de protection immédiate</b>, délivrée dans les 24 heures, en attendant l'ordonnance de protection.</p><p>Si c'est l'enfant qui est en danger : appelez le <b>119</b> (Allô Enfance en danger, gratuit, 24 h/24). Le juge des enfants peut être saisi.</p><p class="meta">Art. 515-9 à 515-13-1 C. civ.</p>${lk("viol")}`],
     ["Garder les traces",`<p>Messages, mails, certificats médicaux, attestations. Vous pouvez les ranger dans le coffre-fort de l'appli, protégé par un code.</p><button class="lnk" style="border:0;cursor:pointer" onclick="goTab('outils');oOpen('coffre')">🔒 Mon coffre-fort</button>`],
@@ -863,7 +863,7 @@ const M = {
 };
 const FALC = {
   violences:{s:"Des solutions pour vous protéger, vous et vos enfants",
-    alert:`<div class="alert"><p><b>Vous êtes en danger maintenant ?</b></p><p>Appelez le <b>17</b>. C'est la police ou la gendarmerie.</p><p>Vous pouvez aussi appeler le <b>112</b>. C'est le numéro des urgences.</p><p>Vous ne pouvez pas parler ?</p><p>Envoyez un SMS au <b>114</b>.</p><p>Vous voulez parler à quelqu'un ?</p><p>Appelez le <b>3919</b>.</p><p>C'est gratuit.</p><p>Vous pouvez rester anonyme. Anonyme veut dire : sans donner votre nom.</p><p>On vous répond le jour et la nuit.</p><p>Un enfant est en danger ?</p><p>Appelez le <b>119</b>.</p></div>`,
+    alert:`<div class="alert"><p><b>Vous êtes en danger maintenant ?</b></p><p>Appelez le <b>17</b>. C'est la police ou la gendarmerie.</p><p>Vous pouvez aussi appeler le <b>112</b>. C'est le numéro des urgences.</p><p>Vous ne pouvez pas parler ?</p><p>Envoyez un SMS au <b>114</b>.</p><p>Vous voulez parler à quelqu'un ?</p><p>Appelez le <b>3919</b>.</p><p>C'est gratuit.</p><p>Vous pouvez rester anonyme. Anonyme veut dire : sans donner votre nom.</p><p>On vous répond le jour et la nuit.</p><p>Un enfant est en danger ?</p><p>Appelez le <b>119</b>.</p><p>Quelqu'un regarde votre écran ?</p><p>Touchez <b>✕ Sortie rapide</b>, en haut à droite.</p><p>L'appli se ferme. Un site météo s'affiche à la place.</p></div>`,
     steps:[
     ["Vous n'avez pas à faire de médiation",`La **médiation**, c'est une rencontre entre les 2 parents et une personne neutre.
 Cette personne aide les parents à se mettre d'accord.
@@ -2380,7 +2380,7 @@ function PdfDoc(){
      am / re: qui a amené / qui a récupéré (CB_P), af: oublis (CB_AF), ao: autre oubli (40), r: remarque (200), a: noté le (ms), m: modifié le (ms),
      ms: date du message écrit à ce sujet depuis l'appli }.
    CB.h : habitudes {a:{h,l}, d:{h,l}} ; CB.ig : passages prévus marqués « pas de passage ce jour-là » ; CB.u : 1 dès le premier passage noté
-   (compteur anonyme envoyé une seule fois, rappel de l'accueil) ; CB.x : jour où « Pas maintenant » a été touché sur l'accueil.
+   (compteur anonyme envoyé une seule fois, rappel de l'accueil) ; CB.x : jour où « Pas maintenant » a été touché sur l'accueil ; CB.nr : 1 si le parent a demandé « Ne plus me le demander » (mise à jour 37).
    Jamais dans un lien, ni dans l'agenda ; dans « Mon dossier » seulement si le parent le coche. Pas de nom de tiers, pas d'adresse. */
 let CB={l:[],h:{a:{h:"18:00",l:"moi"},d:{h:"18:00",l:"aut"}},ig:{},u:0,x:""}, CBF=null, CBM=null, CBE=null, CB_HID=new Set();
 const CB_MAX=500;
@@ -2418,13 +2418,14 @@ function cbStamp(ms){ const d=new Date(ms); return d.toLocaleDateString("fr-FR")
 
 /* --- L'écran --- */
 function carnetHTML(){ setTimeout(cbInit,0); return `
-  <div class="card"><p style="margin:0;color:var(--ink)">Pour vous souvenir de chaque passage, en restant sur les faits. Notez aussi ceux qui se passent bien : un toucher suffit. Tout reste sur votre téléphone, rien n'est envoyé.</p></div>
+  <div class="card"><p style="margin:0;color:var(--ink)">Pour vous souvenir de chaque passage, en restant sur les faits. Notez aussi ceux qui se passent bien : « ✓ Comme prévu » suffit, en un toucher. Tout reste sur votre téléphone, rien n'est envoyé.</p></div>
   <div class="card" id="cb_todo"></div>
   <div class="card" id="cb_fcard" style="display:none"><div id="cb_form"></div></div>
   <div class="card"><h2>📒 Passages notés</h2><div id="cb_bil"></div><div id="cb_list"></div>
     <div class="actions"><button class="btn ghost" onclick="cbEdit('new')">＋ Noter un passage non prévu</button></div></div>
   <details class="card"><summary style="cursor:pointer;font-weight:700">⚙️ Mes habitudes</summary>
     <p class="meta" style="margin:6px 0 4px">L'heure et le lieu habituels, pour pré-remplir chaque passage. Le calendrier de garde ne connaît pas les heures.</p>
+    <label class="ck" for="cb_nr" style="margin-top:8px"><input type="checkbox" id="cb_nr" ${CB.nr?"":"checked"} onchange="cbNoAsk(!this.checked)"><span>Me demander sur l'accueil si les passages se sont bien passés</span></label>
     ${["a","d"].map(s=>`<p style="margin:10px 0 0;color:var(--ink)"><b>${s==="a"?"Quand l'enfant arrive chez vous":"Quand l'enfant part chez l'autre parent"}</b></p>
     <div class="two"><div><label for="cb_h${s}">Heure</label><input type="time" id="cb_h${s}" value="${esc((CB.h[s]||{}).h||"")}" onchange="cbHab('${s}','h',this.value)"></div>
     <div><label for="cb_l${s}">Lieu</label><select id="cb_l${s}" onchange="cbHab('${s}','l',this.value)">${Object.entries(CB_L).map(([k,v])=>`<option value="${k}" ${(CB.h[s]||{}).l===k?"selected":""}>${k==="aut"?"Chez l'autre parent":v}</option>`).join("")}</select></div></div>`).join("")}
@@ -2441,10 +2442,10 @@ function cbInit(){ CBF=null; cbRender(); }
 function cbHab(s,f,v){ if(f==="h"&&v&&!cbHm.test(v)) return; CB.h[s]=Object.assign({h:"",l:s==="a"?"moi":"aut"},CB.h[s]||{},{[f]:v}); scheduleSave(); }
 function cbRender(){ const td=document.getElementById("cb_todo"); if(!td) return;
   const T=cbTodo(), nx=cbNext();
-  td.innerHTML=`<h2>🔁 À noter</h2>`+(T.length?T.map(c=>{ const h=(CB.h[c.s]||{}).h;
+  td.innerHTML=`<h2>🔁 À noter</h2>`+(T.length>1?`<div class="actions" style="margin:0 0 6px"><button class="btn ghost" onclick="cbQuick([${T.map(c=>`'${c.d}${c.s}'`).join(",")}])">✓ Tous comme prévu (${T.length})</button></div>`:"")+(T.length?T.map(c=>{ const h=(CB.h[c.s]||{}).h;
       return `<div class="evr"><p style="margin:0"><b>${esc(cbDay(c.d))}</b>${c.d===iso(cbToday())?" <span class='evtag'>aujourd'hui</span>":""}</p>
       <p style="margin:2px 0 0;color:var(--ink)">${esc(cbSens(c))}${h?" · prévu "+cbH(h):""}</p>
-      <p style="margin:4px 0 0"><button class="btn ghost" style="padding:6px 12px" onclick="cbEdit('c:${c.d}${c.s}')" aria-label="Noter ce passage : ${esc(cbDay(c.d,true))}">Noter ce passage</button> <button class="back" style="padding:4px 0" onclick="cbIgnore('${c.d}${c.s}')" aria-label="Pas de passage ce jour-là : ${esc(cbDay(c.d,true))}">Pas de passage ce jour-là</button></p></div>`; }).join("")
+      <p style="margin:4px 0 0"><button class="btn main" style="padding:6px 12px" onclick="cbQuick(['${c.d}${c.s}'])" aria-label="Comme prévu : ${esc(cbDay(c.d,true))}">✓ Comme prévu</button> <button class="btn ghost" style="padding:6px 12px" onclick="cbEdit('c:${c.d}${c.s}')" aria-label="Préciser ce passage : ${esc(cbDay(c.d,true))}">Préciser</button> <button class="back" style="padding:4px 0" onclick="cbIgnore('${c.d}${c.s}')" aria-label="Pas de passage ce jour-là : ${esc(cbDay(c.d,true))}">Pas de passage ce jour-là</button></p></div>`; }).join("")
     :`<p class="meta" style="margin:2px 0 0">Rien à noter pour l'instant.</p>`)+
     (nx?`<p class="meta" style="margin:8px 0 0">Prochain passage prévu : ${esc(cbDay(nx.d,true))}, ${esc(cbSens(nx).replace(/^L'enfant/,"l'enfant"))}.</p>`:"")+
     `<p class="meta" style="margin:6px 0 0">Les passages des 14 derniers jours, selon votre calendrier de garde. <button class="back" style="padding:0" onclick="oOpen('garde')">Le calendrier n'est pas juste ? Réglez-le</button></p>`;
@@ -2463,6 +2464,20 @@ function cbRow(x){ const af=cbAff(x);
     ${x.r?`<p style="margin:2px 0 0;color:var(--ink)">« ${esc(x.r)} »</p>`:""}
     <p class="meta" style="margin:2px 0 0">Noté le ${esc(cbStamp(x.a))}${x.m?" · modifié le "+esc(cbStamp(x.m)):""}${x.ms?" · message écrit le "+esc(x.ms):""}${x.pr?"":" · passage non prévu au calendrier"}</p>
     <p style="margin:2px 0 0"><button class="back" style="padding:4px 0" onclick="cbEdit('${x.k}')" aria-label="Modifier : passage du ${esc(cbDay(x.d,true))}">Modifier</button> · <button class="back" style="padding:4px 0" onclick="cbDel('${x.k}')" aria-label="Supprimer : passage du ${esc(cbDay(x.d,true))}">Supprimer</button>${x.st!=="ok"||af.length?` · <button class="back" style="padding:4px 0" onclick="cbMsg('${x.k}')" aria-label="Écrire un message à ce sujet : passage du ${esc(cbDay(x.d,true))}">Écrire un message à ce sujet</button>`:""}</p></div>`; }
+/* Mise à jour 37 : noter « comme prévu » en un toucher (un ou plusieurs passages prévus), sans ouvrir le formulaire */
+function cbQuick(ids){ const t=iso(cbToday()); let n=0;
+  for(const id of ids){ const d=String(id).slice(0,10), s=String(id).slice(10); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^[ad]$/.test(s)||d>t||!cbChanges(D(d),D(d)).some(c=>c.s===s)) continue;
+    if(cbList().some(p=>p.d===d&&p.s===s)) continue; if(cbList().length>=CB_MAX){ toast(`${CB_MAX} passages au plus : supprimez les plus anciens.`); break; }
+    const h=CB.h[s]||{}; CB.l.push({k:cbKey(),d,s,pr:1,st:"ok",hp:h.h||"",hr:"",pv:"",nl:"",l:h.l||(s==="a"?"moi":"aut"),lp:"",am:s==="a"?"aut":"moi",re:s==="a"?"moi":"aut",af:[],ao:"",r:"",e:"",a:Date.now()}); n++; }
+  if(!n) return;
+  if(!CB.u){ CB.u=1; stat("carnet-passages","Carnet des passages : premier passage noté",true); }
+  scheduleSave(); cbRender(); if(!document.getElementById("v-accueil").classList.contains("hide")) aRender();
+  toast(n>1?`${n} passages notés : comme prévu.`:"Passage noté : comme prévu."); }
+/* Rappel de l'accueil : passages prévus non notés depuis le premier passage noté (14 derniers jours au plus) */
+function cbAsk(){ if(!CB.u||CB.nr) return []; const t=cbToday(), k=iso(t), L=cbList(); if(!L.length) return [];
+  const d0=L.map(x=>x.d).sort()[0], nowM=new Date().getHours()*60+new Date().getMinutes();
+  return cbTodo().filter(c=>c.d>=d0&&(c.d!==k||nowM>=(cbMin((CB.h[c.s]||{}).h)??18*60))); }
+function cbNoAsk(v){ CB.nr=v?1:0; scheduleSave(); if(v) toast("C'est noté : l'accueil ne vous le demandera plus. Pour le remettre : Outils › Carnet des passages › Mes habitudes."); aRender(); }
 function cbIgnore(id){ CB.ig=CB.ig||{}; CB.ig[id]=1; const ks=Object.keys(CB.ig).sort(); if(ks.length>60) ks.slice(0,ks.length-60).forEach(k=>delete CB.ig[k]); scheduleSave(); cbRender(); toast("C'est noté : ce jour-là n'apparaît plus dans « À noter »."); }
 
 /* --- Le formulaire --- */
@@ -2571,12 +2586,18 @@ function cbDanger(t){ return srNorm(t).split(/[^a-z0-9_]+/).filter(Boolean).some
 function cbDangerHTML(){ return `<div class="alert" style="margin-top:8px"><b>Vous ou l'enfant êtes en danger ?</b><br>En urgence : <a href="tel:17">17</a> ou <a href="tel:112">112</a>. Si vous ne pouvez pas parler : <a href="sms:114">SMS au 114</a>. Violences : <a href="tel:3919">3919</a> (gratuit, anonyme, 24 h/24). Enfant en danger : <a href="tel:119">119</a>.<br>Dans le carnet, notez ce que vous avez vu ou entendu vous-même, avec l'heure. Pour la suite (plainte, juge, protection), le Parcours protégé et un Point-justice (<a href="tel:3039">30 39</a>) peuvent vous aider.
   <div class="actions" style="margin-top:8px"><button class="btn main" onclick="goTab('demarches');dOpen('violences')">🛟 Parcours protégé</button></div></div>`; }
 /* --- Accueil : rappel discret, seulement pour qui utilise déjà le carnet --- */
-function cbBox(){ if(!CB.u||DEMO&&!cbList().length) return ""; const t=cbToday(), k=iso(t); if(CB.x===k) return "";
-  const nowM=new Date().getHours()*60+new Date().getMinutes();
-  const c=cbChanges(new Date(t.getTime()-DAY),t).filter(c=>!cbNoted(c)&&!(CB.ig||{})[c.d+c.s]&&(c.d!==k||nowM>=(cbMin((CB.h[c.s]||{}).h)??18*60))).pop();
-  if(!c) return "";
-  return `<div class="card" style="border-left:6px solid var(--relais)"><b>🔁 Le passage ${c.d===k?"d'aujourd'hui":"d'hier"} : le noter ?</b><p style="margin:4px 0 0">${esc(cbSens(c))}. Un toucher suffit s'il s'est passé comme prévu.</p>
-    <div class="actions"><button class="btn ghost" onclick="goTab('outils');oOpen('carnet');setTimeout(()=>cbEdit('c:${c.d}${c.s}'),50)">Noter</button><button class="btn ghost" onclick="CB.x=iso(cbToday());scheduleSave();aRender()">Pas maintenant</button></div></div>`; }
+function cbBox(){ if(!CB.u||CB.nr||DEMO&&!cbList().length) return ""; const t=cbToday(), k=iso(t); if(CB.x===k) return "";
+  const L=cbAsk(); if(!L.length) return "";
+  const ids=L.map(c=>`'${c.d}${c.s}'`).join(","), hier=iso(new Date(t.getTime()-DAY));
+  const quand=c=>c.d===k?"d'aujourd'hui":c.d===hier?"d'hier":"du "+cbDay(c.d);
+  const pas=`<button class="btn ghost" onclick="CB.x=iso(cbToday());scheduleSave();aRender()">Pas maintenant</button>`;
+  const non=`<p style="margin:8px 0 0"><button class="back" style="padding:0" onclick="cbNoAsk(1)">Ne plus me le demander</button></p>`;
+  if(L.length===1){ const c=L[0], h=(CB.h[c.s]||{}).h;
+    return `<div class="card" style="border-left:6px solid var(--relais)"><b>🔁 Le passage ${quand(c)} s'est bien passé ?</b><p style="margin:4px 0 0">${esc(cbSens(c))}${h?" · prévu "+cbH(h):""}.</p>
+    <div class="actions"><button class="btn main" onclick="cbQuick([${ids}])">✓ Oui, comme prévu</button><button class="btn ghost" onclick="goTab('outils');oOpen('carnet');setTimeout(()=>cbEdit('c:${c.d}${c.s}'),50)">Non, je précise</button>${pas}</div>${non}</div>`; }
+  return `<div class="card" style="border-left:6px solid var(--relais)"><b>🔁 ${L.length} passages non notés : tout s'est passé comme prévu ?</b>
+    <ul style="margin:6px 0 0;padding-left:20px">${L.slice().reverse().map(c=>`<li>${esc(cbDay(c.d))} · ${esc(cbSens(c).replace(/^L'enfant/,"l'enfant"))}</li>`).join("")}</ul>
+    <div class="actions"><button class="btn main" onclick="cbQuick([${ids}])">✓ Oui pour les ${L.length}</button><button class="btn ghost" onclick="goTab('outils');oOpen('carnet')">Non, je précise</button>${pas}</div>${non}</div>`; }
 
 /* --- L'écran « Mon dossier » --- */
 let DZ={dest:"juge"}, DZX={j:new Set(),f:new Set(),e:new Set(),c:new Set()}, DZ_PDF=null, DZP={}; /* DZP : photos cochées ou décochées à la main */
@@ -2854,7 +2875,7 @@ function fd(d){ return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric
 function aRender(){
   hello.textContent = ME.prenom ? `Bonjour ${ME.prenom} 👋` : "Bonjour 👋";
   const box=document.getElementById("a-content");
-  if(!ME.prenom){ box.innerHTML=`<div class="hero"><h2>Bienvenue 👋</h2><p>Trois informations pour adapter l'appli. Elles restent sur votre téléphone.</p></div>
+  if(!ME.prenom){ box.innerHTML=`<div class="hero"><h2>Bienvenue 👋</h2><p>Trois informations pour adapter l'appli. Elles restent sur votre téléphone.</p><p class="meta" style="margin:8px 0 0">✕ <b>Sortie rapide</b>, en haut à droite : ferme l'appli d'un geste et affiche un site météo, si quelqu'un regarde votre écran.</p></div>
     <div class="card"><label>Votre prénom</label><input id="m_p" placeholder="Camille" value="${esc(ME.prenomOld||"")}">
     <label>Votre code postal <em>— pour la zone de vacances et les contacts proches</em></label><input id="m_c" inputmode="numeric" maxlength="5" placeholder="31290" value="${esc(ME.cp||"")}" oninput="cpLook(this.value)">
     <select id="m_v" style="margin-top:6px;display:none"></select>
