@@ -28,24 +28,25 @@
 }
 *{box-sizing:border-box}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media print{:root{--ts:1!important}}
+@media print{:root{--ts:1!important}.phone{height:auto!important}main{overflow:visible!important}}
 .tsz{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
 .tsz button{border:1px solid var(--line);background:var(--phone);color:var(--ink);border-radius:12px;padding:10px 6px;cursor:pointer;font-weight:600;line-height:1.2}
 .tsz button.on{border:2px solid var(--brand);background:var(--brand-soft)}
 .tsz button small{display:block;font-weight:400;color:var(--soft);font-size:calc(12px*var(--ts))}
 .tsprev{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:4px 0 10px;color:var(--ink)}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--ts))/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.phone{max-width:420px;margin:16px auto;background:var(--phone);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.12);min-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
-@media (max-width:460px){.phone{margin:0;border-radius:0;min-height:100vh}}
+.phone{max-width:420px;margin:16px auto;background:var(--phone);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.12);height:calc(100vh - 32px);height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden}
+@media (max-width:460px){.phone{margin:0;border-radius:0;height:100vh;height:100dvh}}
 .proto{background:var(--warn-soft);color:var(--warn);font-size:calc(12px*var(--ts));text-align:center;padding:6px 12px}
 header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
 header h1{font-size:calc(19px*var(--ts));margin:0}
 header small{display:block;color:var(--soft);font-weight:400;font-size:calc(12px*var(--ts))}
 .exit{border:0;background:#c92a2a;color:#fff;border-radius:999px;padding:7px 12px;font-weight:600;font-size:calc(13px*var(--ts));cursor:pointer}
-main{flex:1;padding:4px 16px 90px;overflow:auto}
-nav.bottom{position:sticky;bottom:0;display:flex;border-top:1px solid var(--line);background:var(--phone)}
+header{flex:none}
+main{flex:1;min-height:0;padding:4px 16px 28px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+nav.bottom{flex:none;display:flex;border-top:1px solid var(--line);background:var(--phone);padding-bottom:env(safe-area-inset-bottom)}
 nav.bottom button{flex:1;border:0;background:none;padding:10px 0 12px;color:var(--soft);font-size:calc(12.5px*var(--ts));cursor:pointer}
-nav.bottom button span{display:block;font-size:calc(20px*var(--ts))}
+nav.bottom button span{display:block;font-size:min(calc(20px*var(--ts)),24px)}
 nav.bottom button.on{color:var(--brand);font-weight:600}
 .seg{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:6px 0 12px}
 .seg button{white-space:nowrap;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:calc(13px*var(--ts));cursor:pointer}
@@ -61,7 +62,7 @@ nav.bottom button.on{color:var(--brand);font-weight:600}
 .chip{border:1px dashed var(--c,var(--brand));color:var(--ink);background:none;border-radius:999px;padding:5px 10px;font-size:calc(12.5px*var(--ts));cursor:pointer}
 label{display:block;font-weight:600;font-size:calc(13px*var(--ts));margin:10px 0 4px}
 label em{font-weight:400;color:var(--soft);font-style:normal}
-input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--phone)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:max(16px,calc(15px*var(--ts)));color:var(--ink);background:var(--phone)}
 textarea{min-height:70px;resize:vertical}
 .row{display:flex;gap:8px;align-items:center}
 .tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -245,7 +246,40 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .qd-empty{color:var(--soft);font-size:calc(14px*var(--ts));padding:10px 2px}
 .qd-tab.on:not([style]){color:var(--phone)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .qd-group h3,:root:not([data-theme="light"]) .qd-row .b:not([style]){color:color-mix(in srgb,var(--gc) 45%,#fff)}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.main,:root:not([data-theme="light"]) .seg button.on,:root:not([data-theme="light"]) .tog button.on{color:#11141b}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.main,:root:not([data-theme="light"]) .seg button.on,:root:not([data-theme="light"]) .tog button.on,:root:not([data-theme="light"]) .nextbtn{color:#11141b}}
+/* Mise à jour 36 : navigation plus simple */
+.mseg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.mseg button{grid-column:span 3;white-space:normal;border-radius:12px;padding:9px 8px;line-height:1.25;font-weight:600;text-align:center;min-height:44px}
+.mseg button.big{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 6px;min-height:84px}
+.mseg .mi{font-size:min(calc(22px*var(--ts)),28px);line-height:1}
+#d-path > .back,#o-tool > .back{position:sticky;top:-4px;z-index:3;display:flex;align-items:center;gap:8px;width:calc(100% + 32px);margin:-4px -16px 10px;padding:10px 16px;background:var(--phone);border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+.bk-a{font-size:26px;line-height:1;color:var(--brand);font-weight:700}
+.bk-t{min-width:0;display:flex;flex-direction:column}
+.bk-t b{color:var(--brand);font-size:min(calc(14px*var(--ts)),16px)}
+.bk-t small{font-weight:400;color:var(--soft);font-size:min(calc(12.5px*var(--ts)),15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.bottom button.on span{background:var(--brand-soft);border-radius:999px;margin:0 auto 2px;width:min(64px,80%);padding:2px 0}
+#d-path *,#o-tool *{scroll-margin-top:64px}
+.two > *,.two input{min-width:0}
+.themes{grid-template-columns:repeat(auto-fill,minmax(min(100%,80px),1fr))}
+.th{min-width:0;overflow-wrap:anywhere}
+.row:has(> #tv){flex-wrap:wrap;gap:6px}
+#tv{flex:none}
+.stepnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.nextbtn{margin-left:auto;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:min(calc(14px*var(--ts)),17px);cursor:pointer;min-height:40px}
+.cafd{margin:6px 0 14px}
+.cafd > summary{list-style:none;width:100%}
+.cafd > summary::-webkit-details-marker{display:none}
+.cafchev{margin-left:auto;font-size:22px;color:var(--soft);transition:transform .2s}
+.cafd[open] .cafchev{transform:rotate(90deg)}
+/* Barre du haut et barre du bas fixes : tailles plafonnées pour laisser la place au contenu quand le texte est agrandi */
+header>div:first-child{min-width:0;flex:1}
+header h1{font-size:min(calc(19px*var(--ts)),19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(calc(12px*var(--ts)),14px)}
+.exit{font-size:13px;white-space:nowrap}
+.srbtn{font-size:14px}
+.demo{font-size:min(calc(13.5px*var(--ts)),15px)}
+.bottom button{font-size:min(calc(12.5px*var(--ts)),14px)}
+@media (max-width:389px){header h1{font-size:16.5px}}
 </style>
 </head>
 <body>
@@ -263,10 +297,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
   <main id="main">
     <!-- ===== MESSAGES ===== -->
     <section id="v-messages" class="hide">
-      <div class="seg" id="seg">
-        <button data-s="ecrire" class="on" aria-pressed="true">✍️ Écrire</button>
-        <button data-s="relire" aria-pressed="false">🔍 Relire mon texte</button>
-        <button data-s="repondre" aria-pressed="false">🛡️ Répondre à un message tendu</button>
+      <div class="seg mseg" id="seg">
+        <button data-s="ecrire" class="on big" aria-pressed="true"><span class="mi" aria-hidden="true">✍️</span>Écrire un message</button>
+        <button data-s="repondre" class="big" aria-pressed="false"><span class="mi" aria-hidden="true">🛡️</span>Répondre à un message tendu</button>
+        <button data-s="relire" class="big" aria-pressed="false"><span class="mi" aria-hidden="true">🔍</span>Relire mon texte</button>
         <button data-s="defouloir" aria-pressed="false">💭 Défouloir</button>
         <button data-s="journal" aria-pressed="false">📒 Journal</button>
       </div>
@@ -395,9 +429,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
         <h2 style="font-size:calc(18px*var(--ts));margin:6px 0 4px">Où en êtes-vous ?</h2>
         <p class="meta" style="margin:0 0 12px">Choisissez la situation la plus proche. Vous pourrez changer à tout moment.</p>
         <div class="paths" id="paths"></div>
-        <div id="d-caf"></div>
         <h3 class="sub">Fiches utiles</h3>
         <div class="paths" id="fiches"></div>
+        <div id="d-caf"></div>
       </div>
       <div id="d-path" class="hide">
         <button class="back" onclick="dHome()">‹ Retour</button>
@@ -546,9 +580,12 @@ let theme = "sante", tv = "tu", journal = [], brouillons = [], hidden = new Set(
 /* ---------- Navigation ---------- */
 document.getElementById("nav").onclick = e => {
   const b = e.target.closest("button"); if(!b) return;
+  const mn=document.getElementById("main"); if(mn) mn.scrollTop=0;
   document.querySelectorAll("#nav button").forEach(x=>{ x.classList.toggle("on",x===b); if(x===b) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
   ["accueil","messages","demarches","outils"].forEach(v=>document.getElementById("v-"+v).classList.toggle("hide",v!==b.dataset.v));
 };
+/* Retour / Fermer : revenir en haut de la liste */
+document.addEventListener("click", e => { if(e.target.closest("button.back")) requestAnimationFrame(()=>{ const mn=document.getElementById("main"); if(mn) mn.scrollTop=0; }); });
 document.getElementById("seg").onclick = e => {
   const b = e.target.closest("button"); if(!b) return; show(b.dataset.s);
 };
@@ -1339,7 +1376,7 @@ function setFalcDef(v){ FALC_DEF=FALC_ON=!!v; if(v) kvSet("falc",1); else kvDel(
 let dDone = {};
 /* Encadré « La CAF vous accompagne » (mise à jour 17, vérifié sur caf.fr et pension-alimentaire.caf.fr le 25/11/2026) – masqué en Nouvelle-Calédonie, Polynésie, Wallis-et-Futuna (pas de CAF) */
 function cafBox(){ if(estCOM()) return "";
-  return `<div class="card" data-tts style="border-left:6px solid var(--ok);margin-top:14px">${TTS}<h2>🤝 La CAF vous accompagne</h2>
+  return `<details class="cafd"><summary class="path" style="--c:var(--ok)"><span class="i">🤝</span><span><b>La CAF vous accompagne</b><small>Séances « Parents après la séparation », parcours en ligne, 3238</small></span><span class="cafchev" aria-hidden="true">›</span></summary><div class="card" data-tts style="border-left:6px solid var(--ok);margin-top:8px">${TTS}<h2>🤝 La CAF vous accompagne</h2>
   <p>Allocataire ou non, vous pouvez vous adresser à la CAF quand vous vous séparez.</p>
   <h3 class="sub">Les séances « Parents après la séparation »</h3>
   <p>Gratuites, anonymes et sans engagement. Elles se font en groupe avec d'autres parents, sans les enfants, et sont animées par des professionnels (juriste, médiateur familial, travailleur social). On y parle des réactions de l'enfant selon son âge, de la communication entre parents, des effets juridiques de la séparation et de la médiation. Venir à deux est conseillé, mais pas obligatoire.</p>
@@ -1352,9 +1389,13 @@ function cafBox(){ if(estCOM()) return "";
   <h3 class="sub">Le 3238 pour la pension alimentaire</h3>
   <p>C'est le numéro du service public des pensions alimentaires (Aripa), géré par la CAF et la MSA. Il répond du lundi au vendredi de 9 h à 16 h 30, au prix d'un appel local. Ayez sous la main votre numéro d'allocataire ou de sécurité sociale. Depuis l'étranger : +33 9 69 32 08 08.</p>
   <a class="lnk" href="tel:3238">📞 Appeler le 3238</a>${lk("aripa")}
-  <p class="meta" style="margin:8px 0 0">Vérifié sur caf.fr et pension-alimentaire.caf.fr le 25/11/2026.</p></div>`; }
+  <p class="meta" style="margin:8px 0 0">Vérifié sur caf.fr et pension-alimentaire.caf.fr le 25/11/2026.</p></div></details>`; }
 function pathCard(k,p){ return `<button class="path" style="--c:${p.c}" onclick="dOpen('${k}')"><span class="i">${p.i}</span><span><b>${p.t}</b><small>${p.s}</small>${FALC[k]?'<span class="ftag">Facile à lire</span>':""}</span></button>`; }
-function dHome(){
+let D_CUR=null, O_CUR=null;
+/* Barre « Retour » fixe en haut d'une fiche ou d'un outil, avec le nom de la page */
+function backBar(id,rub,t){ const b=document.querySelector("#"+id+" > .back"); if(!b) return; const tt=String(t||"").replace(/<[^>]+>/g,"").replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,"").trim();
+  b.innerHTML=`<span class="bk-a" aria-hidden="true">‹</span><span class="bk-t"><b><span class="vh">Retour à </span>${rub}</b>${tt?`<small><span class="vh">, page : </span>${esc(tt)}</small>`:""}</span>`; }
+function dHome(){ D_CUR=null;
   document.getElementById("paths").innerHTML = Object.entries(PATHS).map(([k,p])=>pathCard(k,p)).join("");
   document.getElementById("fiches").innerHTML = `<button class="path" style="--c:#c2410c" onclick="goTab('outils');oOpen('qui')"><span class="i">⚖️</span><span><b>Qui décide : un parent ou les deux ?</b><small>Médecin, école, papiers, photos…</small></span></button>` + Object.entries(FICHES).map(([k,p])=>pathCard(k,p)).join("");
   const cb=document.getElementById("d-com"); if(cb) cb.innerHTML=comBox();
@@ -1363,8 +1404,9 @@ function dHome(){
 }
 function dOpen(k){
   const p = PATHS[k]||FICHES[k], box=document.getElementById("d-content");
+  const dSame = D_CUR===k && !document.getElementById("d-path").classList.contains("hide");
   document.getElementById("d-home").classList.add("hide"); document.getElementById("d-path").classList.remove("hide");
-  document.getElementById("main").scrollTop=0;
+  if(!dSame) document.getElementById("main").scrollTop=0; D_CUR=k; backBar("d-path","Démarches",p&&p.t);
   if(p.builder){ box.innerHTML = builderHTML(); convGen(); return; }
   dDone[k] = dDone[k]||[];
   const F=FALC[k], fl=!!(F&&FALC_ON), steps=fl?F.steps.map(s=>[s[0],falcHTML(s[1])]):p.steps;
@@ -1376,10 +1418,12 @@ function dOpen(k){
     ${(fl?F.alert:p.alert)||""}
     ${steps.map((s,i)=>`<details class="step ${dDone[k].includes(i)?"done":""}" ${i===firstTodo(k,n)?"open":""}>
       <summary><span class="n">${dDone[k].includes(i)?'✓<span class="vh"> fait</span>':i+1}</span>${s[0]}</summary>
-      <div class="body" data-tts>${TTS}${s[1]}${PATHS[k]?`<button class="donebtn" onclick="dToggle('${k}',${i})">${dDone[k].includes(i)?"✓ Fait":"C'est fait"}</button>`:""}</div></details>`).join("")}
+      <div class="body" data-tts>${TTS}${s[1]}<div class="stepnav">${PATHS[k]?`<button class="donebtn" onclick="dToggle('${k}',${i})">${dDone[k].includes(i)?"✓ Fait":"C'est fait"}</button>`:""}${i<n-1?`<button class="nextbtn" type="button" onclick="dNext(this)">Étape suivante ›</button>`:""}</div></div></details>`).join("")}
     ${fl?`<div class="card fmots" data-tts>${TTS}<h3 class="sub">Les mots difficiles</h3><dl>${F.mots.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join("")}</dl></div>`:""}
     <p class="verif">${fl?FALC_VERIF:(p.verif||"Informations vérifiées le 03/12/2026 sur Légifrance et les sites officiels. Elles ne remplacent pas l'avis d'un professionnel du droit.")}</p></div>`;
 }
+function dNext(b){ const cur=b.closest("details.step"); let nx=cur&&cur.nextElementSibling; while(nx&&!(nx.matches&&nx.matches("details.step"))) nx=nx.nextElementSibling; if(!nx) return;
+  cur.open=false; nx.open=true; requestAnimationFrame(()=>{ nx.scrollIntoView({block:"start",behavior:"smooth"}); const s=nx.querySelector("summary"); if(s) s.focus({preventScroll:true}); }); }
 function firstTodo(k,n){ for(let i=0;i<n;i++) if(!dDone[k].includes(i)) return i; return -1; }
 function dToggle(k,i){ const a=dDone[k]; const j=a.indexOf(i); j<0?a.push(i):a.splice(j,1); dOpen(k); }
 
@@ -1455,14 +1499,15 @@ const TOOLS = {
   quiz:{i:"🎯",c:"var(--vac)",t:"Mises en situation",s:"Que feriez-vous ? 4 situations du quotidien"},
   dossier:{i:"📄",c:"var(--brand)",t:"Mon dossier en PDF",s:"Calendrier, frais, messages… à remettre au juge, au médiateur ou à l'avocat"}
 };
-function oHome(){
+function oHome(){ O_CUR=null;
   document.getElementById("otools").innerHTML = Object.entries(TOOLS).map(([k,p])=>`<button class="path" style="--c:${p.c}" onclick="oOpen('${k}')"><span class="i">${p.i}</span><span><b>${p.t}</b><small>${p.s}</small></span></button>`).join("");
   document.getElementById("o-home").classList.remove("hide"); document.getElementById("o-tool").classList.add("hide");
 }
 function oOpen(k){
+  const oSame = O_CUR===k && !document.getElementById("o-tool").classList.contains("hide");
   document.getElementById("o-home").classList.add("hide"); document.getElementById("o-tool").classList.remove("hide");
-  document.getElementById("main").scrollTop=0;
-  const p=TOOLS[k];
+  if(!oSame) document.getElementById("main").scrollTop=0; O_CUR=k;
+  const p=TOOLS[k]; backBar("o-tool","Outils",p&&p.t);
   document.getElementById("o-content").innerHTML = `<div class="hero" style="border-left:6px solid ${p.c}"><h2>${p.i} ${p.t}</h2><p>${p.s}</p></div>` + ({garde:gardeHTML,carnet:carnetHTML,frais:fraisHTML,pension:penHTML,fiche:ficheHTML,parler:parlerHTML,quiz:quizHTML,coffre:coffreHTML,contacts:contactsHTML,qui:quiHTML,dossier:dossierHTML}[k])();
   if(k==="garde") gInit(); if(k==="frais") fRender(); if(k==="fiche") fePick(); if(k==="pension") penRender(); if(k==="quiz") qRender(); if(k==="coffre") docList();
 }
@@ -1900,7 +1945,7 @@ async function shCopy(){ const el=document.getElementById("g_shurl");
   try{ await navigator.clipboard.writeText(el.value); toast("Lien copié. Collez-le dans un SMS, WhatsApp ou un mail."); }
   catch(e){ el.select(); try{ document.execCommand("copy"); toast("Lien copié."); }catch(e2){ toast("Sélectionnez le lien et copiez-le."); } } }
 function shPaste(){ lnPaste("g_shin"); }
-function oRaw(html){ document.getElementById("o-home").classList.add("hide"); document.getElementById("o-tool").classList.remove("hide"); document.getElementById("main").scrollTop=0; document.getElementById("o-content").innerHTML=html; }
+function oRaw(html){ document.getElementById("o-home").classList.add("hide"); document.getElementById("o-tool").classList.remove("hide"); document.getElementById("main").scrollTop=0; O_CUR=null; backBar("o-tool","Outils",(String(html).match(/<h2>([\s\S]*?)<\/h2>/)||[])[1]||""); document.getElementById("o-content").innerHTML=html; }
 async function shOpen(x){ goTab("outils"); const p=shParse(x); let E=null;
   if(p&&p.evc){ E=await evDecode(p.evc); if(E.err==="old"){ oRaw(`<div class="hero" style="border-left:6px solid var(--plan)"><h2>📅 Calendrier reçu</h2><p>Ce navigateur est trop ancien pour lire ce lien.</p></div><div class="card"><p>Mettez à jour votre téléphone ou votre navigateur, ou ouvrez le lien sur un autre appareil.</p></div>`); return; } }
   if(!p||(E&&E.err)){ oRaw(`<div class="hero" style="border-left:6px solid var(--plan)"><h2>📅 Calendrier reçu</h2><p>Ce lien est incomplet ou abîmé.</p></div><div class="card"><p>Demandez à l'autre parent de vous le renvoyer, ou copiez-le en entier (il est long : c'est normal).</p></div>`); return; }
@@ -2045,7 +2090,7 @@ async function fAttach(inp){ const f=inp.files[0]; inp.value=""; if(!f||demoNo()
 async function fAdd(){ const m=Math.round(parseFloat(x_m.value)*100)/100; if(!x_l.value.trim()||!(m>0)){toast("Indiquez la dépense et le montant.");return;}
   if(m>100000){ toast("Ce montant paraît trop élevé : vérifiez-le."); return; }
   const dv=x_d.value, dd=/^\d{4}-\d{2}-\d{2}$/.test(dv)?D(dv):null; if(!dd||isNaN(dd)||dd.getFullYear()<2020){ toast("Indiquez la date de la dépense."); return; }
-  if(dd>new Date()){ toast("Cette date est dans le futur : vérifiez-la."); return; }
+  if(dd>D(iso(new Date()))){ toast("Cette date est dans le futur : vérifiez-la."); return; }
   const it={k:fxKey(),d:dd.toLocaleDateString("fr-FR"),l:fxClean(x_l.value),m,p:+x_p.value,s:+x_s.value};
   if(FJ){ const id=await docStore(FJ); if(!id){ toast("Fichier trop lourd (8 Mo au plus)."); return; } it.j=id; }
   frais.unshift(it); fSort(); FXS=null; x_l.value="";x_m.value=""; FJ=null; x_fj.innerHTML=fjUI(); fRender(); saveNow(); if(it.j) toast("Dépense ajoutée, justificatif gardé dans le coffre-fort."); }
@@ -3426,7 +3471,7 @@ function srBuild(){
     (p.steps||[]).forEach((st,i)=>{ const fs=F&&F.steps[i]; const fb=fs?srText(falcHTML(fs[1])):"";
       L.push(srAdd({g:"fi",ic:p.i,t:st[0],s:p.t+" › étape "+(i+1),b:srText(st[1])+(fb?" "+fs[0]+" "+fb:""),x:srText(st[1]),xf:fb,go:()=>srStep(k,i)})); });
     if(F&&F.mots) F.mots.forEach(m=>{ if(!L.some(e=>e.g==="mt"&&srNorm(e.t)===srNorm(m[0]))) L.push(srAdd({g:"mt",ic:"📖",t:m[0],s:"Mot difficile",b:srText(m[1])})); }); });
-  L.push(srAdd({g:"fi",ic:"🤝",t:"La CAF vous accompagne",s:"Démarches",b:srText(cafBox()),go:()=>{ goTab("demarches"); dHome(); srShow(document.getElementById("d-caf")); }}));
+  L.push(srAdd({g:"fi",ic:"🤝",t:"La CAF vous accompagne",s:"Démarches",b:srText(cafBox()),go:()=>{ goTab("demarches"); dHome(); const cd=document.querySelector("#d-caf details"); if(cd) cd.open=true; srShow(document.getElementById("d-caf")); }}));
   /* Modèles de messages */
   Object.entries(THEMES).forEach(([k,th])=>th.m.forEach((m,i)=>L.push(srAdd({g:"mo",ic:th.i,t:m[0],s:"Modèle de message › "+th.n,b:[m[1],m[2],m[3]].join(" ").replace(/\{[A-Za-z]+\}/g,""),mm:m[1],go:()=>{ goTab("messages"); show("ecrire"); setTheme(k); modele(i); srShow(document.getElementById("f1")); }}))));
   [["relire","🔍","Relire mon texte avant d'envoyer","Repère le ton et les mots qui bloquent, sans rien envoyer.","relecture ton insulte gros mot"],
